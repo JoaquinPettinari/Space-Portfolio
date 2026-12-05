@@ -88,18 +88,6 @@
   pointer-events: none;
   color: #70edf3;
 }
-.tactical-model-caption > span {
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-}
-.tactical-model-caption > span small {
-  display: block;
-  color: #95bac5;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  margin-top: 5px;
-}
 .tactical-projection {
   position: absolute;
   bottom: 46px;
@@ -119,53 +107,6 @@
   border: 1px solid #37e1e75e;
   border-radius: 50%;
 }
-.tactical-progress ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.tactical-progress li {
-  display: flex;
-  gap: 10px;
-  position: relative;
-  align-items: center;
-  padding: 18px 7px;
-  color: #9cb7bf;
-  font-size: 12px;
-}
-.tactical-progress li + li::before {
-  content: '';
-  position: absolute;
-  left: 20px;
-  top: -18px;
-  height: 36px;
-  border-left: 1px solid #46838f;
-}
-.tactical-step {
-  display: grid;
-  place-items: center;
-  flex: 0 0 27px;
-  height: 27px;
-  border: 1px solid #568d97;
-  border-radius: 50%;
-  color: #a4c9d2;
-}
-.tactical-progress .is-current {
-  color: #d6ffff;
-  background: linear-gradient(90deg, #16afbb2b, #16afbb05);
-  border-radius: 7px 2px;
-  box-shadow: inset 0 0 0 1px #55dae859;
-}
-.tactical-progress .is-current .tactical-step {
-  border-color: #6cf5f6;
-  box-shadow: 0 0 12px #35e5ee50;
-  color: #adffff;
-  background: #1ca2ab33;
-}
-.tactical-progress .is-complete .tactical-step {
-  color: #58dacb;
-  border-color: #45a99e;
-}
 .tactical-terminal .desktop-footer {
   flex: 0 0 42px;
   height: 42px;
@@ -183,7 +124,7 @@
   padding: 6px 12px;
 }
 .tactical-terminal :focus-visible {
-  outline: 2px solid #ffd591;
+  outline: 2px solid var(--terminal-accent);
   outline-offset: 3px;
 }
 
@@ -263,4 +204,47 @@
   inset: -8px -5%;
   border: 1px dashed #42dbe039;
   border-radius: 50%;
+}
+
+.tactical-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  max-width: 260px;
+  padding-left: 18px;
+  border-left: 1px solid #4bcbd66b;
+  color: #8ef6f2;
+  font-size: 13px;
+  font-style: italic;
+}
+.tactical-next svg,
+.tactical-destination > svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+.tactical-overview > p {
+  color: #b9cbd1;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 20px 6px;
+}
+.tactical-destination {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  border-top: 1px solid #4bcbd66b;
+  padding-top: 20px;
+  color: #83eeed;
+}
+.tactical-destination strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+.tactical-destination p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a9d7dc;
+  margin: 9px 0 0;
 }

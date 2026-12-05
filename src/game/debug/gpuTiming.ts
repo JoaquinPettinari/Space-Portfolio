@@ -6,6 +6,8 @@ export type GpuSample = {
   name: string
   material: string
   ms: number
+  /** Conservative query: false proves the draw produced no depth-passing samples. */
+  visibleSamples?: boolean
 }
 
 /** Development-only passive timing. Never waits for the GPU or changes the scene. */
@@ -17,6 +19,7 @@ export function observeGpu(renderer: WebGLRenderer) {
   const samples: GpuSample[] = []
   const pending: {
     query: WebGLQuery
+    visibility: WebGLQuery | null
     at: number
     name: string
     material: string
@@ -32,7 +35,9 @@ export function observeGpu(renderer: WebGLRenderer) {
       const item = pending[i]
       if (
         !disjoint &&
-        !gl.getQueryParameter(item.query, gl.QUERY_RESULT_AVAILABLE)
+        (!gl.getQueryParameter(item.query, gl.QUERY_RESULT_AVAILABLE) ||
+          (item.visibility &&
+            !gl.getQueryParameter(item.visibility, gl.QUERY_RESULT_AVAILABLE)))
       )
         continue
       if (disjoint) discarded++
@@ -42,11 +47,17 @@ export function observeGpu(renderer: WebGLRenderer) {
           name: item.name,
           material: item.material,
           ms: Number(gl.getQueryParameter(item.query, gl.QUERY_RESULT)) / 1e6,
+          visibleSamples: item.visibility
+            ? Boolean(gl.getQueryParameter(item.visibility, gl.QUERY_RESULT))
+            : undefined,
         })
       gl.deleteQuery(item.query)
+      if (item.visibility) gl.deleteQuery(item.visibility)
       pending.splice(i, 1)
     }
-    if (samples.length > 4000) samples.splice(0, samples.length - 4000)
+    // Keep a complete audit window even at ~400 draws/frame. The old 4k ring
+    // evicted frame timings before three measurement trials could finish.
+    if (samples.length > 16000) samples.splice(0, samples.length - 16000)
   }
   function timed(name: string, material: string, action: () => void) {
     const query = pending.length < 512 ? gl.createQuery() : null
@@ -55,11 +66,15 @@ export function observeGpu(renderer: WebGLRenderer) {
       return
     }
     gl.beginQuery(extension!.TIME_ELAPSED_EXT, query)
+    const visibility = name === 'FRAME' ? null : gl.createQuery()
+    if (visibility)
+      gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE, visibility)
     try {
       action()
     } finally {
       gl.endQuery(extension!.TIME_ELAPSED_EXT)
-      pending.push({ query, at: performance.now(), name, material })
+      if (visibility) gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE)
+      pending.push({ query, visibility, at: performance.now(), name, material })
     }
   }
   if (extension) {
@@ -101,7 +116,10 @@ export function observeGpu(renderer: WebGLRenderer) {
         renderer.render = render
         renderer.renderBufferDirect = draw
       }
-      pending.forEach(({ query }) => gl.deleteQuery(query))
+      pending.forEach(({ query, visibility }) => {
+        gl.deleteQuery(query)
+        if (visibility) gl.deleteQuery(visibility)
+      })
       pending.length = 0
     },
   }

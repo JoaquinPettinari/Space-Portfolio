@@ -1,16 +1,20 @@
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import {
   AmbientLight,
   BoxGeometry,
   DataTexture,
+  DoubleSide,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
   PlaneGeometry,
   PointLight,
+  RectAreaLight,
   RGBAFormat,
   Scene,
   SphereGeometry,
+  SpotLight,
   Vector2,
   WebGLRenderer,
   WebGLRenderTarget,
@@ -24,6 +28,7 @@ const height = 192
 
 /** Test-only scene: no game state, assets, frame loop or application diagnostics. */
 export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
+  RectAreaLightUniformsLib.init()
   const renderer = new WebGLRenderer({ antialias: false })
   renderer.setSize(width, height)
   renderer.setPixelRatio(1)
@@ -78,12 +83,24 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
     normalMap: normal,
     roughnessMap: roughness,
   })
-  const materials = [standard, physical, floorMaterial]
+  const glassMaterial = new MeshStandardMaterial({
+    color: '#abd5df',
+    roughness: 0.12,
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+    side: DoubleSide,
+    forceSinglePass: true,
+  })
+  const materials = [standard, physical, floorMaterial, glassMaterial]
   const geometries = [
     new SphereGeometry(0.8, 32, 24),
     new BoxGeometry(1.25, 1.4, 1.25),
     new PlaneGeometry(12, 12),
+    new PlaneGeometry(3.2, 2.5),
   ]
+  for (const geometry of geometries)
+    geometry.setAttribute('uv1', geometry.getAttribute('uv').clone())
   const sphere = new Mesh(geometries[0], physical)
   sphere.position.set(-1.05, 0.1, 0)
   const box = new Mesh(geometries[1], standard)
@@ -97,6 +114,10 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
     mesh.receiveShadow = true
     scene.add(mesh)
   }
+  const glass = new Mesh(geometries[3], glassMaterial)
+  glass.position.z = 1.5
+  glass.visible = false
+  scene.add(glass)
   scene.add(new AmbientLight('#ffffff', 0.08))
   const light = new PointLight('#ffe1bd', 55, 7, 2)
   light.position.set(-1, 2.5, 2)
@@ -107,6 +128,17 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
   const outside = new PointLight('#7ebdff', 120, 2, 2)
   outside.position.set(20, 15, 10)
   scene.add(outside)
+  const area = new RectAreaLight('#ffe1bd', 0, 3, 2)
+  area.position.set(0, 2, 3)
+  scene.add(area)
+  const secondArea = new RectAreaLight('#8bd3ee', 0, 2, 1)
+  secondArea.position.set(-2, 1, 2)
+  secondArea.lookAt(0, 0, 0)
+  scene.add(secondArea)
+  const spot = new SpotLight('#b2d9ff', 0, 7, Math.PI / 4, 0.3, 2)
+  spot.position.set(1, 3, 3)
+  spot.target.position.set(0, 0, 0)
+  scene.add(spot, spot.target)
   const originals = materials.map((material) => ({
     material,
     compile: material.onBeforeCompile,
@@ -135,10 +167,54 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
     { name: 'all-surfaces-outside', distance: 0.25, shadows: false },
     { name: 'unlimited-distance-zero', distance: 0, shadows: false },
     { name: 'point-shadows', distance: 7, shadows: true },
+    { name: 'area-front', distance: 7, shadows: false },
+    { name: 'area-back', distance: 7, shadows: false },
+    { name: 'area-crossing', distance: 7, shadows: false },
+    { name: 'area-multiple', distance: 7, shadows: false },
+    { name: 'area-glass', distance: 7, shadows: false },
+    { name: 'area-perpendicular-view', distance: 7, shadows: false },
+    { name: 'area-grazing-view', distance: 7, shadows: false },
+    { name: 'spot-cutoff', distance: 3.5, shadows: false },
+    { name: 'spot-unlimited', distance: 0, shadows: false },
+    { name: 'spot-outside', distance: 0.25, shadows: false },
+    { name: 'non-square-decay', distance: 7, shadows: false },
+    { name: 'moved-camera', distance: 7, shadows: false },
+    { name: 'inactive-light', distance: 7, shadows: false },
+    { name: 'packed-metalness', distance: 7, shadows: false },
+    { name: 'packed-orm', distance: 7, shadows: false },
+    { name: 'packed-transformed-uv1', distance: 7, shadows: false },
+    { name: 'separate-metalness', distance: 7, shadows: false },
   ]
   let cleanup: (() => void) | undefined
   try {
     return cases.map(({ name, distance, shadows }) => {
+      for (const material of [standard, physical, floorMaterial]) {
+        material.metalnessMap = name.startsWith('packed-')
+          ? roughness
+          : name === 'separate-metalness'
+            ? normal
+            : null
+        material.aoMap = name === 'packed-orm' ? roughness : null
+      }
+      roughness.channel = name === 'packed-transformed-uv1' ? 1 : 0
+      roughness.repeat.setScalar(name === 'packed-transformed-uv1' ? 2 : 1)
+      roughness.rotation = name === 'packed-transformed-uv1' ? 0.4 : 0
+      roughness.needsUpdate = true
+      camera.position.set(name === 'moved-camera' ? 3 : 0, 1.8, 7)
+      if (name === 'area-perpendicular-view') camera.position.set(0, 0, 7)
+      if (name === 'area-grazing-view') camera.position.set(6, 0.1, 0.8)
+      camera.lookAt(0, 0, 0)
+      area.intensity = name.startsWith('area-') ? 10 : 0
+      secondArea.intensity =
+        name === 'area-multiple' || name === 'area-glass' ? 8 : 0
+      glass.visible = name === 'area-glass'
+      area.position.z = name === 'area-crossing' ? 0 : 3
+      area.rotation.y = name === 'area-back' ? Math.PI : 0
+      spot.intensity = name.startsWith('spot-') ? 50 : 0
+      spot.distance = distance
+      light.decay = spot.decay = name === 'non-square-decay' ? 1.5 : 2
+      light.visible = true
+      light.intensity = name === 'inactive-light' ? 0 : 55
       light.distance = distance
       light.castShadow = shadows
       restore()
@@ -157,6 +233,7 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
         )
           throw new Error('Depth parity must exercise all three proxies')
       } else cleanup = optimizeZeroContributionLights(scene)
+      if (name === 'inactive-light') light.visible = false
       const after = capture()
       cleanup()
       cleanup = undefined
@@ -194,6 +271,7 @@ export function comparePointLightPixels(mode: 'lights' | 'depth' = 'lights') {
     roughness.dispose()
     light.dispose()
     outside.dispose()
+    spot.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }

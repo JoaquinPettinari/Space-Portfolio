@@ -9,7 +9,7 @@ import {
 } from 'three'
 
 export const TRANSITION_ASSET =
-  '/models/cruz-del-sur-transition-galley-ready.glb'
+  '/models/cruz-del-sur-transition-relay-ready.glb'
 
 /** Own material instances, but retain the GLTF cache's geometry, images and UVs. */
 export function prepareTransitionModel(source: Object3D) {

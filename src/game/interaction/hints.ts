@@ -12,6 +12,8 @@ export function interactionHint(
   const button = RADIO_BUTTONS.find((entry) => entry.action === target)
   if (button) return 'E ' + button.label
   switch (target) {
+    case 'relay':
+      return 'E Repair communications relay'
     case 'navigation':
       return 'E Exterior inspection'
     case 'docking':

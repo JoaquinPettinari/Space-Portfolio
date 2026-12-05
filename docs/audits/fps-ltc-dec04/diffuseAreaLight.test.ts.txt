@@ -1,0 +1,102 @@
+// @vitest-environment node
+import { Matrix3, ShaderChunk, Vector3 } from 'three'
+import { expect, it } from 'vitest'
+import { specializeDiffuseAreaLight } from './diffuseAreaLight'
+
+const diffuseCall =
+  'LTC_Evaluate( normal, viewDir, position, mat3( 1.0 ), rectCoords )'
+
+it('specializes only the identity LTC call and preserves the remaining physical shader', () => {
+  const source = ShaderChunk.lights_physical_pars_fragment
+  const result = specializeDiffuseAreaLight(source)
+  expect(result).toContain('l * l - dot(N, f)')
+  expect(result).toContain(
+    'if (dot(lightNormal, P - rectCoords[0]) < 0.0) return vec3(0.0);',
+  )
+  const restored = result
+    .replace(/\nvec3 LTC_EvaluateDiffuse[\s\S]*?\n}\n\n/, '')
+    .replace('LTC_EvaluateDiffuse( normal, position, rectCoords )', diffuseCall)
+  // Includes the original specular and clearcoat LTC calls and all light values.
+  expect(restored).toBe(source)
+  expect(() =>
+    specializeDiffuseAreaLight(source.replace(diffuseCall, '')),
+  ).toThrow('contract changed')
+  expect(() => specializeDiffuseAreaLight(source + diffuseCall)).toThrow(
+    'contract changed',
+  )
+  expect(() =>
+    specializeDiffuseAreaLight(source.replace('vec3 LTC_Evaluate(', '')),
+  ).toThrow('contract changed')
+})
+
+// Three's edge approximation is small enough to exercise the reflected-frame
+// identity numerically; GPU parity tests verify the actual GLSL implementation.
+function edge(a: Vector3, b: Vector3) {
+  const x = a.dot(b),
+    y = Math.abs(x)
+  const v =
+    (0.8543985 + (0.4965155 + 0.0145206 * y) * y) /
+    (3.417594 + (4.1616724 + y) * y)
+  const weight = x > 0 ? v : 0.5 / Math.sqrt(Math.max(1 - x * x, 1e-7)) - v
+  return new Vector3().crossVectors(a, b).multiplyScalar(weight)
+}
+
+function formFactor(corners: Vector3[]) {
+  const f = new Vector3()
+  corners.forEach((corner, i) => f.add(edge(corner, corners[(i + 1) % 4])))
+  return f
+}
+
+it('retains the horizon-clipped integral under Three’s reflected frame for tilted and grazing views', () => {
+  const corners = [
+    new Vector3(1, -1, 2),
+    new Vector3(-1, -1, 2),
+    new Vector3(-1, 1, 2),
+    new Vector3(1, 1, 2),
+  ]
+  const f = formFactor(corners.map((corner) => corner.clone().normalize()))
+  let litCases = 0
+  for (const normal of [
+    new Vector3(0, 0, 1),
+    new Vector3(0.8, 0.2, 0.1).normalize(),
+    new Vector3(-0.2, 0.5, -1).normalize(),
+  ]) {
+    for (const view of [
+      new Vector3(0.001, 0, 1).normalize(),
+      new Vector3(1, -0.3, 0.01).normalize(),
+      new Vector3(-0.4, 0.8, 1).normalize(),
+    ]) {
+      const t1 = view
+        .clone()
+        .addScaledVector(normal, -view.dot(normal))
+        .normalize()
+      const t2 = new Vector3().crossVectors(normal, t1).negate()
+      const frame = new Matrix3().set(
+        t1.x,
+        t1.y,
+        t1.z,
+        t2.x,
+        t2.y,
+        t2.z,
+        normal.x,
+        normal.y,
+        normal.z,
+      )
+      const baseline = formFactor(
+        corners.map((corner) => corner.clone().applyMatrix3(frame).normalize()),
+      )
+      const length = baseline.length()
+      const expected = Math.max(
+        (length * length + baseline.z) / (length + 1),
+        0,
+      )
+      const actual = Math.max(
+        (f.lengthSq() - normal.dot(f)) / (f.length() + 1),
+        0,
+      )
+      expect(actual).toBeCloseTo(expected, 10)
+      if (expected > 0.01) litCases++
+    }
+  }
+  expect(litCases).toBeGreaterThan(0)
+})

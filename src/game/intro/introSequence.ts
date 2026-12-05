@@ -15,6 +15,7 @@ export type IntroEvent =
   | 'reveal-ended'
   | 'error'
   | 'retry'
+  | 'replay'
   | 'skip'
 /** Playback and compositor completion events, never a second cinematic clock. */
 export function advanceIntroSequence(
@@ -22,6 +23,7 @@ export function advanceIntroSequence(
   event: IntroEvent,
   interiorReady: boolean,
 ): IntroPhase {
+  if (event === 'replay') return 'loading-exterior'
   if (phase === 'complete') return phase
   if (event === 'error')
     return phase === 'loading-exterior' || phase === 'cinematic'

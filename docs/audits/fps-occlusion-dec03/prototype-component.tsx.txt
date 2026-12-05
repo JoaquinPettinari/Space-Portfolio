@@ -1,0 +1,22 @@
+import { useLayoutEffect, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import type { BulkheadPhase } from '../world/bulkhead'
+import { installSealedBulkheadOcclusion } from './sealedBulkheadOcclusion'
+
+export function SealedBulkheadOcclusion({ phase }: { phase: BulkheadPhase }) {
+  const scene = useThree((state) => state.scene)
+  const controller = useRef<ReturnType<
+    typeof installSealedBulkheadOcclusion
+  > | null>(null)
+  useLayoutEffect(() => {
+    if (phase !== 'closed') return
+    const current = installSealedBulkheadOcclusion(scene)
+    controller.current = current
+    return () => {
+      current.dispose()
+      controller.current = null
+    }
+  }, [scene, phase])
+  useFrame(({ camera }) => controller.current?.update(camera.position))
+  return null
+}

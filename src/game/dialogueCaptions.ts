@@ -12,7 +12,7 @@ export function getDialogueCues(line: DialogueLine): readonly DialogueCue[] {
   let consumed = 0
   return phrases.map((text) => {
     const cue = {
-      text,
+      text: text.replace(/\p{L}/u, (letter) => letter.toLocaleUpperCase()),
       startMs: Math.round((line.durationMs * consumed) / weight),
     }
     consumed += text.length

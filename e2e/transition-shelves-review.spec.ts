@@ -36,6 +36,8 @@ test('reviews transition materials, photographs and passage at native scale', as
   await walkTo(page, 0, 1.3)
   await lookAt(page, { x: 0, y: 1.4, z: 4 })
   await page.screenshot({ path: info.outputPath('overview.png') })
+  await lookAt(page, { x: -3.98, y: 1.7, z: 2.13 })
+  await page.screenshot({ path: info.outputPath('port-display-backing.png') })
   for (const side of [-1, 1]) {
     await lookAt(page, { x: side * 2.05, y: 1.6, z: 1.75 })
     await page.screenshot({ path: info.outputPath(`cabin-side-${side}.png`) })

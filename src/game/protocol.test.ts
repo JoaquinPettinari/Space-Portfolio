@@ -8,6 +8,7 @@ import {
   type ProtocolState,
 } from './protocol'
 import { useProtocol } from './useProtocol'
+import { RELAY_CHANNELS } from './relay'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -19,11 +20,18 @@ describe('recovery protocol', () => {
   it.each(['accepted', 'skipped'] as const)(
     'completes uplink only after explicit %s outcome',
     (outcome) => {
-      const state = protocolReducer(initialProtocol(), {
-        type: 'transmission',
-        outcome,
-      })
-      expect(state.completed).toEqual(['lighting', 'uplink'])
+      const state = protocolReducer(
+        {
+          ...initialProtocol(),
+          completed: ['lighting', 'archives'],
+          relay: RELAY_CHANNELS,
+        },
+        {
+          type: 'transmission',
+          outcome,
+        },
+      )
+      expect(state.completed).toEqual(['lighting', 'archives', 'uplink'])
       expect(protocolReducer(state, { type: 'transmission', outcome })).toBe(
         state,
       )
@@ -52,6 +60,7 @@ describe('recovery protocol', () => {
   })
   it('replays the protocol without switching restored lighting off', () => {
     const state: ProtocolState = {
+      relay: [],
       version: 1,
       completed: ['lighting', 'tablet', 'crew'],
       guidance: 'skipped',
@@ -79,6 +88,7 @@ describe('recovery protocol', () => {
   it('has no current objective when every step is complete', () => {
     expect(
       getCurrentObjective({
+        relay: RELAY_CHANNELS,
         version: 1,
         guidance: 'active',
         completed: [
@@ -139,6 +149,12 @@ describe('session-only progress', () => {
         type: 'transmission',
         outcome: 'accepted',
       })
+      for (const channel of RELAY_CHANNELS)
+        first.result.current.dispatch({ type: 'relay-connect', channel })
+      first.result.current.dispatch({
+        type: 'transmission',
+        outcome: 'accepted',
+      })
       first.result.current.dispatch({ type: 'skip' })
     })
     expect(first.result.current.state.completed).toHaveLength(7)
@@ -158,6 +174,6 @@ describe('session-only progress', () => {
     act(() =>
       result.current.dispatch({ type: 'transmission', outcome: 'skipped' }),
     )
-    expect(result.current.state.completed).toEqual(['lighting', 'uplink'])
+    expect(result.current.state.completed).toEqual(['lighting'])
   })
 })

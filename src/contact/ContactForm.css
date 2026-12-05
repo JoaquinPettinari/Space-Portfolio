@@ -244,7 +244,7 @@
 }
 
 .forward-terminal .contact-form :focus-visible {
-  outline-color: var(--terminal-warm);
+  outline-color: var(--terminal-accent);
 }
 
 .forward-terminal .desktop-footer {

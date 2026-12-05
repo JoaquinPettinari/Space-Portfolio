@@ -14,11 +14,20 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / 'docs/assets/astronaut-hands'
 SOURCE = DOC / 'hand-gestures.blend'
+HAND_SOURCE = DOC / 'astronaut-hands.blend'
+REPORT_DIR = DOC
+if '--source' in sys.argv:
+    SOURCE = ROOT / sys.argv[sys.argv.index('--source')+1]
+if '--hand-source' in sys.argv:
+    HAND_SOURCE = ROOT / sys.argv[sys.argv.index('--hand-source')+1]
+if '--report-dir' in sys.argv:
+    REPORT_DIR = ROOT / sys.argv[sys.argv.index('--report-dir')+1]
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
 TARGET = ROOT / 'public/models/cruz-del-sur-hand-interactions.glb'
 if '--output' in sys.argv:
     TARGET=ROOT/sys.argv[sys.argv.index('--output')+1]
 TIMING = json.loads((ROOT / 'src/game/world/gestureTiming.json').read_text())
-HASHES = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in [SOURCE, DOC/'astronaut-hands.blend', ROOT/'docs/assets/mission-tablet/mission-tablet.blend']}
+HASHES = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in [SOURCE, HAND_SOURCE, ROOT/'docs/assets/mission-tablet/mission-tablet.blend']}
 bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
 report = {'sourceHashes': HASHES, 'timing': TIMING, 'atlasResolution': 1024, 'skinMethod': 'LINEAR', 'sourcesUnchanged': False}
 export_scene = bpy.data.scenes.new('Runtime interactions')
@@ -156,7 +165,7 @@ report['before'] = {'meshObjects':sum(o.type=='MESH' for o in export_scene.objec
 
 # Bake two reusable rest-space atlases, preserving each material's metallic and
 # emissive constants. Three right-hand instances share the resulting geometry.
-atlas_dir = DOC/'runtime-textures'
+atlas_dir = REPORT_DIR/'runtime-textures'
 atlas_dir.mkdir(exist_ok=True)
 cached = {}
 for rig in rigs:
@@ -350,5 +359,5 @@ report['clips']=['tablet_raise','tablet_lower','card_present','radio_press']
 report['coordinateSystem']='glTF Y up, +Z toward user; card/radio contact origin [0,0,0]'
 report['sourcesUnchanged']=all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==value for name,value in HASHES.items())
 assert report['sourcesUnchanged']
-(DOC/'runtime-export.json').write_text(json.dumps(report,indent=2)+'\n')
+(REPORT_DIR/'runtime-export.json').write_text(json.dumps(report,indent=2)+'\n')
 print('EXPORTED',str(TARGET),report['bytes'],flush=True)

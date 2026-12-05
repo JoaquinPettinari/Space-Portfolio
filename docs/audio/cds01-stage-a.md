@@ -22,7 +22,7 @@ Las escenas 06, 07, 08, 10, 11, 12 y 14 no tienen una grabación suministrada. N
 
 ## Reproducción y subtítulos
 
-Un controlador posee el audio y el reloj del subtítulo activo. El sonido comienza apagado, como el ambiente existente, y comparte su botón Sound. Desactivar subtítulos no silencia la voz; desactivar sonido no oculta el texto. Activar sonido durante una frase continúa desde el tiempo transcurrido en lugar de repetirla desde el principio.
+Un controlador posee el audio y el reloj del subtítulo activo. El sonido comienza activado y comparte el botón Sound con el ambiente. El contexto de audio se desbloquea con el primer clic o tecla, respetando la política de reproducción del navegador. Desactivar subtítulos no silencia la voz; desactivar sonido no oculta el texto. Activar sonido durante una frase continúa desde el tiempo transcurrido en lugar de repetirla desde el principio.
 
 Pausa, suspensión y pestaña oculta congelan voz y reloj. Los eventos de buffering también detienen el reloj una vez iniciada la reproducción. Si el navegador rechaza `play()` o falla el archivo, el subtítulo sigue disponible; un clic real posterior permite reintentar un bloqueo de autoplay. Cambiar de frase, descartarla o desmontar limpia el audio, los listeners y los temporizadores.
 

@@ -1,4 +1,5 @@
 import { developmentCaptureMode } from '../../config/development'
+import { PerformanceOverlay } from './PerformanceOverlay'
 import { observeGpu, type GpuSample } from './gpuTiming'
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
@@ -388,6 +389,7 @@ export function GameDiagnostics({ session }: { session: SessionSnapshot }) {
           protocol: {
             ...session.protocol,
             completed: [...session.protocol.completed],
+            relay: [...session.protocol.relay],
           },
           coffee: { ...session.coffee },
         },
@@ -454,5 +456,5 @@ export function GameDiagnostics({ session }: { session: SessionSnapshot }) {
       document.removeEventListener('mousemove', onMouse)
     }
   }, [camera, gl, scene, session])
-  return null
+  return <PerformanceOverlay />
 }

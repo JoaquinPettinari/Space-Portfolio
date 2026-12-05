@@ -1,0 +1,182 @@
+[
+  {
+    "object": "HAND_SURFACE.L",
+    "vertices": 15740,
+    "maxDisplacementM": 0.006606776631345983
+  },
+  {
+    "object": "Dorsal metacarpal pad.L",
+    "vertices": 40,
+    "maxDisplacementM": 0.005818090243119989
+  },
+  {
+    "object": "Grip pad index0.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.002376224326748783
+  },
+  {
+    "object": "Grip pad index1.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0015213663184254884
+  },
+  {
+    "object": "Grip pad index2.L",
+    "vertices": 120,
+    "maxDisplacementM": 0.000846142709903743
+  },
+  {
+    "object": "Grip pad middle0.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0021275984919577
+  },
+  {
+    "object": "Grip pad middle1.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0015501300400554117
+  },
+  {
+    "object": "Grip pad middle2.L",
+    "vertices": 120,
+    "maxDisplacementM": 0.000874340699567722
+  },
+  {
+    "object": "Grip pad ring0.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0022980313118145623
+  },
+  {
+    "object": "Grip pad ring1.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0014737802212768767
+  },
+  {
+    "object": "Grip pad ring2.L",
+    "vertices": 120,
+    "maxDisplacementM": 0.0008166210086328125
+  },
+  {
+    "object": "Grip pad pinky0.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0029895172819327334
+  },
+  {
+    "object": "Grip pad pinky1.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.001339357101500023
+  },
+  {
+    "object": "Grip pad pinky2.L",
+    "vertices": 120,
+    "maxDisplacementM": 0.0007433021130745647
+  },
+  {
+    "object": "Grip pad thumb0.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.003710913817333403
+  },
+  {
+    "object": "Grip pad thumb1.L",
+    "vertices": 260,
+    "maxDisplacementM": 0.0036608574848235246
+  },
+  {
+    "object": "Grip pad thumb2.L",
+    "vertices": 120,
+    "maxDisplacementM": 0.0014085599328083447
+  },
+  {
+    "object": "HAND_STITCHING.L",
+    "vertices": 4388,
+    "maxDisplacementM": 0.007169437960910318
+  },
+  {
+    "object": "HAND_SURFACE.R",
+    "vertices": 15745,
+    "maxDisplacementM": 0.0066225736046549724
+  },
+  {
+    "object": "Dorsal metacarpal pad.R",
+    "vertices": 40,
+    "maxDisplacementM": 0.0058225140332250295
+  },
+  {
+    "object": "Grip pad index0.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.002376204897100962
+  },
+  {
+    "object": "Grip pad index1.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.00152196790847934
+  },
+  {
+    "object": "Grip pad index2.R",
+    "vertices": 120,
+    "maxDisplacementM": 0.000846384479605591
+  },
+  {
+    "object": "Grip pad middle0.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.002127623596737209
+  },
+  {
+    "object": "Grip pad middle1.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.0015505075542096463
+  },
+  {
+    "object": "Grip pad middle2.R",
+    "vertices": 120,
+    "maxDisplacementM": 0.0008743635187955944
+  },
+  {
+    "object": "Grip pad ring0.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.002291885674748094
+  },
+  {
+    "object": "Grip pad ring1.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.001471481221984364
+  },
+  {
+    "object": "Grip pad ring2.R",
+    "vertices": 120,
+    "maxDisplacementM": 0.0008163433766168889
+  },
+  {
+    "object": "Grip pad pinky0.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.0029895180425025016
+  },
+  {
+    "object": "Grip pad pinky1.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.001339172099937479
+  },
+  {
+    "object": "Grip pad pinky2.R",
+    "vertices": 120,
+    "maxDisplacementM": 0.0007433234913889963
+  },
+  {
+    "object": "Grip pad thumb0.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.0037062701328883074
+  },
+  {
+    "object": "Grip pad thumb1.R",
+    "vertices": 260,
+    "maxDisplacementM": 0.0036618532193489067
+  },
+  {
+    "object": "Grip pad thumb2.R",
+    "vertices": 120,
+    "maxDisplacementM": 0.0014089737789651823
+  },
+  {
+    "object": "HAND_STITCHING.R",
+    "vertices": 4393,
+    "maxDisplacementM": 0.007169426163182613
+  }
+]

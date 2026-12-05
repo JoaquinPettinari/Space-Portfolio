@@ -1,0 +1,194 @@
+[
+  {
+    "object": "HAND_SURFACE.L",
+    "changedVertices": 4637
+  },
+  {
+    "object": "Dorsal metacarpal pad.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad index0.L",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad index1.L",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad index2.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad middle0.L",
+    "changedVertices": 143
+  },
+  {
+    "object": "Grip pad middle1.L",
+    "changedVertices": 141
+  },
+  {
+    "object": "Grip pad middle2.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad ring0.L",
+    "changedVertices": 141
+  },
+  {
+    "object": "Grip pad ring1.L",
+    "changedVertices": 141
+  },
+  {
+    "object": "Grip pad ring2.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad pinky0.L",
+    "changedVertices": 149
+  },
+  {
+    "object": "Grip pad pinky1.L",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad pinky2.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad thumb0.L",
+    "changedVertices": 260
+  },
+  {
+    "object": "Grip pad thumb1.L",
+    "changedVertices": 260
+  },
+  {
+    "object": "Grip pad thumb2.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist instrument cradle.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist instrument glass.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist status bar.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Sleeve orange identification.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist flexible liner.L",
+    "changedVertices": 0
+  },
+  {
+    "object": "HAND_SLEEVE.L",
+    "changedVertices": 216
+  },
+  {
+    "object": "HAND_STITCHING.L",
+    "changedVertices": 2059
+  },
+  {
+    "object": "HAND_SURFACE.R",
+    "changedVertices": 4654
+  },
+  {
+    "object": "Dorsal metacarpal pad.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad index0.R",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad index1.R",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad index2.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad middle0.R",
+    "changedVertices": 145
+  },
+  {
+    "object": "Grip pad middle1.R",
+    "changedVertices": 142
+  },
+  {
+    "object": "Grip pad middle2.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad ring0.R",
+    "changedVertices": 143
+  },
+  {
+    "object": "Grip pad ring1.R",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad ring2.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad pinky0.R",
+    "changedVertices": 149
+  },
+  {
+    "object": "Grip pad pinky1.R",
+    "changedVertices": 140
+  },
+  {
+    "object": "Grip pad pinky2.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Grip pad thumb0.R",
+    "changedVertices": 260
+  },
+  {
+    "object": "Grip pad thumb1.R",
+    "changedVertices": 260
+  },
+  {
+    "object": "Grip pad thumb2.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist instrument cradle.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist instrument glass.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist status bar.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Sleeve orange identification.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "Wrist flexible liner.R",
+    "changedVertices": 0
+  },
+  {
+    "object": "HAND_SLEEVE.R",
+    "changedVertices": 216
+  },
+  {
+    "object": "HAND_STITCHING.R",
+    "changedVertices": 2058
+  }
+]

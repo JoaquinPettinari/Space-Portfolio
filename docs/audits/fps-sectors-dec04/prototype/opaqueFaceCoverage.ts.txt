@@ -1,0 +1,57 @@
+export type Point2 = readonly [number, number]
+export type Triangle2 = readonly [Point2, Point2, Point2]
+
+/** Offline convex clipping. A rectangle is usable only if the actual triangles
+ * cover all of it; disconnected parts and holes are never filled by a hull. */
+export function trianglesCoverRectangle(
+  triangles: readonly Triangle2[],
+  rectangle: readonly Point2[],
+) {
+  let remainder: Point2[][] = [[...rectangle]]
+  const clip = (polygon: Point2[], a: Point2, b: Point2, inside: boolean) => {
+    const result: Point2[] = []
+    const distance = (p: Point2) =>
+      (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    for (let i = 0; i < polygon.length; i++) {
+      const start = polygon[i],
+        end = polygon[(i + 1) % polygon.length]
+      const ds = distance(start),
+        de = distance(end)
+      const keepStart = inside ? ds >= 0 : ds <= 0
+      const keepEnd = inside ? de >= 0 : de <= 0
+      if (keepStart) result.push(start)
+      if (keepStart !== keepEnd) {
+        const t = ds / (ds - de)
+        result.push([
+          start[0] + t * (end[0] - start[0]),
+          start[1] + t * (end[1] - start[1]),
+        ])
+      }
+    }
+    if (result.length < 3) return []
+    let area = 0
+    for (let i = 0; i < result.length; i++) {
+      const a = result[i],
+        b = result[(i + 1) % result.length]
+      area += a[0] * b[1] - a[1] * b[0]
+    }
+    return Math.abs(area) < 1e-14 ? [] : result
+  }
+  for (const triangle of triangles) {
+    const next: Point2[][] = []
+    for (const polygon of remainder) {
+      let interior = polygon
+      for (let edge = 0; edge < 3 && interior.length; edge++) {
+        const a = triangle[edge],
+          b = triangle[(edge + 1) % 3]
+        const outside = clip(interior, a, b, false)
+        if (outside.length) next.push(outside)
+        interior = clip(interior, a, b, true)
+      }
+    }
+    if (!next.length) return true
+    if (next.length > 1024) return false
+    remainder = next
+  }
+  return false
+}

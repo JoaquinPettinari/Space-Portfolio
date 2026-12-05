@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "name": "unchanged",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.048997103443298905,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "live-color-and-intensity",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-position",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-position-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-rotation",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-rotation-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-size",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-size-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-visibility",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-visibility-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-layers",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "light-layers-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "object-position",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16336
+    },
+    {
+      "name": "object-position-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "object-rotation",
+      "expected": "fallback",
+      "validDraws": 0,
+      "fallbackDraws": 3,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16203
+    },
+    {
+      "name": "object-rotation-restored",
+      "expected": "baked",
+      "validDraws": 3,
+      "fallbackDraws": 0,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "rms": 0.037737960276535,
+      "nonBlackPixels": 16320
+    },
+    {
+      "name": "cleanup",
+      "expected": "restored",
+      "validDraws": 0,
+      "fallbackDraws": 0,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "rms": 0,
+      "nonBlackPixels": 16320
+    }
+  ],
+  "restored": {
+    "geometry": true,
+    "material": true,
+    "compile": true,
+    "render": true,
+    "key": true
+  },
+  "stats": {
+    "meshes": 1,
+    "vertices": 221,
+    "fieldBytes": 10608,
+    "ownedGeometryBytes": 19984,
+    "validDraws": 29,
+    "fallbackDraws": 22,
+    "preparationMs": 3.6999999284744263
+  }
+}

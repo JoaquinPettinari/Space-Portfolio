@@ -1,0 +1,15 @@
+.performance-overlay {
+  position: fixed;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 100;
+  padding: 5px 8px;
+  border: 1px solid #45d6df55;
+  border-radius: 5px;
+  background: #041016e8;
+  color: #b7eef0;
+  font: clamp(10px, 0.75vw, 13px) / 1.5 monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  pointer-events: none;
+}

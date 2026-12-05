@@ -1,4 +1,5 @@
 import { BRIDGE_OFFSET_Z } from '../src/game/world/bridgePlacement'
+import { repairRelay } from './helpers/relay'
 import { TERMINAL_SCREENS } from '../src/game/interaction/station'
 import { expect, test, type Page } from '@playwright/test'
 import {
@@ -47,7 +48,7 @@ test('arrival power is online without a switch interaction', async ({
   await enter(page)
   expect((await protocol(page)).completed).toEqual(['lighting'])
   expect((await snapshot(page)).powerSwitchCount).toBe(0)
-  expect((await snapshot(page)).cabinLighting.ambientIntensity).toBe(0.5)
+  expect((await snapshot(page)).cabinLighting.ambientIntensity).toBe(0.38)
   expect((await snapshot(page)).session.bulkheadPhase).toBe('closed')
 })
 
@@ -106,6 +107,7 @@ test('cancelled Crew Access does not authenticate', async ({ page }) => {
 test('physical Communications preserves Skip, validation and accepted retry', async ({
   page,
 }) => {
+  test.setTimeout(240_000)
   let sends = 0
   await page.route('**/api/contact', async (route) => {
     sends++
@@ -117,6 +119,7 @@ test('physical Communications preserves Skip, validation and accepted retry', as
     )
   })
   await enterObservationRoom(page)
+  await repairRelay(page)
   await forwardStation(page, 1)
   await page.keyboard.press('e')
   const dialog = page.getByRole('dialog', { name: 'Earth Communications' })

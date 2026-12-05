@@ -11,6 +11,7 @@ export function TerminalPanel({
   physical = false,
   subtitle,
   communications = false,
+  headerAside,
 }: {
   title: string
   onClose: () => void
@@ -18,6 +19,7 @@ export function TerminalPanel({
   physical?: boolean
   subtitle?: ReactNode
   communications?: boolean
+  headerAside?: ReactNode
 }) {
   const id = useId()
   const close = useRef<HTMLButtonElement>(null)
@@ -58,6 +60,7 @@ export function TerminalPanel({
               {communications && <Satellite size={27} aria-hidden="true" />}
               {title}
             </h1>
+            {headerAside}
           </header>
           <div className="desktop-content portfolio-content">{children}</div>
           {subtitle}

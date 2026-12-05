@@ -1,0 +1,12 @@
+[
+  "src/game/rendering/opaqueFaceCoverage.ts",
+  "src/game/rendering/opaqueFaceCoverage.test.ts",
+  "src/game/rendering/opaqueSectorCoverage.ts",
+  "src/game/rendering/opaqueSectorCoverage.test.ts",
+  "src/game/rendering/sectorIndices.ts",
+  "src/game/rendering/sectorIndices.test.ts",
+  "src/game/rendering/sectorVisibility.ts",
+  "src/game/rendering/SectorVisibilityController.tsx",
+  "e2e/sector-parity.spec.ts",
+  "e2e/fixtures/sectorParity.ts"
+]

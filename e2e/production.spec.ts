@@ -120,3 +120,30 @@ test('starts directly in the production station and keeps portfolio access secon
   expect(errors).toHaveLength(1)
   expect(errors[0]).toMatch(/Content Security Policy|script-src/)
 })
+
+test('remembers a watched docking movie after reload', async ({ page }) => {
+  test.setTimeout(180_000)
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/')
+  await expect(page.locator('[data-intro-phase]')).toHaveAttribute(
+    'data-intro-phase',
+    'cinematic',
+    { timeout: 30_000 },
+  )
+  await expect(page.getByLabel('Game controls')).toBeVisible({
+    timeout: 90_000,
+  })
+  const movies: string[] = []
+  page.on('request', (request) => {
+    if (request.url().endsWith('circular-arrival-intro.mp4'))
+      movies.push(request.url())
+  })
+  await page.reload()
+  await expect(page.getByLabel('Game controls')).toBeVisible({
+    timeout: 90_000,
+  })
+  expect(movies).toEqual([])
+  await expect(page.locator('video.docking-intro__video')).toHaveCount(0)
+  expect(errors).toEqual([])
+})

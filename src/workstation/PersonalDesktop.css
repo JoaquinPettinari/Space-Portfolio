@@ -334,7 +334,7 @@
   max-height: 170px;
 }
 .personal-terminal .personal-desktop :focus-visible {
-  outline-color: var(--terminal-warm);
+  outline-color: var(--terminal-accent);
 }
 .personal-terminal .desktop-footer {
   height: 44px;

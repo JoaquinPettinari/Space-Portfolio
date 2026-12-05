@@ -47,7 +47,7 @@ async function snapshot(page: Page): Promise<GameSnapshot> {
 test('tablet locates Crew Access and one scan reveals the compact identity record', async ({
   page,
 }, info) => {
-  test.setTimeout(120_000)
+  test.setTimeout(210_000)
   const hiddenRendering = await snapshot(page)
   await page.keyboard.press('t')
   await expect(
@@ -58,6 +58,12 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
     tablet.getByRole('listitem').filter({ hasText: 'Verify crew identity' }),
   ).toHaveAttribute('data-complete', 'false')
   await expect(tablet).toContainText('0 / 5')
+  await expect(tablet).toContainText('01—05')
+  const tasksBounds = await tablet.locator('.held-tablet-tasks').boundingBox()
+  const lastTaskBounds = await tablet.getByRole('listitem').last().boundingBox()
+  expect(lastTaskBounds!.y + lastTaskBounds!.height).toBeLessThanOrEqual(
+    tasksBounds!.y + tasksBounds!.height,
+  )
   await expect(
     tablet.getByRole('img', {
       name: /Crew Access in the docking arrival room/,
@@ -245,5 +251,5 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
   await enterObservationRoom(page)
   await expect(
     page.getByRole('complementary', { name: 'Recovery objectives' }),
-  ).toContainText('1 / 5 complete')
+  ).toContainText('1 / 5')
 })

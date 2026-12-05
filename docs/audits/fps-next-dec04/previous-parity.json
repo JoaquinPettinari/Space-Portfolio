@@ -1,0 +1,373 @@
+{
+  "optimizedMaterials": 24,
+  "results": [
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        1.7,
+        0
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 486707,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 81.39999997615814
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        -8,
+        1.7,
+        17.065
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 517914,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 81.10000002384186
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        3.2,
+        15
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 510120,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 67.5
+      }
+    },
+    {
+      "pose": [
+        2,
+        1.7,
+        15.2,
+        0,
+        0.2,
+        16
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518113,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 68.60000002384186
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        8,
+        1.7,
+        17
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518358,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 79.5
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        15.2,
+        0,
+        1.7,
+        21
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518081,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 63.299999952316284
+      }
+    },
+    {
+      "pose": [
+        -2,
+        1.7,
+        18,
+        -4,
+        2.4,
+        18
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518400,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 67.60000002384186
+      }
+    },
+    {
+      "pose": [
+        1.5,
+        1.7,
+        18,
+        3.5,
+        0.4,
+        17
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518316,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 63.199999928474426
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        1.7,
+        0
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 483603,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 65.59999990463257
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        -8,
+        1.7,
+        17.065
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 516628,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 63.90000009536743
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        3.2,
+        15
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 506834,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 67
+      }
+    },
+    {
+      "pose": [
+        2,
+        1.7,
+        15.2,
+        0,
+        0.2,
+        16
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 517744,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 63.300000071525574
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        8,
+        1.7,
+        17
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 512573,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 71.29999995231628
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        15.2,
+        0,
+        1.7,
+        21
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 512738,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 67.39999997615814
+      }
+    },
+    {
+      "pose": [
+        -2,
+        1.7,
+        18,
+        -4,
+        2.4,
+        18
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 518400,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 65.20000004768372
+      }
+    },
+    {
+      "pose": [
+        1.5,
+        1.7,
+        18,
+        3.5,
+        0.4,
+        17
+      ],
+      "power": 0.12,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 516777,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 8,
+        "fallbackDraws": 4,
+        "preparationMs": 67.09999990463257
+      }
+    }
+  ]
+}

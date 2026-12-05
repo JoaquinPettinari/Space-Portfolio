@@ -1,0 +1,28 @@
+{
+  "source": "cruz-del-sur-relay-port-disconnected.blend",
+  "coordinateSpace": "World Y-up; no offset",
+  "sourceObjects": 226,
+  "bytes": 1161448,
+  "batches": 24,
+  "triangles": 25065,
+  "materialAdaptation": "PBR colors/metal/roughness and geometric bevels preserved. Procedural micro-bump not exported.",
+  "lightsExported": false,
+  "runtimeCables": true,
+  "removableServiceCoverExported": false,
+  "wallBoundsYUp": [
+    [
+      -3.45,
+      0,
+      2.195
+    ],
+    [
+      -1.85,
+      3.35,
+      2.285
+    ]
+  ],
+  "removedNicheTriangles": 6220,
+  "removedNicheComponents": 30,
+  "preservedTransitionImages": 64,
+  "transitionImagesReencoded": false
+}

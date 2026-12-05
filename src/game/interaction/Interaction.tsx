@@ -12,6 +12,7 @@ import {
 
 export function Interaction({
   active,
+  relayEnabled,
   mode,
   onTarget,
   onMode,
@@ -23,6 +24,7 @@ export function Interaction({
   onRadio,
 }: {
   active: boolean
+  relayEnabled: boolean
   mode: StationMode
   onTarget: (target: StationTarget) => void
   onMode: (mode: StationMode) => void
@@ -56,7 +58,8 @@ export function Interaction({
       if (
         hit &&
         hit.distance <= INTERACTION_DISTANCE &&
-        isStationTarget(kind)
+        isStationTarget(kind) &&
+        (kind !== 'relay' || relayEnabled)
       ) {
         next = kind
       }
@@ -70,6 +73,9 @@ export function Interaction({
   const key = useEffectEvent((event: KeyboardEvent) => {
     if (!active || event.repeat) return
     if (event.code === 'KeyE') {
+      // Availability may change between the last raycast and this key event.
+      if (mode === 'walking' && target.current === 'relay' && !relayEnabled)
+        return
       if (isRadioAction(target.current)) {
         event.preventDefault()
         onRadio(target.current)

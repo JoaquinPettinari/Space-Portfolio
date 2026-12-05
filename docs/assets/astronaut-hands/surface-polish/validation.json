@@ -1,0 +1,198 @@
+{
+  "rigUnchanged": true,
+  "weightsUnchanged": true,
+  "source": "astronaut-hands.blend",
+  "candidate": "astronaut-hands-surface-polished.blend",
+  "objects": [
+    {
+      "object": "HAND_SURFACE.L",
+      "changedVertices": 3407,
+      "maxDisplacementM": 0.0006877023987659544
+    },
+    {
+      "object": "Dorsal metacarpal pad.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad index0.L",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0004886417975300723
+    },
+    {
+      "object": "Grip pad index1.L",
+      "changedVertices": 172,
+      "maxDisplacementM": 0.00043343318964306085
+    },
+    {
+      "object": "Grip pad index2.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad middle0.L",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0005069939601207687
+    },
+    {
+      "object": "Grip pad middle1.L",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0004489054040316954
+    },
+    {
+      "object": "Grip pad middle2.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad ring0.L",
+      "changedVertices": 188,
+      "maxDisplacementM": 0.0004541999929336928
+    },
+    {
+      "object": "Grip pad ring1.L",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0003980892651897385
+    },
+    {
+      "object": "Grip pad ring2.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad pinky0.L",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.00037956753264100577
+    },
+    {
+      "object": "Grip pad pinky1.L",
+      "changedVertices": 165,
+      "maxDisplacementM": 0.0003319979266648484
+    },
+    {
+      "object": "Grip pad pinky2.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad thumb0.L",
+      "changedVertices": 93,
+      "maxDisplacementM": 0.00024342451741118584
+    },
+    {
+      "object": "Grip pad thumb1.L",
+      "changedVertices": 165,
+      "maxDisplacementM": 0.0006762539110164809
+    },
+    {
+      "object": "Grip pad thumb2.L",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "HAND_SLEEVE.L",
+      "changedVertices": 480,
+      "maxDisplacementM": 0.0005371391991821198
+    },
+    {
+      "object": "HAND_STITCHING.L",
+      "changedVertices": 1962,
+      "maxDisplacementM": 0.0006617332453445917
+    },
+    {
+      "object": "HAND_SURFACE.R",
+      "changedVertices": 3401,
+      "maxDisplacementM": 0.0006881896177103533
+    },
+    {
+      "object": "Dorsal metacarpal pad.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad index0.R",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0004889631744150649
+    },
+    {
+      "object": "Grip pad index1.R",
+      "changedVertices": 173,
+      "maxDisplacementM": 0.00043345113603309354
+    },
+    {
+      "object": "Grip pad index2.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad middle0.R",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0005069855830200017
+    },
+    {
+      "object": "Grip pad middle1.R",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.00044899452022792517
+    },
+    {
+      "object": "Grip pad middle2.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad ring0.R",
+      "changedVertices": 191,
+      "maxDisplacementM": 0.00045423398570369294
+    },
+    {
+      "object": "Grip pad ring1.R",
+      "changedVertices": 179,
+      "maxDisplacementM": 0.0003980888011199051
+    },
+    {
+      "object": "Grip pad ring2.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad pinky0.R",
+      "changedVertices": 180,
+      "maxDisplacementM": 0.0003796597432797502
+    },
+    {
+      "object": "Grip pad pinky1.R",
+      "changedVertices": 165,
+      "maxDisplacementM": 0.00033200576631211594
+    },
+    {
+      "object": "Grip pad pinky2.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "Grip pad thumb0.R",
+      "changedVertices": 93,
+      "maxDisplacementM": 0.0002435067675902644
+    },
+    {
+      "object": "Grip pad thumb1.R",
+      "changedVertices": 170,
+      "maxDisplacementM": 0.0006768766655178484
+    },
+    {
+      "object": "Grip pad thumb2.R",
+      "changedVertices": 0,
+      "maxDisplacementM": 0
+    },
+    {
+      "object": "HAND_SLEEVE.R",
+      "changedVertices": 480,
+      "maxDisplacementM": 0.0005443129154818387
+    },
+    {
+      "object": "HAND_STITCHING.R",
+      "changedVertices": 1957,
+      "maxDisplacementM": 0.0006623415119221405
+    }
+  ]
+}

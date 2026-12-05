@@ -5,6 +5,7 @@ import { getCurrentObjective, type ProtocolState } from '../protocol'
 
 it('shows real objectives, completed state and current room map without stealing keyboard input', () => {
   const state: ProtocolState = {
+    relay: [],
     version: 1,
     completed: ['lighting', 'tablet'],
     guidance: 'active',
@@ -33,7 +34,12 @@ it('shows real objectives, completed state and current room map without stealing
 it('keeps completed objectives visible when guidance is skipped', () => {
   render(
     <HeldTabletDisplay
-      state={{ version: 1, completed: ['tablet'], guidance: 'skipped' }}
+      state={{
+        version: 1,
+        completed: ['tablet'],
+        guidance: 'skipped',
+        relay: [],
+      }}
       currentObjective={null}
     />,
   )

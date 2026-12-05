@@ -6,6 +6,8 @@ let reduced = false
 let preferenceChanged: (() => void) | undefined
 beforeEach(async () => {
   vi.resetModules()
+  vi.stubEnv('DEV', false)
+  localStorage.clear()
   vi.doMock('react', () => React)
   reduced = false
   preferenceChanged = undefined
@@ -27,6 +29,7 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
   vi.doUnmock('react')
 })
 function media() {
@@ -223,4 +226,64 @@ it('clears autoplay recovery controls when continuing without the movie', async 
   act(() => result.current.setInteriorReady(true))
   expect(result.current.phase).toBe('revealing')
   expect(result.current.playbackBlocked).toBe(false)
+})
+
+it('skips the movie in development but still waits for the interior', async () => {
+  vi.stubEnv('DEV', true)
+  vi.resetModules()
+  const module = await import('./useDockingIntro')
+  const { result } = renderHook(() => module.useDockingIntro())
+  expect(result.current.phase).toBe('waiting-interior')
+  expect(result.current.shouldLoadGame).toBe(true)
+  expect(result.current.complete).toBe(false)
+  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
+  act(() => result.current.setInteriorReady(true))
+  expect(result.current.phase).toBe('revealing')
+})
+
+it('remembers a finished movie across reloads and allows manual replay', async () => {
+  const first = renderHook(() => introModule.useDockingIntro())
+  act(() => first.result.current.onVideoEnded())
+  first.unmount()
+  vi.resetModules()
+  const module = await import('./useDockingIntro')
+  const { result } = renderHook(() => module.useDockingIntro())
+  expect(result.current.phase).toBe('waiting-interior')
+  act(() => result.current.setInteriorReady(true))
+  act(() => result.current.onPresentationEnd('docking-open-left'))
+  expect(result.current.complete).toBe(true)
+  act(() => result.current.replayIntro())
+  expect(result.current.phase).toBe('loading-exterior')
+  expect(result.current.shouldLoadGame).toBe(true)
+  const movie = media()
+  act(() => {
+    result.current.videoRef(movie.video)
+    result.current.onVideoMetadata()
+  })
+  expect(movie.video.currentTime).toBe(0)
+})
+
+it('does not mark an interrupted or skipped movie as watched', async () => {
+  const first = renderHook(() => introModule.useDockingIntro())
+  act(() => first.result.current.continueWithoutVideo())
+  first.unmount()
+  vi.resetModules()
+  const module = await import('./useDockingIntro')
+  const next = renderHook(() => module.useDockingIntro())
+  expect(next.result.current.phase).toBe('loading-exterior')
+})
+
+it('tolerates unavailable browser storage', async () => {
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    throw new Error('disabled')
+  })
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('disabled')
+  })
+  vi.resetModules()
+  const module = await import('./useDockingIntro')
+  const { result } = renderHook(() => module.useDockingIntro())
+  expect(result.current.phase).toBe('loading-exterior')
+  act(() => result.current.onVideoEnded())
+  expect(result.current.phase).toBe('fading')
 })

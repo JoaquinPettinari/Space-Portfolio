@@ -1,3 +1,6 @@
+import { FolderOpen } from 'lucide-react'
+import { getTacticalGuidance } from '../missions'
+import { relayOnline } from '../relay'
 import { useReducedMotionRef } from '../useReducedMotionRef'
 import { useMemo, useRef } from 'react'
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
@@ -46,6 +49,10 @@ export function TacticalStation({
     model.current.rotation.y += Math.min(delta, 0.05) * 0.18
     if (active) invalidate()
   })
+  const next = getTacticalGuidance(
+    protocol.completed,
+    relayOnline(protocol.relay),
+  )
   const screen = TERMINAL_SCREENS.tactical
   return (
     <>
@@ -105,7 +112,21 @@ export function TacticalStation({
           distanceFactor={terminalHtmlScale('tactical')}
         >
           <div className="tactical-terminal">
-            <TerminalPanel physical title="Tactical Table" onClose={onClose}>
+            <TerminalPanel
+              physical
+              title="Tactical Table"
+              onClose={onClose}
+              headerAside={
+                <div className="tactical-next">
+                  <FolderOpen aria-hidden="true" />
+                  <span>
+                    {next
+                      ? 'Next step: ' + next.title
+                      : 'Inspection complete · Report remains available'}
+                  </span>
+                </div>
+              }
+            >
               <TacticalPanel
                 onDiagnostics={onDiagnostics}
                 protocol={protocol}

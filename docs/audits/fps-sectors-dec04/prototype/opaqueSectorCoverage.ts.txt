@@ -1,0 +1,314 @@
+import { Box3, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
+import { BULKHEAD_DEPTH } from '../world/bulkhead'
+import { trianglesCoverRectangle, type Triangle2 } from './opaqueFaceCoverage'
+
+export type OpaqueRectangle = {
+  left: number
+  right: number
+  bottom: number
+  top: number
+  z: number
+}
+const inset = 0.002
+const minSlope = (v: number, d: number, r: number) =>
+  Math.min(
+    (v - r) / (d - r),
+    (v - r) / (d + r),
+    (v + r) / (d - r),
+    (v + r) / (d + r),
+  )
+const maxSlope = (v: number, d: number, r: number) =>
+  Math.max(
+    (v - r) / (d - r),
+    (v - r) / (d + r),
+    (v + r) / (d - r),
+    (v + r) / (d + r),
+  )
+
+/** Only complete axis-aligned quads made from two complementary opaque triangles.
+ * No convex hulls: those would silently fill windows, seams and holes. */
+export function bulkheadRectangles(scene: Object3D): OpaqueRectangle[] {
+  const found: OpaqueRectangle[] = []
+  const a = new Vector3(),
+    b = new Vector3(),
+    c = new Vector3()
+  scene.traverseVisible((node) => {
+    if (
+      !(node instanceof Mesh) ||
+      (!/^CABIN_MASTER_(cabin_|LEAF_)/.test(node.name) &&
+        node.name !== 'bulkhead-material-batch')
+    )
+      return
+    const material = node.material
+    if (
+      !(material instanceof MeshStandardMaterial) ||
+      material.transparent ||
+      material.opacity !== 1 ||
+      material.alphaTest ||
+      material.alphaMap ||
+      material.alphaHash ||
+      material.displacementMap ||
+      !material.depthWrite ||
+      !material.colorWrite ||
+      !material.visible ||
+      material.wireframe
+    )
+      return
+    const position = node.geometry.getAttribute('position'),
+      index = node.geometry.index
+    if (!position) return
+    const pairs = new Map<string, { mask: number; rect: OpaqueRectangle }>()
+    const planes = new Map<
+      string,
+      {
+        z: number
+        triangles: Triangle2[]
+        left: number
+        right: number
+        bottom: number
+        top: number
+      }
+    >()
+    for (let i = 0, count = index?.count ?? position.count; i < count; i += 3) {
+      a.fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(
+        node.matrixWorld,
+      )
+      b.fromBufferAttribute(
+        position,
+        index ? index.getX(i + 1) : i + 1,
+      ).applyMatrix4(node.matrixWorld)
+      c.fromBufferAttribute(
+        position,
+        index ? index.getX(i + 2) : i + 2,
+      ).applyMatrix4(node.matrixWorld)
+      if (
+        a.z < BULKHEAD_DEPTH - 0.7 ||
+        a.z > BULKHEAD_DEPTH + 0.7 ||
+        Math.abs(a.z - b.z) > 1e-6 ||
+        Math.abs(a.z - c.z) > 1e-6
+      )
+        continue
+      // Only faces wound toward the arrival room (+Z), regardless of material sidedness.
+      if ((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) <= 0) continue
+      const left = Math.min(a.x, b.x, c.x),
+        right = Math.max(a.x, b.x, c.x)
+      const bottom = Math.min(a.y, b.y, c.y),
+        top = Math.max(a.y, b.y, c.y)
+      if ((right - left) * (top - bottom) < 0.01) continue
+      // Include polygon fans as well as triangulated rectangles. The coverage
+      // certificate below uses the union of real faces, not their convex hull.
+      const planeKey = a.z.toFixed(5)
+      let plane = planes.get(planeKey)
+      if (!plane) {
+        plane = { z: a.z, triangles: [], left, right, bottom, top }
+        planes.set(planeKey, plane)
+      }
+      if (Math.abs(plane.z - a.z) < 1e-6) {
+        plane.triangles.push([
+          [a.x, a.y],
+          [b.x, b.y],
+          [c.x, c.y],
+        ])
+        plane.left = Math.min(plane.left, left)
+        plane.right = Math.max(plane.right, right)
+        plane.bottom = Math.min(plane.bottom, bottom)
+        plane.top = Math.max(plane.top, top)
+      }
+      let mask = 0
+      for (const point of [a, b, c]) {
+        const x =
+          Math.abs(point.x - left) < 1e-6
+            ? 0
+            : Math.abs(point.x - right) < 1e-6
+              ? 1
+              : -1
+        const y =
+          Math.abs(point.y - bottom) < 1e-6
+            ? 0
+            : Math.abs(point.y - top) < 1e-6
+              ? 1
+              : -1
+        if (x < 0 || y < 0) {
+          mask = 0
+          break
+        }
+        mask |= 1 << (y === 0 ? x : 3 - x)
+      }
+      if (![7, 11, 13, 14].includes(mask)) continue
+      const key = [left, right, bottom, top, a.z]
+        .map((value) => value.toFixed(5))
+        .join(',')
+      const previous = pairs.get(key)
+      const rect = { left, right, bottom, top, z: a.z }
+      if (
+        previous &&
+        ((previous.mask & mask) === 5 || (previous.mask & mask) === 10)
+      ) {
+        // Intersection of the measured extents, then an inward numerical safety margin.
+        found.push({
+          left: Math.max(left, previous.rect.left) + inset,
+          right: Math.min(right, previous.rect.right) - inset,
+          bottom: Math.max(bottom, previous.rect.bottom) + inset,
+          top: Math.min(top, previous.rect.top) - inset,
+          z: Math.min(a.z, previous.rect.z),
+        })
+        pairs.delete(key)
+      } else pairs.set(key, { mask, rect })
+    }
+    for (const plane of planes.values()) {
+      if ((plane.right - plane.left) * (plane.top - plane.bottom) < 0.1)
+        continue
+      for (const shrink of [0.02, 0.08, 0.15, 0.25]) {
+        const dx = (plane.right - plane.left) * shrink + inset,
+          dy = (plane.top - plane.bottom) * shrink + inset
+        const left = plane.left + dx,
+          right = plane.right - dx,
+          bottom = plane.bottom + dy,
+          top = plane.top - dy
+        if (
+          trianglesCoverRectangle(plane.triangles, [
+            [left, bottom],
+            [right, bottom],
+            [right, top],
+            [left, top],
+          ])
+        ) {
+          found.push({ left, right, bottom, top, z: plane.z })
+          break
+        }
+      }
+    }
+  })
+  // Omitting small occluders can only leave extra geometry visible.
+  return found
+    .filter((r) => r.right > r.left && r.top > r.bottom)
+    .sort(
+      (a, b) =>
+        (b.right - b.left) * (b.top - b.bottom) -
+        (a.right - a.left) * (a.top - a.bottom),
+    )
+    .slice(0, 64)
+}
+
+/** Projection onto camera-relative X/Z, Y/Z slopes. Does not depend on camera yaw.
+ * Reusable subtraction buffers preserve holes between occluders without frame allocations. */
+export class OcclusionCoverage {
+  private readonly rectangles: Float64Array
+  private current = new Float64Array(1024)
+  private next = new Float64Array(1024)
+  private minZ = Infinity
+  private maxZ = -Infinity
+  private camera = new Vector3()
+  private valid = false
+  private radius = 0
+  private readonly source: readonly OpaqueRectangle[]
+  constructor(source: readonly OpaqueRectangle[]) {
+    this.source = source
+    this.rectangles = new Float64Array(source.length * 4)
+    for (const rect of source) {
+      this.minZ = Math.min(this.minZ, rect.z)
+      this.maxZ = Math.max(this.maxZ, rect.z)
+    }
+  }
+  update(camera: Vector3, radius = 0) {
+    this.camera.copy(camera)
+    this.radius = radius
+    this.valid = this.source.length > 0 && camera.z > this.maxZ + 0.25 + radius
+    if (!this.valid) return
+    for (let i = 0; i < this.source.length; i++) {
+      const r = this.source[i],
+        distance = camera.z - r.z
+      const offset = i * 4
+      this.rectangles[offset] = maxSlope(r.left - camera.x, distance, radius)
+      this.rectangles[offset + 1] = minSlope(
+        r.right - camera.x,
+        distance,
+        radius,
+      )
+      this.rectangles[offset + 2] = maxSlope(
+        r.bottom - camera.y,
+        distance,
+        radius,
+      )
+      this.rectangles[offset + 3] = minSlope(r.top - camera.y, distance, radius)
+    }
+  }
+  hides(bounds: Box3) {
+    if (!this.valid || bounds.isEmpty() || bounds.max.z >= this.minZ - 0.01)
+      return false
+    const near = this.camera.z - bounds.max.z,
+      far = this.camera.z - bounds.min.z
+    const x0 = bounds.min.x - this.camera.x,
+      x1 = bounds.max.x - this.camera.x
+    const y0 = bounds.min.y - this.camera.y,
+      y1 = bounds.max.y - this.camera.y
+    this.current[0] = Math.min(
+      minSlope(x0, near, this.radius),
+      minSlope(x0, far, this.radius),
+    )
+    this.current[1] = Math.max(
+      maxSlope(x1, near, this.radius),
+      maxSlope(x1, far, this.radius),
+    )
+    this.current[2] = Math.min(
+      minSlope(y0, near, this.radius),
+      minSlope(y0, far, this.radius),
+    )
+    this.current[3] = Math.max(
+      maxSlope(y1, near, this.radius),
+      maxSlope(y1, far, this.radius),
+    )
+    let count = 4
+    for (let r = 0; r < this.rectangles.length; r += 4) {
+      let nextCount = 0
+      for (let i = 0; i < count; i += 4) {
+        const l = this.current[i],
+          h = this.current[i + 1],
+          b = this.current[i + 2],
+          t = this.current[i + 3]
+        const il = Math.max(l, this.rectangles[r]),
+          ih = Math.min(h, this.rectangles[r + 1])
+        const ib = Math.max(b, this.rectangles[r + 2]),
+          it = Math.min(t, this.rectangles[r + 3])
+        if (nextCount + 16 > this.next.length) return false
+        if (il >= ih || ib >= it) {
+          this.next[nextCount++] = l
+          this.next[nextCount++] = h
+          this.next[nextCount++] = b
+          this.next[nextCount++] = t
+          continue
+        }
+        if (b < ib) {
+          this.next[nextCount++] = l
+          this.next[nextCount++] = h
+          this.next[nextCount++] = b
+          this.next[nextCount++] = ib
+        }
+        if (it < t) {
+          this.next[nextCount++] = l
+          this.next[nextCount++] = h
+          this.next[nextCount++] = it
+          this.next[nextCount++] = t
+        }
+        if (l < il) {
+          this.next[nextCount++] = l
+          this.next[nextCount++] = il
+          this.next[nextCount++] = ib
+          this.next[nextCount++] = it
+        }
+        if (ih < h) {
+          this.next[nextCount++] = ih
+          this.next[nextCount++] = h
+          this.next[nextCount++] = ib
+          this.next[nextCount++] = it
+        }
+      }
+      if (nextCount === 0) return true
+      const swap = this.current
+      this.current = this.next
+      this.next = swap
+      count = nextCount
+    }
+    return false
+  }
+}

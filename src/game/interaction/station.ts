@@ -8,6 +8,7 @@ import { COMMAND_POSES } from '../world/commandLayout'
 import { bridgePoint } from '../world/bridgePlacement'
 import { TACTICAL_SCREEN } from '../world/tacticalDisplayLayout'
 import { GALLEY_RADIO } from '../world/galleyLayout'
+import { RELAY_MOUNT_OFFSET_Z } from '../world/relayMountLayout'
 const BRIDGE_MONITORS = {
   computer: {
     ...COMMAND_POSES.computer,
@@ -19,6 +20,7 @@ const BRIDGE_MONITORS = {
   },
 }
 export type StationMode =
+  | 'relay'
   | 'navigation'
   | 'tactical'
   | 'walking'
@@ -28,6 +30,7 @@ export type StationMode =
   | 'arcade'
   | 'crew'
 export const STATION_TARGETS = [
+  'relay',
   'navigation',
   'docking',
   'tactical',
@@ -89,6 +92,7 @@ export function wallMonitorDistance(aspect: number) {
   return monitorDistance(aspect, 1.3, 1.1)
 }
 export type TerminalKind =
+  | 'relay'
   | 'computer'
   | 'communications'
   | 'personal'
@@ -101,6 +105,13 @@ export type TerminalKind =
  * Keep the user's UI layout independent from camera fitting and Html scale.
  */
 export const TERMINAL_SCREENS = {
+  relay: {
+    position: [-2.65, 1.55, 2.015 + RELAY_MOUNT_OFFSET_Z],
+    rotation: Math.PI,
+    frame: [1.5, 1.25],
+    display: [1.2, 0.9],
+    pixels: [960, 720],
+  },
   navigation: {
     // Baked world coordinates of the central panoramic display in the bridge GLB.
     position: [0, 1.62, -7.974],
@@ -164,6 +175,7 @@ function terminalView(kind: TerminalKind) {
   }
 }
 const views = {
+  relay: terminalView('relay'),
   navigation: terminalView('navigation'),
   tactical: terminalView('tactical'),
   computer: terminalView('computer'),
@@ -199,6 +211,7 @@ export function interactionMode(
   mode: StationMode,
   target: StationTarget,
 ): StationMode {
+  if (target === 'relay') return 'relay'
   if (target === 'navigation') return 'navigation'
   if (target === 'tactical') return 'tactical'
   if (target === 'computer') return 'computer'

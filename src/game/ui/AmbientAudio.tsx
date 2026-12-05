@@ -38,6 +38,7 @@ function createAmbience() {
 }
 
 export function AmbientAudio({
+  initialEnabled = true,
   hidden = false,
   suspended = false,
   scanSignal = 0,
@@ -45,6 +46,7 @@ export function AmbientAudio({
   coffeeSignal = 0,
   onEnabledChange,
 }: {
+  initialEnabled?: boolean
   hidden?: boolean
   suspended?: boolean
   scanSignal?: number
@@ -54,9 +56,9 @@ export function AmbientAudio({
 }) {
   const contextRef = useRef<AudioContext | null>(null)
   const heardCoffee = useRef(0)
-  const enabledRef = useRef(false)
+  const enabledRef = useRef(initialEnabled)
   const mountedRef = useRef(false)
-  const [enabled, setEnabled] = useState(false)
+  const [enabled, setEnabled] = useState(initialEnabled)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const supported = typeof AudioContext !== 'undefined'
@@ -76,13 +78,29 @@ export function AmbientAudio({
       setError('Audio paused. Try turning sound on again.')
     })
   })
+  const unlockAudio = useEffectEvent(() => {
+    if (!supported || !enabledRef.current || suspended || document.hidden)
+      return
+    try {
+      if (contextRef.current?.state === 'running') return
+      contextRef.current ??= createAmbience()
+      syncAudio()
+    } catch {
+      setError('Audio is unavailable. You can keep exploring without sound.')
+    }
+  })
   useEffect(() => {
     mountedRef.current = true
+    const onGesture = () => unlockAudio()
+    document.addEventListener('pointerdown', onGesture)
+    document.addEventListener('keydown', onGesture)
     const onVisibility = () => syncAudio()
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       mountedRef.current = false
       document.removeEventListener('visibilitychange', onVisibility)
+      document.removeEventListener('pointerdown', onGesture)
+      document.removeEventListener('keydown', onGesture)
       const context = contextRef.current
       contextRef.current = null
       if (context && context.state !== 'closed')

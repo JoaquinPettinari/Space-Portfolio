@@ -1,4 +1,5 @@
 import { Suspense, useRef, type ReactNode } from 'react'
+import { Html } from '@react-three/drei'
 import { InteriorReady } from './intro/InteriorReady'
 import { Physics } from '@react-three/rapier'
 import { Greybox } from './world/Greybox'
@@ -8,9 +9,12 @@ import { MouseLook } from './player/MouseLook'
 import { Workstation } from './world/Workstation'
 import { StationHighlights } from './world/StationHighlights'
 import { Interaction } from './interaction/Interaction'
+import { TERMINAL_SCREENS } from './interaction/station'
 import { ArchiveScreen } from './world/ArchiveScreen'
 import { TacticalStation } from './world/TacticalStation'
 import { PhysicalTerminal } from './world/PhysicalTerminal'
+import { RelayPanel } from './ui/RelayPanel'
+import { relayAvailable, relayOnline } from './relay'
 import { HandheldTablet } from './world/HandheldTablet'
 import type { useProtocol } from './useProtocol'
 import { CrewAccess } from './world/CrewAccess'
@@ -70,6 +74,7 @@ export function GameWorld({
   const radio = useRef<ShipRadioHandle>(null)
   const { state: protocol, currentObjective } = protocolModel
   const { completed } = protocol
+  const communicationsReady = relayOnline(protocol.relay)
   const {
     playing,
     mode,
@@ -91,7 +96,11 @@ export function GameWorld({
         mode === 'walking' &&
         !transitioning &&
         !tabletRaised && (
-          <StationHighlights target={target} objective={currentObjective?.id} />
+          <StationHighlights
+            target={target}
+            objective={currentObjective?.id}
+            relayReady={communicationsReady}
+          />
         )}
       <Physics
         timeStep={1 / 60}
@@ -107,6 +116,14 @@ export function GameWorld({
         updatePriority={-1}
       >
         <Greybox
+          relayConnected={protocol.relay}
+          relayActive={mode === 'relay'}
+          relayAvailable={
+            relayAvailable(completed) && !suspended && !transitioning
+          }
+          onRelayConnect={(channel) =>
+            protocolModel.dispatch({ type: 'relay-connect', channel })
+          }
           exteriorPaused={suspended || controls.showMouseHint}
           prepareInterior={prepareInterior}
           emergency={!lightsOn}
@@ -171,8 +188,45 @@ export function GameWorld({
           onClose={resumeWalking}
           subtitle={subtitle}
         >
-          <ContactForm onComplete={onTransmission} />
+          {communicationsReady ? (
+            <ContactForm onComplete={onTransmission} />
+          ) : (
+            <div className="relay-locked" role="status">
+              <h2>Long-range link offline</h2>
+              <p>
+                {relayAvailable(completed)
+                  ? 'Reconnect POWER, SIGNAL and SYNC at the Relay Patch Panel.'
+                  : 'Review the expedition archives first to identify the damaged circuits.'}
+              </p>
+              <p>
+                Bridge entrance · Left of the passage, beside the photograph
+                display.
+              </p>
+              <strong>{protocol.relay.length} / 3 circuits connected</strong>
+              <p>Return to the bridge entrance and inspect the relay panel.</p>
+            </div>
+          )}
         </PhysicalTerminal>
+      )}
+      {mode === 'relay' && !transitioning && !suspended && (
+        <Html
+          position={TERMINAL_SCREENS.relay.position}
+          fullscreen
+          calculatePosition={(_object, _camera, size) => [
+            size.width / 2,
+            size.height / 2,
+          ]}
+          style={{ pointerEvents: 'none' }}
+        >
+          <RelayPanel
+            connected={protocol.relay}
+            available={relayAvailable(completed)}
+            onClose={resumeWalking}
+            onConnect={(channel) =>
+              protocolModel.dispatch({ type: 'relay-connect', channel })
+            }
+          />
+        </Html>
       )}
       {mode === 'personal' && !transitioning && (
         <PhysicalTerminal
@@ -203,6 +257,7 @@ export function GameWorld({
         />
       )}
       <Interaction
+        relayEnabled={relayAvailable(completed)}
         onRadio={(action) => radio.current?.press(action)}
         onBulkhead={onBulkhead}
         onCoffee={() => coffee.dispatch('interact')}

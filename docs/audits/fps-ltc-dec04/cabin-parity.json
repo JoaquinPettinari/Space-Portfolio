@@ -1,0 +1,117 @@
+{
+  "optimizedMaterials": 24,
+  "results": [
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        1.7,
+        0
+      ],
+      "power": 1,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 138496
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        -8,
+        1.7,
+        17.065
+      ],
+      "power": 1,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 147314
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        3.2,
+        15
+      ],
+      "power": 1,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 145133
+    },
+    {
+      "pose": [
+        2,
+        1.7,
+        15.2,
+        0,
+        0.2,
+        16
+      ],
+      "power": 1,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 147374
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        1.7,
+        0
+      ],
+      "power": 0.12,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 138090
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        -8,
+        1.7,
+        17.065
+      ],
+      "power": 0.12,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 146915
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        3.2,
+        15
+      ],
+      "power": 0.12,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 144809
+    },
+    {
+      "pose": [
+        2,
+        1.7,
+        15.2,
+        0,
+        0.2,
+        16
+      ],
+      "power": 0.12,
+      "maxDelta": 0,
+      "aboveOne": 0,
+      "nonBlack": 147318
+    }
+  ]
+}

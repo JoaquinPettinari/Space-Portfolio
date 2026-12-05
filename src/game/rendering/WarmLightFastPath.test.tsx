@@ -37,7 +37,7 @@ it('installs final shader hooks at world commit before passive readiness, and re
     </>,
   )
   expect(ready).toHaveBeenCalledWith(
-    expect.stringContaining('zero-contribution-lights-v1'),
+    expect.stringContaining('zero-contribution-lights-v3'),
   )
   expect(material.onBeforeCompile).not.toBe(original)
   view.unmount()

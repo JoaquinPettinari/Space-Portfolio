@@ -5,10 +5,26 @@ import {
   type IntroPhase,
 } from './introSequence'
 
+const INTRO_SEEN_KEY = 'cruz-del-sur:docking-intro-seen'
+function hasSeenIntro() {
+  try {
+    return localStorage.getItem(INTRO_SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+function rememberIntro() {
+  try {
+    localStorage.setItem(INTRO_SEEN_KEY, '1')
+  } catch {
+    // Storage may be disabled; playback and the current session still work.
+  }
+}
+const skipInitialMovie = import.meta.env.DEV || hasSeenIntro()
 const session: { phase: IntroPhase; time: number; loadGame: boolean } = {
-  phase: 'loading-exterior',
+  phase: skipInitialMovie ? 'waiting-interior' : 'loading-exterior',
   time: 0,
-  loadGame: false,
+  loadGame: skipInitialMovie,
 }
 let welcomeDelivered = false
 export function claimArrivalWelcome() {
@@ -104,6 +120,7 @@ export function useDockingIntro(suspended = false) {
     [send],
   )
   const onVideoEnded = useCallback(() => {
+    rememberIntro()
     loadGame()
     send('ended')
   }, [loadGame, send])
@@ -118,6 +135,12 @@ export function useDockingIntro(suspended = false) {
     session.time = 0
     setPlaybackBlocked(false)
     send('retry')
+    setVideoAttempt((value) => value + 1)
+  }, [send])
+  const replayIntro = useCallback(() => {
+    session.time = 0
+    setPlaybackBlocked(false)
+    send('replay')
     setVideoAttempt((value) => value + 1)
   }, [send])
   const onPresentationEnd = useCallback(
@@ -165,6 +188,7 @@ export function useDockingIntro(suspended = false) {
     onPresentationEnd,
     playVideo,
     retryVideo,
+    replayIntro,
     continueWithoutVideo,
     videoAttempt,
   }

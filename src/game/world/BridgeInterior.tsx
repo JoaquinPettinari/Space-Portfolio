@@ -1,3 +1,4 @@
+import { BridgeArchitecturalFinish } from './BridgeArchitecturalFinish'
 import { isWarmPractical, warmPractical } from './warmPracticals'
 import { Bvh, useGLTF } from '@react-three/drei'
 import { CuboidCollider } from '@react-three/rapier'
@@ -5,28 +6,25 @@ import { TRANSITION_CENTER } from './bridgePlacement'
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { Mesh, MeshStandardMaterial } from 'three'
 import { StaticPanels } from './StaticPanels'
-import { SPINE_BACK_PANELS } from './bridgeWallPanels'
 import { trimTransitionBackPanels } from './transitionLayout'
 import { BridgeEnclosure } from './BridgeEnclosure'
 import { installOpaqueDepthProxy } from '../rendering/opaqueDepthProxy'
 
-// Measured static architecture benefits from depth coverage before PBR shading.
+// Keep the starboard closure. The port display has its own authored back:
+// the old full-height panel behind it is no longer part of this corner.
 const backPanels = trimTransitionBackPanels([
-  ...SPINE_BACK_PANELS,
-  ...[-1, 1].map((side) => ({
-    at: [side * 3.07, 1.65, 2.13] as const,
+  {
+    at: [3.07, 1.65, 2.13],
     size: [3.46, 3.3, 0.06] as const,
     color: '#272b2f',
     metalness: 0.35,
     roughness: 0.65,
-  })),
+  },
 ])
 
 /** Static Blender architecture. Screen hit targets and physics remain independent. */
 export function BridgeInterior() {
-  const { scene } = useGLTF(
-    '/models/cruz-del-sur-clean-bridge-transition-ready.glb',
-  )
+  const { scene } = useGLTF('/models/cruz-del-sur-clean-bridge-relay-ready.glb')
   const { root, warmMaterials } = useMemo(() => {
     const root = scene.clone(true)
     const warmMaterials = new Map<MeshStandardMaterial, MeshStandardMaterial>()
@@ -68,6 +66,7 @@ export function BridgeInterior() {
   return (
     <>
       <BridgeEnclosure />
+      <BridgeArchitecturalFinish />
       <StaticPanels panels={backPanels} />
       {/* Spatial index accelerates exact triangle hits without changing the mesh. */}
       <Bvh indirect>

@@ -1,0 +1,78 @@
+// @vitest-environment node
+import {
+  Box3,
+  BoxGeometry,
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  Vector3,
+} from 'three'
+import { expect, it } from 'vitest'
+import { BULKHEAD_DEPTH } from '../world/bulkhead'
+import {
+  bulkheadRectangles,
+  OcclusionCoverage,
+  installSealedBulkheadOcclusion,
+} from './sealedBulkheadOcclusion'
+
+const box = (x0: number, x1: number, z = 0) =>
+  new Box3(new Vector3(x0, -0.5, z - 0.1), new Vector3(x1, 0.5, z))
+it('hides only bounds completely behind opaque coverage, including side views and camera safety', () => {
+  const coverage = new OcclusionCoverage([
+    { left: -1, right: 1, bottom: -1, top: 1, z: 1 },
+  ])
+  coverage.update(new Vector3(0, 0, 3))
+  expect(coverage.hides(box(-0.5, 0.5))).toBe(true)
+  expect(coverage.hides(box(-2, 0.5))).toBe(false)
+  expect(coverage.hides(box(-0.5, 0.5, 1.1))).toBe(false)
+  coverage.update(new Vector3(10, 0, 3))
+  expect(coverage.hides(box(-0.5, 0.5))).toBe(false)
+  coverage.update(new Vector3(0, 0, 1.1))
+  expect(coverage.hides(box(-0.5, 0.5))).toBe(false)
+  coverage.update(new Vector3(0, 0, -1))
+  expect(coverage.hides(box(-0.5, 0.5, -2))).toBe(false)
+})
+
+it('preserves even narrow holes between opaque rectangles', () => {
+  const coverage = new OcclusionCoverage([
+    { left: -1, right: -0.001, bottom: -1, top: 1, z: 1 },
+    { left: 0.001, right: 1, bottom: -1, top: 1, z: 1 },
+  ])
+  coverage.update(new Vector3(0, 0, 3))
+  expect(coverage.hides(box(-0.5, 0.5))).toBe(false)
+  expect(coverage.hides(box(-0.8, -0.4))).toBe(true)
+})
+
+it('extracts opaque faces, excludes transparent glazing, and restores hidden batches on cleanup', () => {
+  const root = new Group()
+  const material = new MeshStandardMaterial()
+  const geometry = new BoxGeometry(3, 3, 0.1)
+  const wall = new Mesh(geometry, material)
+  wall.name = 'CABIN_MASTER_cabin_test_wall'
+  wall.position.z = BULKHEAD_DEPTH
+  const candidate = new Mesh(new BoxGeometry(0.5, 0.5, 0.5), material)
+  candidate.name = 'REFINED_bridge_test'
+  candidate.position.z = BULKHEAD_DEPTH - 5
+  root.add(wall, candidate)
+  root.updateMatrixWorld(true)
+  expect(bulkheadRectangles(root)).toHaveLength(1)
+  material.transparent = true
+  expect(bulkheadRectangles(root)).toHaveLength(0)
+  material.transparent = false
+  const controller = installSealedBulkheadOcclusion(root)
+  controller.update(new Vector3(0, 0, BULKHEAD_DEPTH + 3))
+  expect(candidate.visible).toBe(false)
+  candidate.position.x = 20
+  root.updateMatrixWorld(true)
+  controller.update(new Vector3(0, 0, BULKHEAD_DEPTH + 3))
+  expect(candidate.visible).toBe(true)
+  candidate.position.x = 0
+  root.updateMatrixWorld(true)
+  controller.update(new Vector3(0, 0, BULKHEAD_DEPTH + 3))
+  expect(candidate.visible).toBe(false)
+  controller.dispose()
+  expect(candidate.visible).toBe(true)
+  candidate.geometry.dispose()
+  geometry.dispose()
+  material.dispose()
+})

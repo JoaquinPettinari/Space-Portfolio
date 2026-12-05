@@ -364,43 +364,6 @@
   }
 }
 
-/* Mission state is shared with the tablet; the HUD only displays it. */
-.mission-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-  display: grid;
-  gap: clamp(0.375rem, 0.92vh, 0.625rem);
-}
-.mission-checklist li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  color: var(--hud-text);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.mission-checklist li[data-complete='true'] {
-  color: var(--hud-muted);
-}
-.mission-checklist li[aria-current='step'] {
-  color: var(--hud-cyan-light);
-}
-.mission-checklist__box {
-  flex: 0 0 clamp(1rem, 1.04vw, 1.25rem);
-  height: clamp(1rem, 1.04vw, 1.25rem);
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  text-align: center;
-  color: var(--hud-cyan);
-}
-.mission-checklist__status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 .mission-hud {
   max-height: calc(100dvh - 350px);
   overflow-y: auto;
@@ -513,12 +476,6 @@
     max-height: calc(100dvh - 220px);
     width: 260px;
   }
-  .mission-checklist {
-    gap: 5px;
-  }
-  .mission-checklist li {
-    font-size: 12px;
-  }
   .hud-controls {
     display: none;
   }
@@ -562,4 +519,128 @@
 .hud-brand__icon svg {
   width: 85%;
   height: 85%;
+}
+
+.mission-next-action {
+  border-left: 3px solid var(--hud-cyan-light);
+  padding: 8px 10px;
+  background: #0b71852b;
+  color: #d7fbff;
+  font-size: clamp(0.72rem, 0.83vw, 0.9rem);
+  line-height: 1.45;
+}
+
+.hud-audio-status {
+  position: fixed;
+  top: var(--hud-edge);
+  right: var(--hud-edge);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--hud-border);
+  border-radius: 16px;
+  background: #031720eb;
+  color: #e9f5fa;
+  z-index: 25;
+  font-size: clamp(0.7rem, 0.9vw, 0.95rem);
+  pointer-events: none;
+}
+.hud-audio-status small {
+  display: block;
+  margin-top: 4px;
+  color: var(--hud-cyan-light);
+}
+.mission-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mission-heading .eyebrow {
+  margin: 0 0 14px;
+}
+.mission-heading > span {
+  white-space: nowrap;
+  color: #c5e9ef;
+  font-size: 0.8rem;
+}
+.mission-hud > .mission-current-title {
+  color: #edfbff;
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+}
+.mission-summary-footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: #a9cbd4;
+  font-size: 0.75rem;
+}
+.mission-summary-footer progress {
+  width: 55%;
+  height: 6px;
+  accent-color: var(--hud-cyan);
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #16404b;
+}
+.mission-summary-footer kbd {
+  border: 1px solid var(--hud-cyan);
+  padding: 2px 4px;
+  color: var(--hud-cyan);
+}
+.station-assistant[data-speaking='true'] .subtitle-waveform line:nth-child(2n) {
+  animation-duration: 0.43s;
+}
+.station-assistant[data-speaking='true'] .subtitle-waveform line:nth-child(3n) {
+  animation-duration: 0.71s;
+}
+.subtitle-waveform line {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.station-assistant[data-speaking='true'] .subtitle-waveform line {
+  animation: voice-bar 0.57s ease-in-out infinite alternate;
+}
+@keyframes voice-bar {
+  0% {
+    transform: scaleY(0.25);
+  }
+  35% {
+    transform: scaleY(0.8);
+  }
+  70% {
+    transform: scaleY(0.45);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-assistant[data-speaking='true'] .subtitle-waveform line {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .hud-audio-status {
+    top: auto;
+    bottom: 16px;
+    right: 12px;
+    padding: 8px;
+  }
+}
+
+.mission-summary-footer progress::-webkit-progress-bar {
+  background: #16404b;
+}
+.mission-summary-footer progress::-webkit-progress-value {
+  background: var(--hud-cyan);
+  border-radius: 5px;
+}
+.mission-summary-footer progress::-moz-progress-bar {
+  background: var(--hud-cyan);
 }

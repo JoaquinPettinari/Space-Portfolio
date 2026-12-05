@@ -1,0 +1,303 @@
+{
+  "optimizedMaterials": 24,
+  "results": [
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        0,
+        1.7,
+        0
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 486707,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 200,
+        "fallbackDraws": 196,
+        "preparationMs": 78.89999997615814
+      },
+      "gpu": {
+        "samples": [
+          {
+            "pair": 0,
+            "enabled": false,
+            "ms": 13.721611
+          },
+          {
+            "pair": 0,
+            "enabled": true,
+            "ms": 11.677369
+          },
+          {
+            "pair": 1,
+            "enabled": true,
+            "ms": 11.262288
+          },
+          {
+            "pair": 1,
+            "enabled": false,
+            "ms": 12.458366
+          },
+          {
+            "pair": 2,
+            "enabled": false,
+            "ms": 12.205034
+          },
+          {
+            "pair": 2,
+            "enabled": true,
+            "ms": 12.835615
+          },
+          {
+            "pair": 3,
+            "enabled": true,
+            "ms": 11.777202
+          },
+          {
+            "pair": 3,
+            "enabled": false,
+            "ms": 12.717615
+          },
+          {
+            "pair": 4,
+            "enabled": false,
+            "ms": 12.416866
+          },
+          {
+            "pair": 4,
+            "enabled": true,
+            "ms": 11.869285
+          },
+          {
+            "pair": 5,
+            "enabled": true,
+            "ms": 11.320788
+          },
+          {
+            "pair": 5,
+            "enabled": false,
+            "ms": 12.923281
+          },
+          {
+            "pair": 6,
+            "enabled": false,
+            "ms": 12.42295
+          },
+          {
+            "pair": 6,
+            "enabled": true,
+            "ms": 11.194538
+          },
+          {
+            "pair": 7,
+            "enabled": true,
+            "ms": 11.779369
+          },
+          {
+            "pair": 7,
+            "enabled": false,
+            "ms": 12.4322
+          },
+          {
+            "pair": 8,
+            "enabled": false,
+            "ms": 12.825782
+          },
+          {
+            "pair": 8,
+            "enabled": true,
+            "ms": 11.773369
+          },
+          {
+            "pair": 9,
+            "enabled": true,
+            "ms": 20.763333
+          },
+          {
+            "pair": 9,
+            "enabled": false,
+            "ms": 12.463366
+          },
+          {
+            "pair": 10,
+            "enabled": false,
+            "ms": 12.816198
+          },
+          {
+            "pair": 10,
+            "enabled": true,
+            "ms": 11.397371
+          },
+          {
+            "pair": 11,
+            "enabled": true,
+            "ms": 11.951785
+          },
+          {
+            "pair": 11,
+            "enabled": false,
+            "ms": 12.894031
+          }
+        ],
+        "baselineMedianMs": 12.590490500000001,
+        "candidateMedianMs": 11.7752855
+      }
+    },
+    {
+      "pose": [
+        0,
+        1.7,
+        17.065,
+        -8,
+        1.7,
+        17.065
+      ],
+      "power": 1,
+      "maxDelta": 1,
+      "aboveOne": 0,
+      "nonBlack": 517914,
+      "vertexStats": {
+        "meshes": 4,
+        "vertices": 101721,
+        "fieldBytes": 4882608,
+        "ownedGeometryBytes": 8459520,
+        "validDraws": 200,
+        "fallbackDraws": 196,
+        "preparationMs": 89.59999990463257
+      },
+      "gpu": {
+        "samples": [
+          {
+            "pair": 0,
+            "enabled": false,
+            "ms": 15.531854
+          },
+          {
+            "pair": 0,
+            "enabled": true,
+            "ms": 15.012439
+          },
+          {
+            "pair": 1,
+            "enabled": true,
+            "ms": 15.604104
+          },
+          {
+            "pair": 1,
+            "enabled": false,
+            "ms": 15.227189
+          },
+          {
+            "pair": 2,
+            "enabled": false,
+            "ms": 15.108106
+          },
+          {
+            "pair": 2,
+            "enabled": true,
+            "ms": 14.517775
+          },
+          {
+            "pair": 3,
+            "enabled": true,
+            "ms": 14.536025
+          },
+          {
+            "pair": 3,
+            "enabled": false,
+            "ms": 15.041689
+          },
+          {
+            "pair": 4,
+            "enabled": false,
+            "ms": 15.037606
+          },
+          {
+            "pair": 4,
+            "enabled": true,
+            "ms": 14.406275
+          },
+          {
+            "pair": 5,
+            "enabled": true,
+            "ms": 14.410359
+          },
+          {
+            "pair": 5,
+            "enabled": false,
+            "ms": 16.883015
+          },
+          {
+            "pair": 6,
+            "enabled": false,
+            "ms": 15.698937
+          },
+          {
+            "pair": 6,
+            "enabled": true,
+            "ms": 15.100939
+          },
+          {
+            "pair": 7,
+            "enabled": true,
+            "ms": 14.693191
+          },
+          {
+            "pair": 7,
+            "enabled": false,
+            "ms": 15.245772
+          },
+          {
+            "pair": 8,
+            "enabled": false,
+            "ms": 15.097106
+          },
+          {
+            "pair": 8,
+            "enabled": true,
+            "ms": 14.491942
+          },
+          {
+            "pair": 9,
+            "enabled": true,
+            "ms": 14.446275
+          },
+          {
+            "pair": 9,
+            "enabled": false,
+            "ms": 15.969186
+          },
+          {
+            "pair": 10,
+            "enabled": false,
+            "ms": 15.245605
+          },
+          {
+            "pair": 10,
+            "enabled": true,
+            "ms": 15.028439
+          },
+          {
+            "pair": 11,
+            "enabled": true,
+            "ms": 14.437275
+          },
+          {
+            "pair": 11,
+            "enabled": false,
+            "ms": 15.67802
+          }
+        ],
+        "baselineMedianMs": 15.2456885,
+        "candidateMedianMs": 14.526900000000001
+      }
+    }
+  ]
+}

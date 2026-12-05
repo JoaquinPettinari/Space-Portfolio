@@ -101,10 +101,8 @@ test('crosses the clear transition both ways, collides with its side and uses th
     .evaluate((node) => getComputedStyle(node).boxShadow)
   expect(shellShadow).toBe('none')
   await expect(
-    table
-      .getByRole('complementary', { name: 'Inspection progress' })
-      .getByRole('listitem'),
-  ).toHaveCount(4)
+    table.getByRole('complementary', { name: 'Damage overview' }),
+  ).toContainText('Review expedition archives')
   await page.screenshot({ path: info.outputPath('tactical-diagnostics.png') })
   expect(
     (await snapshot(page)).session.protocol.completed.filter(
@@ -114,5 +112,30 @@ test('crosses the clear transition both ways, collides with its side and uses th
   await page.keyboard.press('Escape')
   await expect(table).not.toBeVisible()
   await expect.poll(async () => (await snapshot(page)).pointerLocked).toBe(true)
+  await approach(
+    page,
+    { x: TABLE_POSITION[0], y: 1.04, z: TABLE_POSITION[2] + 1.15 },
+    'E · Tactical Table',
+  )
+  await page.keyboard.press('e')
+  await expect(table).toBeVisible()
+  await expect(table.getByRole('status')).toContainText(
+    'Forward port Central Archive',
+  )
+  await page.keyboard.press('Escape')
+  await lookAt(page, { x: 0, y: 3.1, z: -4 })
+  await page.screenshot({ path: info.outputPath('approved-ceiling.png') })
+  await lookAt(page, { x: -2.5, y: 1.8, z: 2.22 })
+  await page.screenshot({ path: info.outputPath('rear-wall-closure.png') })
+  await lookAt(page, { x: 1.85, y: 0.04, z: -1.6 })
+  await page.screenshot({ path: info.outputPath('floor-guides.png') })
+  await lookAt(page, { x: 4.8, y: 2.05, z: -1.2 })
+  await page.screenshot({
+    path: info.outputPath('personal-workstation-glazing.png'),
+  })
+  await lookAt(page, { x: -4.8, y: 2.05, z: -1.2 })
+  await page.screenshot({
+    path: info.outputPath('port-workstation-glazing.png'),
+  })
   expect(errors).toEqual([])
 })

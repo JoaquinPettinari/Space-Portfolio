@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "pose": [0, 1.7, 17.065, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 760594,
+      "after": 626820,
+      "callsBefore": 139,
+      "callsAfter": 139
+    },
+    {
+      "pose": [-2.2, 1.7, 15.2, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 691328,
+      "after": 496296,
+      "callsBefore": 121,
+      "callsAfter": 121
+    },
+    {
+      "pose": [2.2, 1.7, 15.2, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 714342,
+      "after": 525666,
+      "callsBefore": 112,
+      "callsAfter": 112
+    },
+    {
+      "pose": [0, 2.4, 13, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 663692,
+      "after": 554389,
+      "callsBefore": 100,
+      "callsAfter": 100
+    },
+    {
+      "pose": [0, 1.7, 12.05, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 663692,
+      "after": 663692,
+      "callsBefore": 100,
+      "callsAfter": 100
+    },
+    {
+      "pose": [0, 1.7, 11.1, 0, 1.7, 0],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 640346,
+      "after": 640346,
+      "callsBefore": 91,
+      "callsAfter": 91
+    },
+    {
+      "pose": [0, 1.7, 17.065, -8, 1.7, 17.065],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 640084,
+      "after": 640084,
+      "callsBefore": 81,
+      "callsAfter": 81
+    },
+    {
+      "pose": [0, 1.7, 17.065, 8, 1.7, 17.065],
+      "maxDelta": 0,
+      "restoredDelta": 0,
+      "before": 505806,
+      "after": 505806,
+      "callsBefore": 58,
+      "callsAfter": 58
+    }
+  ],
+  "openTriangles": 662932
+}

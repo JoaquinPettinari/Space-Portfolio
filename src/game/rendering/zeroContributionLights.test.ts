@@ -7,12 +7,14 @@ import {
   MeshPhysicalMaterial,
   ShaderChunk,
   ShaderLib,
+  Texture,
   type WebGLRenderer,
 } from 'three'
 import { expect, it, vi } from 'vitest'
 import {
   optimizeZeroContributionLights,
   zeroContributionLightChunk,
+  zeroFacingLightChunk,
 } from './zeroContributionLights'
 
 it('guards only direct BRDF calls, retaining the original incident-light and shadow computations', () => {
@@ -39,6 +41,8 @@ it('chains existing standard/physical hooks once per shared material and restore
     basic = new MeshBasicMaterial()
   const previous = vi.fn<typeof standard.onBeforeCompile>()
   standard.onBeforeCompile = previous
+  const packed = new Texture()
+  standard.roughnessMap = standard.metalnessMap = packed
   const originalKey = standard.customProgramCacheKey
   root.add(
     new Mesh(undefined, standard),
@@ -55,9 +59,11 @@ it('chains existing standard/physical hooks once per shared material and restore
   } as Parameters<typeof standard.onBeforeCompile>[0]
   standard.onBeforeCompile(shader, {} as WebGLRenderer)
   expect(previous).toHaveBeenCalledOnce()
+  // Custom hooks may rewrite UVs, so their texture reads must stay independent.
+  expect(shader.fragmentShader).toContain('#include <metalnessmap_fragment>')
   expect(shader.fragmentShader).toContain('if ( directLight.visible )')
   expect(standard.customProgramCacheKey()).toContain(
-    'zero-contribution-lights-v1',
+    'zero-contribution-lights-v3',
   )
   expect(physical.onBeforeCompile).not.toBe(basicCompile)
   expect(basic.onBeforeCompile).toBe(basicCompile)
@@ -65,6 +71,7 @@ it('chains existing standard/physical hooks once per shared material and restore
   expect(standard.onBeforeCompile).toBe(previous)
   expect(standard.customProgramCacheKey).toBe(originalKey)
   for (const material of [standard, physical, basic]) material.dispose()
+  packed.dispose()
   root.children.forEach((o) => (o as Mesh).geometry.dispose())
 })
 
@@ -85,4 +92,27 @@ it('does not alias different pre-existing compile hooks in the program cache', (
   first.dispose()
   second.dispose()
   root.children.forEach((o) => (o as Mesh).geometry.dispose())
+})
+
+it('rejects only zero-irradiance light and retains independent clearcoat normals', () => {
+  const chunk = zeroFacingLightChunk()
+  expect(chunk).toContain(
+    'dotNL <= 0.0 && dot( geometryClearcoatNormal, directLight.direction ) <= 0.0',
+  )
+  expect(chunk).toContain('vec3 irradiance = dotNL * directLight.color;')
+  expect(chunk).toContain('clearcoatSpecularDirect += ccIrradiance')
+  expect(chunk).toContain(
+    'if (dot(lightNormal, position - rectCoords[0]) < 0.0) return;',
+  )
+  expect(() =>
+    zeroFacingLightChunk(
+      ShaderChunk.lights_physical_pars_fragment.replace(
+        'vec2 uv = LTC_Uv( normal, viewDir, roughness );',
+        '',
+      ),
+    ),
+  ).toThrow('area-light shader contract changed')
+  expect(() => zeroFacingLightChunk('changed upstream shader')).toThrow(
+    'contract changed',
+  )
 })

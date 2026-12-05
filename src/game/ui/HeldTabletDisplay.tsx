@@ -55,7 +55,7 @@ export function HeldTabletDisplay({
         <div className="held-tablet-tasks">
           <div className="held-tablet-section-label">
             <ClipboardList size={18} aria-hidden="true" /> TASKS{' '}
-            <span>01—04</span>
+            <span>01—{String(missions.length).padStart(2, '0')}</span>
           </div>
           <ul aria-label="Mission progress">
             {missions.map((mission, index) => (

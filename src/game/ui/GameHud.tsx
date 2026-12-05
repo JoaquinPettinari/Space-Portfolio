@@ -4,7 +4,6 @@ import type { useCoffee } from '../useCoffee'
 import { completedObjectiveCount, missions } from '../missions'
 import { interactionHint } from '../interaction/hints'
 import { PauseMenu } from './PauseMenu'
-import { MissionChecklist } from './MissionChecklist'
 import { AmbientAudio } from './AmbientAudio'
 import { Loading } from './Loading'
 import type { ReactNode } from 'react'
@@ -12,7 +11,7 @@ import type { BulkheadPhase } from '../world/bulkhead'
 import type { IdentityPhase } from '../world/identification'
 import './GameHud.css'
 import { ControlKey, HudControls } from './HudControls'
-import { Compass } from 'lucide-react'
+import { Compass, Volume2, VolumeX } from 'lucide-react'
 
 type Props = {
   controls: StationControls
@@ -23,10 +22,12 @@ type Props = {
   bulkheadPhase: BulkheadPhase
   identity: IdentityPhase
   scanSignal: number
+  soundEnabled: boolean
   subtitlesEnabled: boolean
   onToggleSubtitles: () => void
   onSoundChange?: (enabled: boolean) => void
   onAccessiblePortfolio?: () => void
+  onReplayIntro?: () => void
   subtitle: ReactNode
 }
 export function GameHud({
@@ -39,10 +40,12 @@ export function GameHud({
   identity,
   scanSignal,
   subtitle,
+  soundEnabled,
   subtitlesEnabled,
   onToggleSubtitles,
   onSoundChange,
   onAccessiblePortfolio,
+  onReplayIntro,
 }: Props) {
   const { state: protocol, currentObjective } = protocolModel
   const { completed } = protocol
@@ -100,6 +103,19 @@ export function GameHud({
             />
           </svg>
         )}
+      {ready && (
+        <aside className="hud-audio-status" aria-label="Audio status">
+          {soundEnabled ? (
+            <Volume2 aria-hidden="true" />
+          ) : (
+            <VolumeX aria-hidden="true" />
+          )}
+          <div>
+            <strong>{soundEnabled ? 'Audio enabled' : 'Audio muted'}</strong>
+            <small>ESC → Sound to {soundEnabled ? 'mute' : 'enable'}</small>
+          </div>
+        </aside>
+      )}
       {ready && mode === 'walking' && !tabletRaised && (
         <div className="hud-brand">
           <div className="hud-brand__icon">
@@ -140,11 +156,13 @@ export function GameHud({
         onResume={resumeWalking}
         onOpenArchive={controls.openArchive}
         onAccessiblePortfolio={onAccessiblePortfolio}
+        onReplayIntro={onReplayIntro}
         subtitlesEnabled={subtitlesEnabled}
         onToggleSubtitles={onToggleSubtitles}
         error={error}
       >
         <AmbientAudio
+          initialEnabled={soundEnabled}
           onEnabledChange={onSoundChange}
           coffeeSignal={coffee.state.cups}
           suspended={suspended}
@@ -154,18 +172,35 @@ export function GameHud({
       </PauseMenu>
       {ready && mode === 'walking' && !tabletRaised && (
         <aside className="mission-hud" aria-label="Recovery objectives">
-          <p className="eyebrow">CURRENT OBJECTIVE</p>
-
-          <strong>
-            {completedObjectiveCount(completed)} / {missions.length} complete
+          <div className="mission-heading">
+            <p className="eyebrow">CURRENT OBJECTIVE</p>
+            <span>
+              {completedObjectiveCount(completed)} / {missions.length}
+            </span>
+          </div>
+          <strong className="mission-current-title">
+            {currentObjective?.title ??
+              (protocol.guidance === 'skipped'
+                ? 'Free exploration'
+                : 'Exploration complete')}
           </strong>
-
-          <MissionChecklist
-            completed={completed}
-            current={
-              protocol.guidance === 'skipped' ? undefined : currentObjective?.id
-            }
-          />
+          {currentObjective && (
+            <p className="mission-next-action">
+              {currentObjective.inspectionHint ??
+                currentObjective.action.split(' → ')[0] +
+                  ' · Press E to interact.'}
+            </p>
+          )}
+          <div className="mission-summary-footer">
+            <progress
+              aria-label="Mission progress"
+              max={missions.length}
+              value={completedObjectiveCount(completed)}
+            />
+            <span>
+              <kbd>T</kbd> All missions
+            </span>
+          </div>
           {protocol.guidance === 'skipped' && (
             <p>Free exploration · Guidance paused</p>
           )}

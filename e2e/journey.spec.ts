@@ -1,4 +1,5 @@
 import { BRIDGE_OFFSET_Z } from '../src/game/world/bridgePlacement'
+import { repairRelay } from './helpers/relay'
 import { TABLE_POSITION } from '../src/game/interaction/station'
 import { expect, test } from '@playwright/test'
 import {
@@ -86,6 +87,9 @@ test('completes the recovery journey with contact skipped and the real CV, then 
   await expect(
     page.locator('.interaction-hint').filter({ hasText: 'Use computer' }),
   ).toBeVisible()
+  await walkTo(page, -2.4, -1.2 + BRIDGE_OFFSET_Z)
+  await walkTo(page, -2.4, 0.3)
+  await repairRelay(page)
 
   await walkTo(page, -2.4, -1.3 + BRIDGE_OFFSET_Z)
   await walkTo(page, 2.4, -1.3 + BRIDGE_OFFSET_Z)
@@ -141,7 +145,7 @@ test('completes the recovery journey with contact skipped and the real CV, then 
   ).toBeVisible()
   await expect(
     page.getByRole('complementary', { name: 'Recovery objectives' }),
-  ).toContainText('5 / 5 complete')
+  ).toContainText('5 / 5')
   const completed = (await protocol(page)).completed
   expect(completed).toHaveLength(7)
   expect(completed).toEqual(
@@ -170,7 +174,7 @@ test('completes the recovery journey with contact skipped and the real CV, then 
   await page.reload()
   await expect(
     page.getByRole('complementary', { name: 'Recovery objectives' }),
-  ).toContainText('0 / 5 complete', { timeout: 45_000 })
+  ).toContainText('0 / 5', { timeout: 45_000 })
   expect((await protocol(page)).completed).toEqual(['lighting'])
   expect(transmissions).toBe(0)
   expect(errors).toEqual([])

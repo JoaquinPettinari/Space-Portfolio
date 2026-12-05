@@ -75,3 +75,23 @@ it('hides the dialog without unmounting its audio child', () => {
     'false',
   )
 })
+
+it('offers an explicit replay without resuming the mission', () => {
+  const replay = vi.fn(),
+    resume = vi.fn()
+  render(
+    <PauseMenu
+      visible
+      onResume={resume}
+      onReplayIntro={replay}
+      subtitlesEnabled
+      onToggleSubtitles={() => {}}
+      error=""
+    >
+      {null}
+    </PauseMenu>,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Replay docking intro' }))
+  expect(replay).toHaveBeenCalledOnce()
+  expect(resume).not.toHaveBeenCalled()
+})

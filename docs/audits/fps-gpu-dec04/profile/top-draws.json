@@ -1,0 +1,364 @@
+[
+  {
+    "view": "entry-front",
+    "draws": [
+      {
+        "name": "FRAME",
+        "material": "",
+        "n": 28,
+        "total": 863.55203,
+        "visible": 0,
+        "avg": 30.841143928571427
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+        "material": "CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+        "n": 28,
+        "total": 113.98844700000002,
+        "visible": 28,
+        "avg": 4.071015964285715
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "material": "CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "n": 28,
+        "total": 72.20069500000001,
+        "visible": 28,
+        "avg": 2.5785962500000004
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+        "material": "CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+        "n": 28,
+        "total": 59.21633400000001,
+        "visible": 28,
+        "avg": 2.1148690714285716
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck",
+        "material": "CABIN_PBR_MASTER_Graphite_alloy_deck",
+        "n": 28,
+        "total": 45.793301000000014,
+        "visible": 28,
+        "avg": 1.6354750357142862
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+        "material": "CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+        "n": 28,
+        "total": 40.606321,
+        "visible": 28,
+        "avg": 1.45022575
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber",
+        "material": "CABIN_PBR_STUDIO_Carbon_rubber",
+        "n": 28,
+        "total": 36.54883900000001,
+        "visible": 28,
+        "avg": 1.3053156785714288
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "material": "CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "n": 28,
+        "total": 35.052428000000006,
+        "visible": 28,
+        "avg": 1.2518724285714289
+      },
+      {
+        "name": "tactical-ship-visual",
+        "material": "LineBasicMaterial",
+        "n": 56,
+        "total": 34.466499999999996,
+        "visible": 56,
+        "avg": 0.6154732142857142
+      },
+      {
+        "name": "TEMP__Static_transition_export/TRANSITION_STATIC_TRANSITION_PBR_TRANSITION_Graphite_painted_alloy",
+        "material": "TRANSITION_PBR_TRANSITION_Graphite_painted_alloy",
+        "n": 28,
+        "total": 15.996834999999997,
+        "visible": 28,
+        "avg": 0.5713155357142856
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001:opaque-depth-proxy",
+        "material": "MeshBasicMaterial",
+        "n": 28,
+        "total": 13.461932999999997,
+        "visible": 0,
+        "avg": 0.48078332142857133
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Living_vine",
+        "material": "CABIN_PBR_STUDIO_Living_vine",
+        "n": 28,
+        "total": 11.676772,
+        "visible": 28,
+        "avg": 0.41702757142857144
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Ivory_cabinets",
+        "material": "CABIN_PBR_ARRIVAL_V4_Ivory_cabinets",
+        "n": 28,
+        "total": 11.233441000000001,
+        "visible": 28,
+        "avg": 0.4011943214285715
+      },
+      {
+        "name": "bulkhead-left-leaf/LEAF_LEFT_SLIDE/CABIN_MASTER_LEAF_LEFT_SLIDE_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "material": "CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "n": 28,
+        "total": 10.894694000000001,
+        "visible": 28,
+        "avg": 0.38909621428571434
+      },
+      {
+        "name": "bulkhead-right-leaf/LEAF_RIGHT_SLIDE/CABIN_MASTER_LEAF_RIGHT_SLIDE_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "material": "CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "n": 28,
+        "total": 10.75361,
+        "visible": 28,
+        "avg": 0.3840575
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Gaskets",
+        "material": "CABIN_PBR_ARRIVAL_V4_Gaskets",
+        "n": 28,
+        "total": 10.453775999999996,
+        "visible": 28,
+        "avg": 0.3733491428571427
+      },
+      {
+        "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Metal001",
+        "material": "BRIDGE V15 Metal.001 / runtime",
+        "n": 28,
+        "total": 10.088197999999998,
+        "visible": 28,
+        "avg": 0.36029278571428563
+      },
+      {
+        "name": "bulkhead-right-leaf/LEAF_RIGHT_SLIDE/CABIN_MASTER_LEAF_RIGHT_SLIDE_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "material": "CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "n": 28,
+        "total": 9.541279,
+        "visible": 28,
+        "avg": 0.34075996428571426
+      },
+      {
+        "name": "entry-airlock/technical-wall-end-panel",
+        "material": "MeshStandardMaterial",
+        "n": 28,
+        "total": 9.107204999999999,
+        "visible": 28,
+        "avg": 0.3252573214285714
+      },
+      {
+        "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Graphite001",
+        "material": "BRIDGE V15 Graphite.001 / runtime",
+        "n": 28,
+        "total": 8.901117,
+        "visible": 28,
+        "avg": 0.3178970357142857
+      },
+      {
+        "name": "bulkhead-left-leaf/LEAF_LEFT_SLIDE/CABIN_MASTER_LEAF_LEFT_SLIDE_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "material": "CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "n": 28,
+        "total": 8.143036,
+        "visible": 28,
+        "avg": 0.2908227142857143
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin",
+        "material": "CABIN_PBR_WINDOW_Perimeter_deck_satin",
+        "n": 28,
+        "total": 8.138452,
+        "visible": 28,
+        "avg": 0.29065899999999995
+      }
+    ]
+  },
+  {
+    "view": "entry-spawn",
+    "draws": [
+      {
+        "name": "FRAME",
+        "material": "",
+        "n": 30,
+        "total": 783.8900140000001,
+        "visible": 0,
+        "avg": 26.129667133333335
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "material": "CABIN_PBR_STUDIO_Warm_graphite_enamel",
+        "n": 29,
+        "total": 103.38174100000002,
+        "visible": 29,
+        "avg": 3.564887620689656
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+        "material": "CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+        "n": 29,
+        "total": 66.72480200000001,
+        "visible": 29,
+        "avg": 2.3008552413793106
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_GLASS_REV_EVA_display_clear_glass",
+        "material": "CABIN_GLASS_REV_EVA_display_clear_glass",
+        "n": 29,
+        "total": 63.395148,
+        "visible": 29,
+        "avg": 2.1860395862068964
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_woven_pressure_fabric",
+        "material": "CABIN_PBR_EVA_woven_pressure_fabric",
+        "n": 29,
+        "total": 60.126079000000004,
+        "visible": 29,
+        "avg": 2.0733130689655175
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "material": "CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+        "n": 29,
+        "total": 50.14420199999999,
+        "visible": 29,
+        "avg": 1.7291104137931033
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber",
+        "material": "CABIN_PBR_STUDIO_Carbon_rubber",
+        "n": 29,
+        "total": 46.870049,
+        "visible": 29,
+        "avg": 1.6162085862068967
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_GLASS_MASTER_Clear_pressure_glazing",
+        "material": "CABIN_GLASS_MASTER_Clear_pressure_glazing",
+        "n": 29,
+        "total": 46.50813099999999,
+        "visible": 29,
+        "avg": 1.6037286551724135
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin",
+        "material": "CABIN_PBR_WINDOW_Perimeter_deck_satin",
+        "n": 29,
+        "total": 27.377041,
+        "visible": 29,
+        "avg": 0.944035896551724
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Brushed_edge_alloy",
+        "material": "CABIN_PBR_WINDOW_Brushed_edge_alloy",
+        "n": 29,
+        "total": 22.240395000000003,
+        "visible": 29,
+        "avg": 0.7669101724137932
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+        "material": "CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+        "n": 29,
+        "total": 19.760485000000003,
+        "visible": 29,
+        "avg": 0.6813960344827588
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001",
+        "material": "CABIN_PBR_CDS_hardware_Graphite_001",
+        "n": 29,
+        "total": 18.448493999999997,
+        "visible": 29,
+        "avg": 0.6361549655172413
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Rubber_seals_001",
+        "material": "CABIN_PBR_CDS_hardware_Rubber_seals_001",
+        "n": 29,
+        "total": 16.064422999999998,
+        "visible": 29,
+        "avg": 0.5539456206896551
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck",
+        "material": "CABIN_PBR_MASTER_Graphite_alloy_deck",
+        "n": 29,
+        "total": 15.420007000000004,
+        "visible": 29,
+        "avg": 0.531724379310345
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Warm_diffuser",
+        "material": "CABIN_PBR_CABIN_REFERENCE_Warm_diffuser",
+        "n": 29,
+        "total": 14.503674,
+        "visible": 29,
+        "avg": 0.5001266896551724
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Satin_graphite_finish",
+        "material": "CABIN_PBR_WINDOW_Satin_graphite_finish",
+        "n": 29,
+        "total": 14.081760999999998,
+        "visible": 29,
+        "avg": 0.4855779655172413
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores/CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores:opaque-depth-proxy",
+        "material": "MeshBasicMaterial",
+        "n": 29,
+        "total": 10.239693999999998,
+        "visible": 29,
+        "avg": 0.3530928965517241
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel:opaque-depth-proxy",
+        "material": "MeshBasicMaterial",
+        "n": 29,
+        "total": 9.01345,
+        "visible": 29,
+        "avg": 0.3108086206896552
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Lower_wall_protective_enamel",
+        "material": "CABIN_PBR_WINDOW_Lower_wall_protective_enamel",
+        "n": 29,
+        "total": 8.863119000000001,
+        "visible": 29,
+        "avg": 0.3056247931034483
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+        "material": "CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+        "n": 29,
+        "total": 8.803785,
+        "visible": 29,
+        "avg": 0.30357879310344826
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel:opaque-depth-proxy",
+        "material": "MeshBasicMaterial",
+        "n": 29,
+        "total": 7.991786,
+        "visible": 29,
+        "avg": 0.2755788275862069
+      },
+      {
+        "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails:opaque-depth-proxy",
+        "material": "MeshBasicMaterial",
+        "n": 29,
+        "total": 7.287953,
+        "visible": 29,
+        "avg": 0.25130872413793104
+      }
+    ]
+  }
+]

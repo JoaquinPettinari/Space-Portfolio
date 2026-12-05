@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { highlightOpacity, objectiveStation } from './stationHighlight'
+import { RELAY_CHANNELS, relayOnline } from '../relay'
 import {
   getCurrentObjective,
   initialProtocol,
@@ -15,9 +16,20 @@ describe('station guidance', () => {
     state = protocolReducer(state, { type: 'activity', id: 'tactical' })
     expect(objectiveStation(getCurrentObjective(state)?.id)).toBe('computer')
     state = protocolReducer(state, { type: 'activity', id: 'archives' })
-    expect(objectiveStation(getCurrentObjective(state)?.id)).toBe(
-      'communications',
-    )
+    expect(
+      objectiveStation(
+        getCurrentObjective(state)?.id,
+        relayOnline(state.relay),
+      ),
+    ).toBe('relay')
+    for (const channel of RELAY_CHANNELS)
+      state = protocolReducer(state, { type: 'relay-connect', channel })
+    expect(
+      objectiveStation(
+        getCurrentObjective(state)?.id,
+        relayOnline(state.relay),
+      ),
+    ).toBe('communications')
     state = protocolReducer(state, { type: 'transmission', outcome: 'skipped' })
     expect(objectiveStation(getCurrentObjective(state)?.id)).toBe('personal')
     state = protocolReducer(state, { type: 'skip' })
@@ -25,7 +37,7 @@ describe('station guidance', () => {
   })
   it('pulses softly but keeps aiming and reduced-motion feedback steady', () => {
     expect(highlightOpacity(false, false, 0.5)).toBeCloseTo(1)
-    expect(highlightOpacity(false, false, 1.5)).toBeCloseTo(0.35)
+    expect(highlightOpacity(false, false, 1.5)).toBeCloseTo(0.6)
     for (const time of [0, 0.5, 1.5, 100]) {
       expect(highlightOpacity(true, false, time)).toBe(1)
       expect(highlightOpacity(false, true, time)).toBe(1)

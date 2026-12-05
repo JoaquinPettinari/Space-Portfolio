@@ -9,6 +9,9 @@ import { BridgeFloor } from './BridgeFloor'
 import { CabinLighting } from './CabinLighting'
 import { Galley } from './Galley'
 import { PortDisplay } from './PortDisplay'
+import { RelayStation } from './RelayStation'
+import { RelayMount } from './RelayMount'
+import type { RelayChannel } from '../relay'
 import { EntryAirlock } from './EntryAirlock'
 import { ArrivalSurfaceEnvironment } from './ArrivalSurfaceEnvironment'
 import { PanoramicPassage } from './PanoramicPassage'
@@ -81,12 +84,20 @@ function CentralTable() {
 }
 
 export function Greybox({
+  relayConnected,
+  relayActive,
+  relayAvailable,
+  onRelayConnect,
   emergency = true,
   prepareInterior = true,
   exteriorPaused,
   bulkheadPhase,
   onBulkheadPhaseChange,
 }: {
+  relayConnected: readonly RelayChannel[]
+  relayActive: boolean
+  relayAvailable: boolean
+  onRelayConnect: (channel: RelayChannel) => void
   emergency?: boolean
   prepareInterior?: boolean
   exteriorPaused: boolean
@@ -101,6 +112,14 @@ export function Greybox({
         <RefinedInteriorDetails />
         <Galley />
         <PortDisplay />
+        <RelayMount>
+          <RelayStation
+            connected={relayConnected}
+            active={relayActive}
+            available={relayAvailable}
+            onConnect={onRelayConnect}
+          />
+        </RelayMount>
         <group position={[0, 0, BRIDGE_OFFSET_Z]}>
           <CabinLighting emergency={emergency} />
         </group>

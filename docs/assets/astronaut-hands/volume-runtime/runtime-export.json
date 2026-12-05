@@ -1,0 +1,67 @@
+{
+  "sourceHashes": {
+    "docs\\assets\\astronaut-hands\\hand-gestures-volume-review.blend": "7b2a1d559e4717bc2443b26d448f8dd2cc710b6b7d2cf15675112a7412d947c8",
+    "docs\\assets\\astronaut-hands\\astronaut-hands-volume-review.blend": "9ac941b49b8658f328702e0d411c69e5ac5f728c3399aa64210bb9db2d6273b9",
+    "docs\\assets\\mission-tablet\\mission-tablet.blend": "1b4ea07738cfab705ec518bf0426310e96caa01c27668ae496bd42060f25b347"
+  },
+  "timing": {
+    "tablet": {
+      "raise": 0.8,
+      "lower": 0.6
+    },
+    "card": {
+      "contact": 0.5,
+      "action": 0.58,
+      "holdUntil": 0.9,
+      "duration": 1.25
+    },
+    "radio": {
+      "contact": 0.5,
+      "action": 0.58,
+      "release": 0.72,
+      "duration": 1.0
+    }
+  },
+  "atlasResolution": 1024,
+  "skinMethod": "LINEAR",
+  "sourcesUnchanged": true,
+  "before": {
+    "meshObjects": 153,
+    "vertices": 121850
+  },
+  "radioSleeve": {
+    "bone": "RADIO_SLEEVE_END",
+    "parent": "forearm",
+    "restHeadBlender": [0, 0, -0.225],
+    "restTailBlender": [0, 0, -0.255],
+    "blendStartBlenderZ": -0.045,
+    "blendEndBlenderZ": -0.225,
+    "weightedVertices": 3589,
+    "sourceRigUnchanged": true
+  },
+  "radioLinearContactErrorBeforeCorrection": [
+    0.0, 2.2351741790771484e-8, -3.711754903434894e-9
+  ],
+  "beforeBufferDeduplicationBytes": 20108964,
+  "sheenWeights": {
+    "HAND / Graphite woven glove.001": 0.11999999731779099,
+    "HAND / Reinforced finger pads.001": 0.11999999731779099,
+    "HAND / Dark cuff rubber.001": 0.03999999910593033,
+    "HAND / Safety orange.001": 0.07999999821186066,
+    "HAND / Ivory pressure fabric.001": 0.1599999964237213,
+    "HAND / Seam thread.001": 0.07999999821186066,
+    "HAND / Graphite woven glove": 0.11999999731779099,
+    "HAND / Reinforced finger pads": 0.11999999731779099,
+    "HAND / Dark cuff rubber": 0.03999999910593033,
+    "HAND / Safety orange": 0.07999999821186066,
+    "HAND / Ivory pressure fabric": 0.1599999964237213,
+    "HAND / Seam thread": 0.07999999821186066
+  },
+  "meshPrimitives": 78,
+  "exportedMeshTriangles": 361540,
+  "instancedTriangles": 363072,
+  "bytes": 16936236,
+  "roots": ["TABLET_ASSEMBLY", "CARD_GESTURE", "RADIO_GESTURE"],
+  "clips": ["tablet_raise", "tablet_lower", "card_present", "radio_press"],
+  "coordinateSystem": "glTF Y up, +Z toward user; card/radio contact origin [0,0,0]"
+}

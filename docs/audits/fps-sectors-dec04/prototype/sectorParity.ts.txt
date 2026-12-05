@@ -1,0 +1,120 @@
+import {
+  AmbientLight,
+  Color,
+  Group,
+  Mesh,
+  PerspectiveCamera,
+  Scene,
+  WebGLRenderer,
+  WebGLRenderTarget,
+} from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import {
+  prepareCabinMaster,
+  CABIN_MASTER_ASSET,
+  CABIN_MASTER_LEAVES_ASSET,
+} from '../../src/game/world/cabinMaster'
+import { prepareBulkhead } from '../../src/game/world/bulkheadAsset'
+import { BULKHEAD_DEPTH } from '../../src/game/world/bulkhead'
+import { installSectorVisibility } from '../../src/game/rendering/sectorVisibility'
+
+/** Deterministic asset fixture, independent of game state and animation. */
+export async function compareSectorPixels() {
+  const loader = new GLTFLoader()
+  const [cabin, leaves, bridge] = await Promise.all(
+    [
+      CABIN_MASTER_ASSET,
+      CABIN_MASTER_LEAVES_ASSET,
+      '/models/cruz-del-sur-clean-bridge-transition-ready.glb',
+    ].map((path) => loader.loadAsync(path)),
+  )
+  const prepared = prepareCabinMaster(cabin.scene)
+  const leafFinish = prepareCabinMaster(leaves.scene)
+  const door = prepareBulkhead(leafFinish.root)
+  const scene = new Scene()
+  scene.background = new Color('#152433')
+  scene.add(prepared.root, bridge.scene, new AmbientLight(0xffffff, 3))
+  const leafGroups = door.leaves.map(({ visual, initial }) => {
+    const group = new Group()
+    group.position.set(initial.x, initial.y - 0.18, initial.z + BULKHEAD_DEPTH)
+    group.add(visual)
+    scene.add(group)
+    return group
+  })
+  const detachDepth = prepared.attachDepth()
+  const renderer = new WebGLRenderer({ antialias: false })
+  renderer.setSize(400, 300)
+  const target = new WebGLRenderTarget(400, 300)
+  renderer.setRenderTarget(target)
+  const camera = new PerspectiveCamera(65, 4 / 3, 0.1, 200)
+  const read = () => {
+    renderer.render(scene, camera)
+    const pixels = new Uint8Array(400 * 300 * 4)
+    renderer.readRenderTargetPixels(target, 0, 0, 400, 300, pixels)
+    return {
+      pixels,
+      triangles: renderer.info.render.triangles,
+      calls: renderer.info.render.calls,
+    }
+  }
+  const poses = [
+    [0, 1.7, 17.065, 0, 1.7, 0],
+    [-2.2, 1.7, 15.2, 0, 1.7, 0],
+    [2.2, 1.7, 15.2, 0, 1.7, 0],
+    [0, 2.4, 13, 0, 1.7, 0],
+    [0, 1.7, 12.05, 0, 1.7, 0],
+    [0, 1.7, 11.1, 0, 1.7, 0],
+    [0, 1.7, 17.065, -8, 1.7, 17.065],
+    [0, 1.7, 17.065, 8, 1.7, 17.065],
+  ]
+  const results = []
+  for (const [x, y, z, tx, ty, tz] of poses) {
+    camera.position.set(x, y, z)
+    camera.lookAt(tx, ty, tz)
+    const before = read()
+    const controller = installSectorVisibility(scene)
+    controller.update(camera.position)
+    const after = read()
+    controller.dispose()
+    const restored = read()
+    let maxDelta = 0,
+      restoredDelta = 0
+    for (let i = 0; i < before.pixels.length; i++) {
+      maxDelta = Math.max(
+        maxDelta,
+        Math.abs(before.pixels[i] - after.pixels[i]),
+      )
+      restoredDelta = Math.max(
+        restoredDelta,
+        Math.abs(before.pixels[i] - restored.pixels[i]),
+      )
+    }
+    results.push({
+      pose: [x, y, z, tx, ty, tz],
+      maxDelta,
+      restoredDelta,
+      before: before.triangles,
+      after: after.triangles,
+      callsBefore: before.calls,
+      callsAfter: after.calls,
+    })
+  }
+  // Opening starts only after cleanup; all original mesh geometries must be back.
+  leafGroups[0].position.x -= 1.37
+  leafGroups[1].position.x += 1.37
+  camera.position.set(0, 1.7, 13)
+  camera.lookAt(0, 1.7, 0)
+  const open = read()
+  detachDepth()
+  prepared.dispose()
+  leafFinish.dispose()
+  const geometries = new Set<Mesh['geometry']>()
+  scene.traverse((node) => {
+    if (node instanceof Mesh) geometries.add(node.geometry)
+  })
+  for (const geometry of geometries) geometry.dispose()
+  for (const geometry of door.geometries) geometry.dispose()
+  target.dispose()
+  renderer.dispose()
+  return { results, openTriangles: open.triangles }
+}

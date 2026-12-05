@@ -1,0 +1,1107 @@
+{
+  "distinctDraws": 110,
+  "alwaysZeroSamples": 34,
+  "sumZeroSampleMeanMs": 0.9248254298575499,
+  "draws": [
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Machined_edges002",
+      "material": "SHIP_GAME / CDS / Machined edges.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 4.412305000000001,
+      "zeroSampleMs": 4.412305000000001,
+      "meanMs": 0.16341870370370373,
+      "zeroSampleMeanMs": 0.16341870370370373
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_VESTIBULE_Balanced_Brushed_edge_alloy",
+      "material": "CABIN_PBR_VESTIBULE_Balanced_Brushed_edge_alloy",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 2.6919750000000002,
+      "zeroSampleMs": 2.6919750000000002,
+      "meanMs": 0.09970277777777779,
+      "zeroSampleMeanMs": 0.09970277777777779
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ivory_markings002",
+      "material": "SHIP_GAME / CDS / Ivory markings.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 1.6362289999999997,
+      "zeroSampleMs": 1.6362289999999997,
+      "meanMs": 0.060601074074074064,
+      "zeroSampleMeanMs": 0.060601074074074064
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ceramic_graphite002",
+      "material": "SHIP_GAME / CDS / Ceramic graphite.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 1.533065,
+      "zeroSampleMs": 1.533065,
+      "meanMs": 0.056780185185185184,
+      "zeroSampleMeanMs": 0.056780185185185184
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Deep_recess002",
+      "material": "SHIP_GAME / CDS / Deep recess.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 1.259647,
+      "zeroSampleMs": 1.259647,
+      "meanMs": 0.046653592592592594,
+      "zeroSampleMeanMs": 0.046653592592592594
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_STUDIO_Carbon_rubber",
+      "material": "CABIN_PBR_STUDIO_Carbon_rubber",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.7663989999999999,
+      "zeroSampleMs": 0.7663989999999999,
+      "meanMs": 0.028385148148148145,
+      "zeroSampleMeanMs": 0.028385148148148145
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_VESTIBULE_Balanced_Powder_coated_structural_rails",
+      "material": "CABIN_PBR_VESTIBULE_Balanced_Powder_coated_structural_rails",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.7551500000000002,
+      "zeroSampleMs": 0.7551500000000002,
+      "meanMs": 0.027968518518518528,
+      "zeroSampleMeanMs": 0.027968518518518528
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Dark_armor002",
+      "material": "SHIP_GAME / CDS / Dark armor.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.6996490000000001,
+      "zeroSampleMs": 0.6996490000000001,
+      "meanMs": 0.02591292592592593,
+      "zeroSampleMeanMs": 0.02591292592592593
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Technical_stencil002",
+      "material": "SHIP_GAME / CDS / Technical stencil.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.6904000000000001,
+      "zeroSampleMs": 0.6904000000000001,
+      "meanMs": 0.025570370370370375,
+      "zeroSampleMeanMs": 0.025570370370370375
+    },
+    {
+      "name": "asterion-worlds-motion/asterion-worlds/ASTERION__ORISON__fractured_ocean_ice",
+      "material": "ASTERION / orison",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.6784800000000001,
+      "zeroSampleMs": 0.6784800000000001,
+      "meanMs": 0.02512888888888889,
+      "zeroSampleMeanMs": 0.02512888888888889
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ion_cyan002",
+      "material": "SHIP_GAME / CDS / Ion cyan.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.6225660000000002,
+      "zeroSampleMs": 0.6225660000000002,
+      "meanMs": 0.023058000000000006,
+      "zeroSampleMeanMs": 0.023058000000000006
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_STUDIO_Carbon_rubber/CABIN_MASTER_vestibule_CABIN_PBR_STUDIO_Carbon_rubber:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.5945659999999999,
+      "zeroSampleMs": 0.5945659999999999,
+      "meanMs": 0.02202096296296296,
+      "zeroSampleMeanMs": 0.02202096296296296
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Gaskets",
+      "material": "CABIN_PBR_ARRIVAL_V4_Gaskets",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.5754010000000002,
+      "zeroSampleMs": 0.5754010000000002,
+      "meanMs": 0.021311148148148155,
+      "zeroSampleMeanMs": 0.021311148148148155
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_VESTIBULE_Balanced_Pressure_leaf_enamel",
+      "material": "CABIN_PBR_VESTIBULE_Balanced_Pressure_leaf_enamel",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.5556500000000001,
+      "zeroSampleMs": 0.5556500000000001,
+      "meanMs": 0.020579629629629632,
+      "zeroSampleMeanMs": 0.020579629629629632
+    },
+    {
+      "name": "orbital-drift/asterion-worlds-motion",
+      "material": "ShaderMaterial",
+      "samples": 25,
+      "zeroSampleDraws": 25,
+      "totalMs": 0.506147,
+      "zeroSampleMs": 0.506147,
+      "meanMs": 0.02024588,
+      "zeroSampleMeanMs": 0.02024588
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_connector_UNIFIED_Deep_pressure_seals_closed_solids",
+      "material": "UNIFIED / Deep pressure seals / closed solids",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.514484,
+      "zeroSampleMs": 0.514484,
+      "meanMs": 0.019054962962962965,
+      "zeroSampleMeanMs": 0.019054962962962965
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_interior_light002",
+      "material": "SHIP_GAME / CDS / Warm interior light.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.5044000000000001,
+      "zeroSampleMs": 0.5044000000000001,
+      "meanMs": 0.018681481481481483,
+      "zeroSampleMeanMs": 0.018681481481481483
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Graphite_frame",
+      "material": "CABIN_PBR_ARRIVAL_V4_Graphite_frame",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.46014700000000003,
+      "zeroSampleMs": 0.46014700000000003,
+      "meanMs": 0.01704248148148148,
+      "zeroSampleMeanMs": 0.01704248148148148
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_connector_UNIFIED_Machined_seam_edges_closed_solids",
+      "material": "UNIFIED / Machined seam edges / closed solids",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.43998,
+      "zeroSampleMs": 0.43998,
+      "meanMs": 0.016295555555555556,
+      "zeroSampleMeanMs": 0.016295555555555556
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Gaskets/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Gaskets:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.439565,
+      "zeroSampleMs": 0.439565,
+      "meanMs": 0.016280185185185186,
+      "zeroSampleMeanMs": 0.016280185185185186
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Titanium_armor002",
+      "material": "SHIP_GAME / CDS / Titanium armor.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.4089000000000001,
+      "zeroSampleMs": 0.4089000000000001,
+      "meanMs": 0.015144444444444448,
+      "zeroSampleMeanMs": 0.015144444444444448
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Graphite_frame/CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Graphite_frame:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.408066,
+      "zeroSampleMs": 0.408066,
+      "meanMs": 0.015113555555555555,
+      "zeroSampleMeanMs": 0.015113555555555555
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Off_white_enamel_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Off_white_enamel_001:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.396232,
+      "zeroSampleMs": 0.396232,
+      "meanMs": 0.014675259259259258,
+      "zeroSampleMeanMs": 0.014675259259259258
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Muted_safety_ochre002",
+      "material": "SHIP_GAME / CDS / Muted safety ochre.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.37464800000000004,
+      "zeroSampleMs": 0.37464800000000004,
+      "meanMs": 0.013875851851851853,
+      "zeroSampleMeanMs": 0.013875851851851853
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Off_white_enamel_001",
+      "material": "CABIN_PBR_CDS_hardware_Off_white_enamel_001",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.36098399999999997,
+      "zeroSampleMs": 0.36098399999999997,
+      "meanMs": 0.013369777777777777,
+      "zeroSampleMeanMs": 0.013369777777777777
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_white_strip002",
+      "material": "SHIP_GAME / CDS / Warm white strip.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.34156400000000003,
+      "zeroSampleMs": 0.34156400000000003,
+      "meanMs": 0.01265051851851852,
+      "zeroSampleMeanMs": 0.01265051851851852
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Black_elastomer_seals002",
+      "material": "SHIP_GAME / CDS / Black elastomer seals.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.31756600000000007,
+      "zeroSampleMs": 0.31756600000000007,
+      "meanMs": 0.011761703703703707,
+      "zeroSampleMeanMs": 0.011761703703703707
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_vestibule_CABIN_PBR_VESTIBULE_Satin_deck_alloy",
+      "material": "CABIN_PBR_VESTIBULE_Satin_deck_alloy",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.29464900000000005,
+      "zeroSampleMs": 0.29464900000000005,
+      "meanMs": 0.010912925925925928,
+      "zeroSampleMeanMs": 0.010912925925925928
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores",
+      "material": "CABIN_PBR_UNIFIED_Warm_practical_cores",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.28073500000000007,
+      "zeroSampleMs": 0.28073500000000007,
+      "meanMs": 0.010397592592592595,
+      "zeroSampleMeanMs": 0.010397592592592595
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Petrol_livery002",
+      "material": "SHIP_GAME / CDS / Petrol livery.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.2671480000000001,
+      "zeroSampleMs": 0.2671480000000001,
+      "meanMs": 0.009894370370370375,
+      "zeroSampleMeanMs": 0.009894370370370375
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_1",
+      "material": "CABIN_PBR_WINDOW_Photographic_print_1",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.26465,
+      "zeroSampleMs": 0.26465,
+      "meanMs": 0.009801851851851852,
+      "zeroSampleMeanMs": 0.009801851851851852
+    },
+    {
+      "name": "orbital-drift/orbital-meteor-trails",
+      "material": "MeshBasicMaterial",
+      "samples": 13,
+      "zeroSampleDraws": 7,
+      "totalMs": 0.252576,
+      "zeroSampleMs": 0.12149599999999999,
+      "meanMs": 0.01942892307692308,
+      "zeroSampleMeanMs": 0.009345846153846152
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Smoked_sapphire_glazing002",
+      "material": "SHIP_GAME / CDS / Smoked sapphire glazing.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.2464800000000001,
+      "zeroSampleMs": 0.2464800000000001,
+      "meanMs": 0.009128888888888893,
+      "zeroSampleMeanMs": 0.009128888888888893
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Amber_navigation002",
+      "material": "SHIP_GAME / CDS / Amber navigation.002",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.2081510000000001,
+      "zeroSampleMs": 0.2081510000000001,
+      "meanMs": 0.007709296296296301,
+      "zeroSampleMeanMs": 0.007709296296296301
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_1/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_1:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 27,
+      "totalMs": 0.17147900000000008,
+      "zeroSampleMs": 0.17147900000000008,
+      "meanMs": 0.006351074074074077,
+      "zeroSampleMeanMs": 0.006351074074074077
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Mineral_specimen",
+      "material": "CABIN_PBR_WINDOW_Mineral_specimen",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.793139,
+      "zeroSampleMs": 0,
+      "meanMs": 0.10344959259259259,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_2",
+      "material": "CABIN_PBR_WINDOW_Living_foliage_2",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.902306999999999,
+      "zeroSampleMs": 0,
+      "meanMs": 0.10749285185185181,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Leaf_veins",
+      "material": "CABIN_PBR_WINDOW_Leaf_veins",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.075315,
+      "zeroSampleMs": 0,
+      "meanMs": 0.07686351851851851,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Sighting_instrument_brass",
+      "material": "CABIN_PBR_WINDOW_Sighting_instrument_brass",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.796139,
+      "zeroSampleMs": 0,
+      "meanMs": 0.14059774074074075,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_0",
+      "material": "CABIN_PBR_WINDOW_Living_foliage_0",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.5907229999999997,
+      "zeroSampleMs": 0,
+      "meanMs": 0.13298974074074074,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_2",
+      "material": "CABIN_PBR_WINDOW_Photographic_print_2",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.3300609999999997,
+      "zeroSampleMs": 0,
+      "meanMs": 0.08629855555555555,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Brushed_edge_alloy",
+      "material": "CABIN_PBR_WINDOW_Brushed_edge_alloy",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 20.398655,
+      "zeroSampleMs": 0,
+      "meanMs": 0.7555057407407408,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_stems",
+      "material": "CABIN_PBR_WINDOW_Living_stems",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.015149,
+      "zeroSampleMs": 0,
+      "meanMs": 0.07463514814814814,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Recessed_amber_diffuser",
+      "material": "CABIN_PBR_WINDOW_Recessed_amber_diffuser",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.1415560000000005,
+      "zeroSampleMs": 0,
+      "meanMs": 0.11635392592592594,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin",
+      "material": "CABIN_PBR_WINDOW_Perimeter_deck_satin",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 27.053379,
+      "zeroSampleMs": 0,
+      "meanMs": 1.001977,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_woven_pressure_fabric",
+      "material": "CABIN_PBR_EVA_woven_pressure_fabric",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 58.266252,
+      "zeroSampleMs": 0,
+      "meanMs": 2.1580093333333332,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_metal_fittings",
+      "material": "CABIN_PBR_EVA_metal_fittings",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.956314,
+      "zeroSampleMs": 0,
+      "meanMs": 0.07245607407407408,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_closed_gold_visor",
+      "material": "CABIN_PBR_EVA_closed_gold_visor",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 6.471543999999998,
+      "zeroSampleMs": 0,
+      "meanMs": 0.23968681481481474,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_ochre_safety_bands",
+      "material": "CABIN_PBR_EVA_ochre_safety_bands",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.4775579999999997,
+      "zeroSampleMs": 0,
+      "meanMs": 0.12879844444444444,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_reinforced_gray_seams",
+      "material": "CABIN_PBR_EVA_reinforced_gray_seams",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.7530550000000003,
+      "zeroSampleMs": 0,
+      "meanMs": 0.13900203703703704,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_stencil_ink",
+      "material": "CABIN_PBR_STUDIO_Warm_stencil_ink",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.310479,
+      "zeroSampleMs": 0,
+      "meanMs": 0.0855732962962963,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+      "material": "CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 20.038655000000002,
+      "zeroSampleMs": 0,
+      "meanMs": 0.7421724074074075,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "Scene/UNIFIED_RUNTIME_connector_UNIFIED_Blue_titanium_closed_solids",
+      "material": "UNIFIED / Blue titanium / closed solids",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.5436450000000004,
+      "zeroSampleMs": 0,
+      "meanMs": 0.05717203703703705,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Brushed_titanium",
+      "material": "CABIN_PBR_CABIN_REFERENCE_Brushed_titanium",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.1279740000000005,
+      "zeroSampleMs": 0,
+      "meanMs": 0.1158508888888889,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+      "material": "CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 69.609956,
+      "zeroSampleMs": 0,
+      "meanMs": 2.5781465185185186,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+      "material": "CABIN_PBR_STUDIO_Warm_graphite_enamel",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 106.59714199999999,
+      "zeroSampleMs": 0,
+      "meanMs": 3.948042296296296,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+      "material": "CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 49.57145600000002,
+      "zeroSampleMs": 0,
+      "meanMs": 1.8359798518518526,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber",
+      "material": "CABIN_PBR_STUDIO_Carbon_rubber",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 46.921464,
+      "zeroSampleMs": 0,
+      "meanMs": 1.737832,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Amber_diffuser_001",
+      "material": "CABIN_PBR_CDS_hardware_Amber_diffuser_001",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 4.913796,
+      "zeroSampleMs": 0,
+      "meanMs": 0.18199244444444443,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Steel_fasteners_001",
+      "material": "CABIN_PBR_CDS_hardware_Steel_fasteners_001",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.2622289999999996,
+      "zeroSampleMs": 0,
+      "meanMs": 0.08378625925925924,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001",
+      "material": "CABIN_PBR_CDS_hardware_Graphite_001",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 18.700163,
+      "zeroSampleMs": 0,
+      "meanMs": 0.6925986296296296,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+      "material": "CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 7.200957000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.26670211111111114,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Rubber_seals_001",
+      "material": "CABIN_PBR_CDS_hardware_Rubber_seals_001",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 16.57742,
+      "zeroSampleMs": 0,
+      "meanMs": 0.6139785185185185,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Warm_diffuser",
+      "material": "CABIN_PBR_CABIN_REFERENCE_Warm_diffuser",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 13.271515000000003,
+      "zeroSampleMs": 0,
+      "meanMs": 0.49153759259259266,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Cyan_status",
+      "material": "CABIN_PBR_CABIN_REFERENCE_Cyan_status",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.459144,
+      "zeroSampleMs": 0,
+      "meanMs": 0.09107940740740741,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck",
+      "material": "CABIN_PBR_MASTER_Graphite_alloy_deck",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 16.230837000000005,
+      "zeroSampleMs": 0,
+      "meanMs": 0.6011421111111113,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "asterion-worlds-motion/asterion-worlds/asterion-debris",
+      "material": "ASTERION / prelit debris",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.284055,
+      "zeroSampleMs": 0,
+      "meanMs": 0.12163166666666667,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Lower_wall_protective_enamel/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Lower_wall_protective_enamel:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.6177319999999998,
+      "zeroSampleMs": 0,
+      "meanMs": 0.02287896296296296,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Satin_graphite_finish/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Satin_graphite_finish:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.8896480000000003,
+      "zeroSampleMs": 0,
+      "meanMs": 0.03294992592592594,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_1/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_1:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.28581700000000004,
+      "zeroSampleMs": 0,
+      "meanMs": 0.010585814814814817,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Mineral_specimen/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Mineral_specimen:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.19739800000000007,
+      "zeroSampleMs": 0,
+      "meanMs": 0.0073110370370370395,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_2/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_2:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.27715000000000006,
+      "zeroSampleMs": 0,
+      "meanMs": 0.010264814814814817,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Leaf_veins/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Leaf_veins:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.6213150000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.02301166666666667,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Sighting_instrument_brass/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Sighting_instrument_brass:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.24939700000000012,
+      "zeroSampleMs": 0,
+      "meanMs": 0.00923692592592593,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_0/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_0:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.2859000000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.010588888888888892,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_2/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_2:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.2546470000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.009431370370370375,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Brushed_edge_alloy/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Brushed_edge_alloy:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.553731,
+      "zeroSampleMs": 0,
+      "meanMs": 0.05754559259259259,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_stems/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_stems:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.9592260000000006,
+      "zeroSampleMs": 0,
+      "meanMs": 0.07256392592592595,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Recessed_amber_diffuser/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Recessed_amber_diffuser:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.619483,
+      "zeroSampleMs": 0,
+      "meanMs": 0.022943814814814816,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.967399,
+      "zeroSampleMs": 0,
+      "meanMs": 0.03582959259259259,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_woven_pressure_fabric/CABIN_MASTER_cabin_CABIN_PBR_EVA_woven_pressure_fabric:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 4.033135,
+      "zeroSampleMs": 0,
+      "meanMs": 0.14937537037037035,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_metal_fittings/CABIN_MASTER_cabin_CABIN_PBR_EVA_metal_fittings:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.3336470000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.012357296296296299,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_closed_gold_visor/CABIN_MASTER_cabin_CABIN_PBR_EVA_closed_gold_visor:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.737481,
+      "zeroSampleMs": 0,
+      "meanMs": 0.027314111111111112,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_ochre_safety_bands/CABIN_MASTER_cabin_CABIN_PBR_EVA_ochre_safety_bands:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.5525650000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.020465370370370373,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_EVA_reinforced_gray_seams/CABIN_MASTER_cabin_CABIN_PBR_EVA_reinforced_gray_seams:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.392231,
+      "zeroSampleMs": 0,
+      "meanMs": 0.014527074074074074,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_stencil_ink/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_stencil_ink:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.561898,
+      "zeroSampleMs": 0,
+      "meanMs": 0.020811037037037038,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.7253970000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.026866555555555557,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Brushed_titanium/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Brushed_titanium:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.274817,
+      "zeroSampleMs": 0,
+      "meanMs": 0.04721544444444445,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 6.028625999999998,
+      "zeroSampleMs": 0,
+      "meanMs": 0.22328244444444437,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 5.319301999999999,
+      "zeroSampleMs": 0,
+      "meanMs": 0.19701118518518512,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 8.650867999999997,
+      "zeroSampleMs": 0,
+      "meanMs": 0.3204025185185184,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber/CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 5.551464,
+      "zeroSampleMs": 0,
+      "meanMs": 0.20560977777777778,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Amber_diffuser_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Amber_diffuser_001:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.49789500000000003,
+      "zeroSampleMs": 0,
+      "meanMs": 0.018440555555555557,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Steel_fasteners_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Steel_fasteners_001:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.5978160000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.02214133333333334,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 2.306809,
+      "zeroSampleMs": 0,
+      "meanMs": 0.08543737037037037,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert/CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.017479,
+      "zeroSampleMs": 0,
+      "meanMs": 0.03768440740740741,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Rubber_seals_001/CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Rubber_seals_001:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.108816,
+      "zeroSampleMs": 0,
+      "meanMs": 0.04106725925925926,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Warm_diffuser/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Warm_diffuser:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.3676469999999996,
+      "zeroSampleMs": 0,
+      "meanMs": 0.050653592592592576,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Cyan_status/CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Cyan_status:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.9128989999999999,
+      "zeroSampleMs": 0,
+      "meanMs": 0.03381107407407407,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck/CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.5038129999999996,
+      "zeroSampleMs": 0,
+      "meanMs": 0.05569677777777776,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores/CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores:opaque-depth-proxy",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 9.970528,
+      "zeroSampleMs": 0,
+      "meanMs": 0.3692788148148148,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "orbital-drift/cruise-star-parallax",
+      "material": "ShaderMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 0.5084820000000002,
+      "zeroSampleMs": 0,
+      "meanMs": 0.018832666666666675,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_GLASS_REV_EVA_display_clear_glass",
+      "material": "CABIN_GLASS_REV_EVA_display_clear_glass",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 64.79472799999999,
+      "zeroSampleMs": 0,
+      "meanMs": 2.3998047407407403,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_GLASS_WINDOW_Keepsake_protective_glass",
+      "material": "CABIN_GLASS_WINDOW_Keepsake_protective_glass",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.06814,
+      "zeroSampleMs": 0,
+      "meanMs": 0.11363481481481481,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_GLASS_MASTER_Clear_pressure_glazing",
+      "material": "CABIN_GLASS_MASTER_Clear_pressure_glazing",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 47.82087899999999,
+      "zeroSampleMs": 0,
+      "meanMs": 1.7711436666666662,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "orbital-drift/fixed-galactic-sky",
+      "material": "MeshBasicMaterial",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.847807000000001,
+      "zeroSampleMs": 0,
+      "meanMs": 0.1425113703703704,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "asterion-worlds-motion/asterion-worlds/ASTERION__LUMEN__pale_distant_satellite",
+      "material": "ASTERION / lumen",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 1.7158990000000003,
+      "zeroSampleMs": 0,
+      "meanMs": 0.06355181481481482,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Lower_wall_protective_enamel",
+      "material": "CABIN_PBR_WINDOW_Lower_wall_protective_enamel",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 8.937868,
+      "zeroSampleMs": 0,
+      "meanMs": 0.33103214814814813,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Satin_graphite_finish",
+      "material": "CABIN_PBR_WINDOW_Satin_graphite_finish",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 13.734932,
+      "zeroSampleMs": 0,
+      "meanMs": 0.5087011851851853,
+      "zeroSampleMeanMs": 0
+    },
+    {
+      "name": "TEMP__cabin-master-staticglb/CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_1",
+      "material": "CABIN_PBR_WINDOW_Living_foliage_1",
+      "samples": 27,
+      "zeroSampleDraws": 0,
+      "totalMs": 3.2964720000000005,
+      "zeroSampleMs": 0,
+      "meanMs": 0.12209155555555558,
+      "zeroSampleMeanMs": 0
+    }
+  ]
+}

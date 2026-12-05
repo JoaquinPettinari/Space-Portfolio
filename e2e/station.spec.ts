@@ -49,12 +49,12 @@ test('toggles ambient sound without capturing the mouse', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(pause).toBeVisible()
   const sound = pause.getByRole('switch', { name: 'Ambient sound' })
-  await expect(sound).toHaveAttribute('aria-checked', 'false')
-  await sound.click()
   await expect(sound).toHaveAttribute('aria-checked', 'true')
+  await sound.click()
+  await expect(sound).toHaveAttribute('aria-checked', 'false')
   expect((await snapshot(page)).pointerLocked).toBe(false)
   await sound.click()
-  await expect(sound).toHaveAttribute('aria-checked', 'false')
+  await expect(sound).toHaveAttribute('aria-checked', 'true')
   expect((await snapshot(page)).pointerLocked).toBe(false)
 })
 test.afterEach(async ({ page }, info) => {
@@ -644,7 +644,7 @@ test('starts powered, shows read-only objective locations on narrow screens and 
   expect((await snapshot(page)).pointerLocked).toBe(true)
   await page.reload()
   await expect(page.getByLabel('Game controls')).toBeVisible({ timeout: 45000 })
-  await expect(hud).toContainText('0 / 5 complete')
+  await expect(hud).toContainText('0 / 5')
   await expect(hud).toContainText('Verify crew identity')
   expect((await snapshot(page)).session.protocol.guidance).toBe('pending')
 })
@@ -668,7 +668,7 @@ test('cancels Crew Access before completion and retries with reduced motion', as
   await expect(identity).not.toBeVisible()
   await expect(
     page.getByRole('complementary', { name: 'Recovery objectives' }),
-  ).toContainText('0 / 5 complete')
+  ).toContainText('0 / 5')
   await expect
     .poll(async () => (await snapshot(page)).cameraPosition.x)
     .toBeCloseTo(standing.cameraPosition.x, 1)
@@ -697,7 +697,7 @@ test('cancels Crew Access before completion and retries with reduced motion', as
   await page.keyboard.press('Escape')
   await expect(
     page.getByRole('complementary', { name: 'Recovery objectives' }),
-  ).toContainText('1 / 5 complete')
+  ).toContainText('1 / 5')
   await expect.poll(async () => (await snapshot(page)).pointerLocked).toBe(true)
   await expect(page.locator('.crosshair')).toBeVisible()
   await page.keyboard.press('Escape')

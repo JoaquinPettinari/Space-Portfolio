@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test'
+import { mkdir, writeFile } from 'node:fs/promises'
+import type { compareSectorPixels } from './fixtures/sectorParity'
+
+test('sector omission preserves imported doorway and window views pixel for pixel', async ({
+  page,
+}, info) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  await page.goto('/credits.html')
+  const result = await page.evaluate(async () => {
+    const path = '/e2e/fixtures/sectorParity.ts'
+    const fixture = (await import(/* @vite-ignore */ path)) as {
+      compareSectorPixels: typeof compareSectorPixels
+    }
+    return fixture.compareSectorPixels()
+  })
+  await info.attach('sector-pixels', {
+    body: JSON.stringify(result, null, 2),
+    contentType: 'application/json',
+  })
+  await mkdir('docs/audits/fps-sectors-dec04', { recursive: true })
+  await writeFile(
+    'docs/audits/fps-sectors-dec04/pixel-parity.json',
+    JSON.stringify(result, null, 2),
+  )
+  expect(result.results.length).toBe(8)
+  expect(result.results.some((r) => r.before - r.after > 1000)).toBe(true)
+  for (const r of result.results) {
+    expect(r.before).toBeGreaterThan(10000)
+    expect(r.maxDelta, JSON.stringify(r.pose)).toBe(0)
+    expect(r.restoredDelta, JSON.stringify(r.pose)).toBe(0)
+    expect(r.callsAfter).toBeLessThanOrEqual(r.callsBefore)
+  }
+  expect(result.openTriangles).toBeGreaterThan(10000)
+  expect(errors).toEqual([])
+})

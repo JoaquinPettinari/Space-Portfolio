@@ -1,0 +1,46 @@
+// @vitest-environment node
+import { BoxGeometry, Matrix4 } from 'three'
+import { expect, it } from 'vitest'
+import { partitionSectorIndices } from './sectorIndices'
+
+it('preserves vertices and triangle order, removes only fully hidden sectors and restores all indices', () => {
+  const source = new BoxGeometry(12, 3, 12, 12, 4, 12)
+  source.clearGroups()
+  const original = Array.from(source.index!.array)
+  const part = partitionSectorIndices(source, new Matrix4())!
+  expect(part).not.toBeNull()
+  expect(part.geometry.getAttribute('position')).toBe(
+    source.getAttribute('position'),
+  )
+  part.update({ hides: (bounds) => bounds.max.x < 0 })
+  const count = part.geometry.drawRange.count
+  expect(count).toBeGreaterThan(0)
+  expect(count).toBeLessThan(original.length)
+  const shown = Array.from(part.geometry.index!.array).slice(0, count)
+  let cursor = 0
+  for (let i = 0; i < shown.length; i += 3) {
+    while (
+      cursor < original.length &&
+      !shown.slice(i, i + 3).every((v, j) => v === original[cursor + j])
+    )
+      cursor += 3
+    expect(cursor).toBeLessThan(original.length)
+    cursor += 3
+  }
+  part.update({ hides: () => false })
+  expect(part.geometry.drawRange.count).toBe(original.length)
+  expect(Array.from(part.geometry.index!.array)).toEqual(original)
+  part.dispose()
+  expect(source.getAttribute('position').count).toBeGreaterThan(300)
+  expect(Array.from(source.index!.array)).toEqual(original)
+  source.dispose()
+})
+
+it('leaves multi-material and partial geometries untouched', () => {
+  const source = new BoxGeometry(12, 3, 12, 12, 4, 12)
+  expect(partitionSectorIndices(source, new Matrix4())).toBeNull()
+  source.clearGroups()
+  source.setDrawRange(3, 30)
+  expect(partitionSectorIndices(source, new Matrix4())).toBeNull()
+  source.dispose()
+})

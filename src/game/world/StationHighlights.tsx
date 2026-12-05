@@ -16,9 +16,9 @@ import { TACTICAL_TABLE_SURFACE } from './tacticalDisplayLayout'
 
 const ignoreRaycast = () => {}
 const terminals = Object.keys(TERMINAL_SCREENS) as TerminalKind[]
-const EDGE_THICKNESS = 0.03
-const HALO_THICKNESS = 0.075
-const HALO_OPACITY = 0.24
+const EDGE_THICKNESS = 0.055
+const HALO_THICKNESS = 0.12
+const HALO_OPACITY = 0.36
 
 function contour(width: number, height: number, thickness: number) {
   function trace(path: Path, w: number, h: number) {
@@ -104,11 +104,13 @@ function Highlight({
 export function StationHighlights({
   target,
   objective,
+  relayReady = true,
 }: {
   target: StationTarget
   objective: ObjectiveId | undefined
+  relayReady?: boolean
 }) {
-  const destination = objectiveStation(objective)
+  const destination = objectiveStation(objective, relayReady)
   return terminals
     .filter((kind) => kind === target || kind === destination)
     .map((kind) => (

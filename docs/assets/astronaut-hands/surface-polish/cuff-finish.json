@@ -1,0 +1,12 @@
+[
+  {
+    "object": "HAND_SLEEVE.L",
+    "cuffVertices": 96,
+    "radialScale": 0.94
+  },
+  {
+    "object": "HAND_SLEEVE.R",
+    "cuffVertices": 96,
+    "radialScale": 0.94
+  }
+]

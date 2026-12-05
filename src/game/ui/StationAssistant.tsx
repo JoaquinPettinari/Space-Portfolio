@@ -53,12 +53,18 @@ export function StationAssistant({
         viewBox="0 0 32 28"
         aria-hidden="true"
       >
-        <path
-          d="M2 11v6m5-10v14m5-18v22m5-16v10m5-13v16m5-11v6m4-4v2"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-        />
+        {[6, 14, 22, 10, 16, 6, 2].map((height, index) => (
+          <line
+            key={index}
+            x1={2 + index * 4.5}
+            x2={2 + index * 4.5}
+            y1={14 - height / 2}
+            y2={14 + height / 2}
+            stroke="currentColor"
+            strokeWidth="1.4"
+            style={{ animationDelay: -index * 0.13 + 's' }}
+          />
+        ))}
       </svg>
       {dismissible && (
         <button

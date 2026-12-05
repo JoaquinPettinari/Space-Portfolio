@@ -105,7 +105,7 @@ for (const clip of animations) {
   mixer.uncacheRoot(scene)
 }
 fs.writeFileSync(
-  'docs/assets/astronaut-hands/runtime-validation.json',
+  process.argv[3] ?? 'docs/assets/astronaut-hands/runtime-validation.json',
   JSON.stringify(report, null, 2) + '\n',
 )
 console.log(JSON.stringify(report, null, 2))

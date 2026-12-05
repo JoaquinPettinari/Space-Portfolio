@@ -23,7 +23,7 @@ for (const mode of ['lights', 'depth'] as const)
       body: JSON.stringify(results, null, 2),
       contentType: 'application/json',
     })
-    expect(results).toHaveLength(5)
+    expect(results).toHaveLength(22)
     for (const result of results) {
       expect(result.nonBlackPixels, result.name).toBeGreaterThan(100)
       expect(result.maxChannelDelta, result.name).toBeLessThanOrEqual(1)

@@ -1,6 +1,6 @@
 import { CuboidCollider } from '@react-three/rapier'
 import { FrontSide } from 'three'
-import { BOW_EDGES, segmentPose, roofHeight } from './bridgeLayout'
+import { BOW_EDGES, SIDE_WINDOW, segmentPose, roofHeight } from './bridgeLayout'
 import { BridgeRoof } from './BridgeRoof'
 import { ExteriorHull } from './ExteriorHull'
 import { HullPanel } from './HullPanel'
@@ -12,6 +12,33 @@ export function ShipHull() {
   return (
     <group name="panoramic-industrial-bridge">
       <StaticPanels panels={BRIDGE_WALL_PANELS} />
+      {[-1, 1].map((side) => (
+        <group
+          key={side}
+          name={
+            side > 0
+              ? 'personal-workstation-glazing'
+              : 'port-workstation-glazing'
+          }
+        >
+          {SIDE_WINDOW.divisions.slice(0, -1).map((start, index) => {
+            const { x, bottom, top, divisions } = SIDE_WINDOW
+            const end = divisions[index + 1]
+            return (
+              <HullPanel
+                key={start}
+                glass
+                points={[
+                  [side * x, bottom, start],
+                  [side * x, bottom, end],
+                  [side * x, top, end],
+                  [side * x, top, start],
+                ]}
+              />
+            )
+          })}
+        </group>
+      ))}
       {BOW_EDGES.map(([a, b], index) => {
         const edge = segmentPose(a, b),
           leftHeight = roofHeight(a[1]),

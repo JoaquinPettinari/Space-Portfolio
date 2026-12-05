@@ -27,6 +27,13 @@ export const BRIDGE_FLOOR_VERTICES = new Float32Array(
   [-0.2, 0].flatMap((y) => BRIDGE_OUTLINE.flatMap(([x, z]) => [x, y, z])),
 )
 export const PASSAGE_LENGTH = 6
+/** Shared side glazing behind both workstations; shelf backing stays opaque. */
+export const SIDE_WINDOW = {
+  x: 4.8,
+  bottom: 0.95,
+  top: 3.05,
+  divisions: [0.4, 1.2, 2.75, 3.32],
+} as const
 export const ENTRY_OFFSET = PASSAGE_LENGTH
 export const ROOF_COLLIDER_MARGIN = 0.09
 export type RoofPoint = readonly [number, number, number]

@@ -187,3 +187,64 @@ Verificación final de tarjeta/radio (21-11-2026):
 La prolongación es una deformación visual de manga, no un brazo anatómico con
 codo o IK: los pliegues se estiran según la distancia al botón. Se mantiene la
 interacción existente y se evita que aparezca un antebrazo cortado en el aire.
+
+## Versión integrada: volumen revisado
+
+El GLB actual se exporta desde `hand-gestures-volume-review.blend` y
+`astronaut-hands-volume-review.blend`. Los maestros previos permanecen intactos.
+La evidencia actual está en `volume-runtime/runtime-export.json` y
+`volume-runtime/runtime-validation.json`; los reportes de la raíz son históricos.
+El respaldo del GLB anterior es `volume-runtime/previous-hand-interactions.glb`.
+
+Para reproducir la exportación usar `export-hand-interactions.py` con
+`--source docs/assets/astronaut-hands/hand-gestures-volume-review.blend`,
+`--hand-source docs/assets/astronaut-hands/astronaut-hands-volume-review.blend` y
+`--report-dir docs/assets/astronaut-hands/volume-runtime`.
+`--output` permite generar un candidato antes de reemplazar el recurso público.
+
+El archivo pasa de 16.624.272 a 16.936.236 bytes, sin añadir clips ni texturas
+más grandes. El test de contacto evalúa las diez puntas frente a los triángulos
+de la tablet y la piel del índice frente al botón. Esto no mide los FPS.
+
+## Refinamiento de confección
+
+Versión actual: `astronaut-hands-tailored.blend` y `hand-gestures-tailored.blend`.
+El script `scripts/assets/refine-hand-tailoring.py` deriva siempre del candidato
+con volumen: reduce suavemente el contorno proximal del pulgar, añade compresión
+dorsal en articulaciones y afina la transición de manga. Conserva huesos, pesos,
+acciones y segmentos distales de contacto. Los materiales grafito y refuerzos
+son más legibles en iluminación interior; conservan su tejido y acabado mate.
+
+El GLB integrado procede de `tailored-runtime/hand-interactions.glb`. Sus informes
+de exportación y validación están en esa carpeta. La validación Blender está en
+`surface-polish/tailored-gesture-validation.json`. Las versiones anteriores
+siguen disponibles. No se ha medido el impacto en FPS de este refinamiento.
+
+## Contorno del pulgar y postura de credencial
+
+`refine-hand-silhouette.py` deriva de la versión tailored. Afina la cara dorsal
+del pulgar distal con transición suave, preservando un radio de 7 mm alrededor
+de la punta calibrada. Relaja los dedos medio, anular y meñique de la credencial
+mediante offsets constantes sobre sus curvas existentes; no cambia el índice,
+la pinza, el recorrido de la mano ni los tiempos de acción.
+
+Maestros: `astronaut-hands-silhouette.blend`, `hand-gestures-silhouette.blend`.
+Validación Blender: `surface-polish/silhouette-gesture-validation.json`.
+Exportación derivada: `silhouette-runtime/`. Se conservan los maestros anteriores.
+
+## Refuerzos textiles
+
+La revisión `astronaut-hands-reinforced.blend` afina los extremos de los paneles
+existentes, suaviza sus biseles y diferencia su trama del tejido principal.
+`hand-gestures-reinforced.blend` reutiliza las acciones de la revisión silhouette.
+No cambia la superficie base de la mano ni la pinza. Evidencia de contacto:
+`surface-polish/reinforced-gesture-validation.json`; exportación:
+`reinforced-runtime/`. Script: `scripts/assets/refine-hand-reinforcements.py`.
+
+## Acabado de puños y mangas
+
+Integrado desde `hand-gestures-cuff-finish.blend` con la biblioteca
+`astronaut-hands-cuff-finish.blend`. Aro de puño afinado un 6% para dejar visible
+la banda naranja existente; relieve y contraste del tejido marfil reducidos.
+Validaciones de gestos y exportación en `surface-polish/cuff-gesture-validation.json`
+y `cuff-runtime/`. No cambia huesos, poses ni superficies de contacto de dedos.

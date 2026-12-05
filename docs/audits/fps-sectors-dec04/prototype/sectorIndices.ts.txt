@@ -1,0 +1,102 @@
+import {
+  Box3,
+  BufferAttribute,
+  BufferGeometry,
+  DynamicDrawUsage,
+  Matrix4,
+  Vector3,
+} from 'three'
+import type { OcclusionCoverage } from './opaqueSectorCoverage'
+
+// Keep the narrow central door seam out of the side sectors' bounds.
+function lateralSector(x: number) {
+  return Math.abs(x) <= 0.05
+    ? 0
+    : Math.sign(x) * (1 + Math.floor((Math.abs(x) - 0.05) / 1))
+}
+
+/** Partition indices, never vertices: preserve every attribute and original triangle order. */
+export function partitionSectorIndices(
+  source: BufferGeometry,
+  matrix: Matrix4,
+) {
+  if (
+    source.groups.length ||
+    source.drawRange.start !== 0 ||
+    source.drawRange.count !== Infinity ||
+    Object.keys(source.morphAttributes).length
+  )
+    return null
+  const positions = source.getAttribute('position')
+  if (!positions || positions.count < 300) return null
+  const count = source.index?.count ?? positions.count
+  if (count % 3) return null
+  const indices = new Uint32Array(count)
+  for (let i = 0; i < count; i++) indices[i] = source.index?.getX(i) ?? i
+  const sectors = new Map<string, { bounds: Box3; triangles: number[] }>()
+  const a = new Vector3(),
+    b = new Vector3(),
+    c = new Vector3()
+  for (let i = 0; i < count; i += 3) {
+    a.fromBufferAttribute(positions, indices[i]).applyMatrix4(matrix)
+    b.fromBufferAttribute(positions, indices[i + 1]).applyMatrix4(matrix)
+    c.fromBufferAttribute(positions, indices[i + 2]).applyMatrix4(matrix)
+    const key = `${lateralSector((a.x + b.x + c.x) / 3)},${Math.floor((a.y + b.y + c.y) / 2.4)},${Math.floor((a.z + b.z + c.z) / 6)}`
+    let sector = sectors.get(key)
+    if (!sector) {
+      sector = { bounds: new Box3(), triangles: [] }
+      sectors.set(key, sector)
+    }
+    sector.bounds.expandByPoint(a).expandByPoint(b).expandByPoint(c)
+    sector.triangles.push(i / 3)
+  }
+  const parts = [...sectors.values()].map((s) => ({
+    bounds: s.bounds,
+    triangles: new Uint32Array(s.triangles),
+    hidden: false,
+  }))
+  const geometry = new BufferGeometry()
+  // Attributes are immutable and shared. Only this owned index buffer changes.
+  for (const name of Object.keys(source.attributes))
+    geometry.setAttribute(name, source.getAttribute(name))
+  source.computeBoundingBox()
+  source.computeBoundingSphere()
+  geometry.boundingBox = source.boundingBox!.clone()
+  geometry.boundingSphere = source.boundingSphere!.clone()
+  const output = new Uint32Array(indices)
+  const attribute = new BufferAttribute(output, 1).setUsage(DynamicDrawUsage)
+  geometry.setIndex(attribute)
+  const hidden = new Uint8Array(count / 3)
+  return {
+    geometry,
+    update(coverage: Pick<OcclusionCoverage, 'hides'>) {
+      let changed = false
+      for (const part of parts) {
+        const next = coverage.hides(part.bounds)
+        if (next === part.hidden) continue
+        changed = true
+        part.hidden = next
+        for (const triangle of part.triangles) hidden[triangle] = next ? 1 : 0
+      }
+      if (!changed) return
+      let written = 0
+      for (let triangle = 0; triangle < hidden.length; triangle++) {
+        if (hidden[triangle]) continue
+        const start = triangle * 3
+        output[written++] = indices[start]
+        output[written++] = indices[start + 1]
+        output[written++] = indices[start + 2]
+      }
+      geometry.setDrawRange(0, written)
+      attribute.clearUpdateRanges()
+      if (written) attribute.addUpdateRange(0, written)
+      attribute.needsUpdate = true
+    },
+    dispose() {
+      // Do not dispose shared attribute buffers belonging to the source geometry.
+      for (const name of Object.keys(geometry.attributes))
+        geometry.deleteAttribute(name)
+      geometry.dispose()
+    },
+  }
+}

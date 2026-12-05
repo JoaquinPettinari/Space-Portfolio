@@ -1,0 +1,55 @@
+.relay-assistance {
+  position: absolute;
+  top: 2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 780px);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #39858d;
+  border-radius: 0.5rem;
+  background: #051820ed;
+  color: #d7eff2;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+  pointer-events: auto;
+}
+.relay-assistance strong {
+  color: #6ceab2;
+  margin-right: 1rem;
+}
+.relay-assistance .relay-offline {
+  color: #f48577;
+}
+.relay-assistance p {
+  margin: 0.3rem 0 0;
+}
+.relay-assistance button,
+.relay-keyboard summary {
+  cursor: pointer;
+}
+.relay-assistance button {
+  color: #b6f7ff;
+  background: #0c303b;
+  border: 1px solid #39858d;
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+}
+.relay-keyboard {
+  flex-shrink: 0;
+}
+.relay-keyboard[open] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding: 0.8rem;
+  background: #051820;
+}
+.relay-keyboard button {
+  margin: 0.5rem 0.3rem 0 0;
+}
+.relay-keyboard button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

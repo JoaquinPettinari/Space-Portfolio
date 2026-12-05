@@ -7,6 +7,7 @@ type PauseMenuProps = {
   onResume: () => void
   onOpenArchive?: () => void
   onAccessiblePortfolio?: () => void
+  onReplayIntro?: () => void
   subtitlesEnabled: boolean
   onToggleSubtitles: () => void
   error: string
@@ -19,6 +20,7 @@ export function PauseMenu({
   onResume,
   onOpenArchive,
   onAccessiblePortfolio,
+  onReplayIntro,
   subtitlesEnabled,
   onToggleSubtitles,
   error,
@@ -63,6 +65,11 @@ export function PauseMenu({
             onClick={onAccessiblePortfolio}
           >
             Read without 3D
+          </button>
+        )}
+        {onReplayIntro && (
+          <button className="pause-menu__shortcut" onClick={onReplayIntro}>
+            Replay docking intro
           </button>
         )}
         <div className="pause-menu__settings">

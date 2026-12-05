@@ -1,5 +1,6 @@
 /** Every spec belongs to one primary suite; compatibility review configs may select subsets. */
 export const regressionSpecs = [
+  'relay.spec.ts',
   'airlock.spec.ts',
   'bridge-layout.spec.ts',
   'bridge-transition.spec.ts',
@@ -30,10 +31,16 @@ export const regressionSpecs = [
 
 /** Historical visual/asset reviews, timing captures and profiling, not gameplay regression. */
 export const auditSpecs = [
+  'vertex-area-timing.spec.ts',
+  'vertex-area-invalidation.spec.ts',
+  'cabin-material-parity.spec.ts',
   'courier-review.spec.ts',
   'sky-depth-parity.spec.ts',
   'gpu-cost-review.spec.ts',
+  'performance-overlay.spec.ts',
+  'media-preferences.spec.ts',
   'point-light-parity.spec.ts',
+  'static-area-parity.spec.ts',
   'fps-cost-review.spec.ts',
   'asterion-review.spec.ts',
   'startup-loading-review.spec.ts',
@@ -56,4 +63,7 @@ export const auditSpecs = [
   'warm-interior-review.spec.ts',
 ]
 
-export const productionSpecs = ['production.spec.ts']
+export const productionSpecs = [
+  'production.spec.ts',
+  'docking-cinematic.production.spec.ts',
+]

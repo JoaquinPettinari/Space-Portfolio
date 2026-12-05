@@ -16,6 +16,8 @@ import { StationAssistant } from './ui/StationAssistant'
 import { requestBridgeAccess, type BulkheadPhase } from './world/bulkhead'
 import type { IdentityPhase } from './world/identification'
 import { claimArrivalWelcome } from './intro/useDockingIntro'
+import { useMediaPreference } from './useMediaPreference'
+import { relayOnline } from './relay'
 const Diagnostics = import.meta.env.DEV
   ? lazy(() =>
       import('./debug/GameDiagnostics').then(({ GameDiagnostics }) => ({
@@ -27,6 +29,7 @@ const Diagnostics = import.meta.env.DEV
 export function Game({
   suspended = false,
   onAccessiblePortfolio,
+  onReplayIntro,
   introComplete = true,
   introRevealing = false,
   prepareInterior = true,
@@ -34,6 +37,7 @@ export function Game({
 }: {
   suspended?: boolean
   onAccessiblePortfolio?: () => void
+  onReplayIntro?: () => void
   introComplete?: boolean
   introRevealing?: boolean
   prepareInterior?: boolean
@@ -49,8 +53,9 @@ export function Game({
   const coffee = useCoffee(gameplaySuspended)
   const [identity, setIdentity] = useState<IdentityPhase>('idle')
   const [scanSignal, setScanSignal] = useState(0)
-  const [subtitlesEnabled, setSubtitlesEnabled] = useState(true)
-  const [soundEnabled, setSoundEnabled] = useState(false)
+  const [subtitlesEnabled, setSubtitlesEnabled] =
+    useMediaPreference('subtitles')
+  const [soundEnabled, setSoundEnabled] = useMediaPreference('sound')
   const controls = useStationControls({
     suspended: gameplaySuspended,
     onTabletOpened: () => {
@@ -92,11 +97,15 @@ export function Game({
       enqueue('tabletPrompt')
   }, [bulkheadPhase, completed, protocol.guidance, enqueue])
   useEffect(() => {
-    if (controls.mode === 'communications' && !controls.transitioning)
+    if (
+      controls.mode === 'communications' &&
+      !controls.transitioning &&
+      relayOnline(protocol.relay)
+    )
       enqueue('communications')
-  }, [controls.mode, controls.transitioning, enqueue])
-  // Completion voice remains disabled until the actual relay-repair story exists.
-  // The optional objective tracker is not proof of restored comms.
+  }, [controls.mode, controls.transitioning, enqueue, protocol.relay])
+  // Repairing the relay does not resolve every hull/sensor fault in the story.
+  // Completing the optional tracker must not announce whole-ship recovery.
   const { mode, tabletOpen, transitioning } = controls
   let frameLoop: 'never' | 'demand' | 'always' = 'always'
   // Scene mounting/downloads continue without frames. Reserve the GPU for the
@@ -110,14 +119,15 @@ export function Game({
   else if (
     (introComplete && controls.showMouseHint && !transitioning) ||
     tabletOpen ||
-    (mode !== 'walking' && mode !== 'crew' && !transitioning)
+    (mode !== 'walking' &&
+      mode !== 'crew' &&
+      mode !== 'relay' &&
+      !transitioning)
   )
     frameLoop = 'demand'
   const dismissMessage = () => {
     document
-      .querySelector<HTMLElement>(
-        '[role="dialog"] [data-capture-pointer], .mission-tablet header button',
-      )
+      .querySelector<HTMLElement>('[role="dialog"] [data-capture-pointer]')
       ?.focus()
     dialogue.dismiss()
   }
@@ -252,7 +262,9 @@ export function Game({
       </Canvas>
       <div hidden={!introComplete} inert={!introComplete}>
         <GameHud
+          soundEnabled={soundEnabled}
           onAccessiblePortfolio={onAccessiblePortfolio}
+          onReplayIntro={onReplayIntro}
           subtitlesEnabled={subtitlesEnabled}
           onToggleSubtitles={() => setSubtitlesEnabled((value) => !value)}
           onSoundChange={setSoundEnabled}

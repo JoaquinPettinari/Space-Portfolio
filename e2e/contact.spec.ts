@@ -1,4 +1,5 @@
 import { openPausePortfolio } from './helpers/portfolio'
+import { repairRelay } from './helpers/relay'
 import { expect, test, type Page } from '@playwright/test'
 import { enterObservationRoom, forwardStation } from './helpers/game'
 import type { GameSnapshot } from '../src/game/debug/GameDiagnostics'
@@ -39,7 +40,7 @@ test.afterEach(async ({ page }, info) => {
 test('walks to independent communications, skips without sending and resumes controls', async ({
   page,
 }, info) => {
-  test.setTimeout(120_000)
+  test.setTimeout(240_000)
   let requests = 0
   await page.route('**/api/contact', (route) => {
     requests++
@@ -50,6 +51,7 @@ test('walks to independent communications, skips without sending and resumes con
     timeout: 45_000,
   })
   await enterObservationRoom(page)
+  await repairRelay(page)
   const samples: GameSnapshot[] = []
   for (let i = 0; i < 15; i++) {
     samples.push(await snapshot(page))

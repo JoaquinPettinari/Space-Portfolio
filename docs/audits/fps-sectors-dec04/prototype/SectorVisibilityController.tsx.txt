@@ -1,0 +1,33 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { Vector3 } from 'three'
+import type { BulkheadPhase } from '../world/bulkhead'
+import { installSectorVisibility } from './sectorVisibility'
+
+export function SectorVisibility({ phase }: { phase: BulkheadPhase }) {
+  const scene = useThree((state) => state.scene)
+  const controller = useRef<ReturnType<typeof installSectorVisibility> | null>(
+    null,
+  )
+  const position = useRef(new Vector3())
+  useLayoutEffect(
+    () => () => {
+      controller.current?.dispose()
+      controller.current = null
+    },
+    [phase],
+  )
+  useEffect(() => {
+    if (phase !== 'closed') return
+    const current = installSectorVisibility(scene)
+    controller.current = current
+    return () => {
+      current.dispose()
+      controller.current = null
+    }
+  }, [scene, phase])
+  useFrame(({ camera }) =>
+    controller.current?.update(camera.getWorldPosition(position.current)),
+  )
+  return null
+}

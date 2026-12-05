@@ -1,7 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
+import { Quaternion, Vector3 } from 'three'
 import { enter, enterObservationRoom, lookAt, walkTo } from './helpers/game'
 import { measureFrames } from './helpers/performance'
+import { PLAYER_SPAWN_POSITION } from '../src/game/player/jump'
 
 test.use({
   viewport: { width: 1280, height: 720 },
@@ -55,8 +57,27 @@ test('measures GPU draw costs at native arrival, bridge and passage poses', asyn
     await lookAt(page, target)
     const started = await page.evaluate(() => performance.now())
     const trials = []
-    for (let trial = 0; trial < 3; trial++)
-      trials.push(await measureFrames(page))
+    for (let trial = 0; trial < 3; trial++) {
+      // Native Pointer Lock can deliver a late initial delta after capture.
+      // Reject measurements whose final pose differs from the requested view.
+      await lookAt(page, target)
+      const sample = await measureFrames(page)
+      const p = sample.cameraPosition,
+        q = sample.cameraRotation
+      const expected = new Vector3(
+        target.x - p.x,
+        target.y - p.y,
+        target.z - p.z,
+      ).normalize()
+      const actual = new Vector3(0, 0, -1).applyQuaternion(
+        new Quaternion(q.x, q.y, q.z, q.w),
+      )
+      expect(
+        actual.dot(expected),
+        `${name}: measured camera must face target`,
+      ).toBeGreaterThan(0.9999)
+      trials.push(sample)
+    }
     const gpu = await page.evaluate((since) => {
       const result = window.__GAME_DEBUG__!.gpu()
       return (
@@ -71,6 +92,16 @@ test('measures GPU draw costs at native arrival, bridge and passage poses', asyn
       expect(
         gpu?.samples.filter((sample) => sample.name === 'FRAME').length,
       ).toBeGreaterThan(10)
+      const draws = gpu!.samples.filter((sample) => sample.name !== 'FRAME')
+      expect(draws.length).toBeGreaterThan(0)
+      expect(
+        draws.every((sample) => typeof sample.visibleSamples === 'boolean'),
+      ).toBe(true)
+      expect(draws.some((sample) => sample.visibleSamples)).toBe(true)
+      if (name === 'entry-spawn')
+        expect(draws.some((sample) => sample.visibleSamples === false)).toBe(
+          true,
+        )
       if (phase === 'depth' && name === 'arrival-port')
         expect(
           gpu?.samples.some((sample) =>
@@ -81,7 +112,36 @@ test('measures GPU draw costs at native arrival, bridge and passage poses', asyn
     await page.screenshot({
       path: directory + '/' + phase + '-' + name + '.png',
     })
-    views.push({ name, trials, gpu })
+    let cpu: object | undefined
+    if (process.env.GPU_COST_CPU === '1' && name === 'arrival-port') {
+      const cdp = await page.context().newCDPSession(page)
+      try {
+        await cdp.send('Profiler.enable')
+        await cdp.send('Profiler.start')
+        await page.waitForTimeout(3000)
+        const { profile } = await cdp.send('Profiler.stop')
+        const totals = new Map<number, number>()
+        profile.samples?.forEach((id, index) =>
+          totals.set(
+            id,
+            (totals.get(id) ?? 0) + (profile.timeDeltas?.[index] ?? 0),
+          ),
+        )
+        cpu = {
+          durationMs: (profile.endTime - profile.startTime) / 1000,
+          functions: profile.nodes
+            .map((node) => ({
+              name: node.callFrame.functionName,
+              selfMs: (totals.get(node.id) ?? 0) / 1000,
+            }))
+            .sort((a, b) => b.selfMs - a.selfMs)
+            .slice(0, 20),
+        }
+      } finally {
+        await cdp.detach()
+      }
+    }
+    views.push({ name, trials, gpu, cpu })
     await writeFile(
       directory + '/' + phase + '-partial.json',
       JSON.stringify({ phase, graphics, views, errors, warnings }, null, 2),
@@ -91,6 +151,17 @@ test('measures GPU draw costs at native arrival, bridge and passage poses', asyn
       name,
       trials.map((trial) => trial.medianMs),
     )
+  }
+  if (process.env.GPU_COST_ENTRY_ONLY === '1') {
+    if (process.env.GPU_COST_ENTRY_FRONT === '1')
+      await capture('entry-front', { x: 0, y: 1.7, z: 0 })
+    await capture('entry-spawn', { x: -8, y: 1.7, z: PLAYER_SPAWN_POSITION[2] })
+    await writeFile(
+      directory + '/' + phase + '.json',
+      JSON.stringify({ phase, graphics, views, errors, warnings }, null, 2),
+    )
+    expect(errors).toEqual([])
+    return
   }
   await walkTo(page, 0, 15.15)
   await capture('arrival-port', { x: -8, y: 1.7, z: 15.15 })

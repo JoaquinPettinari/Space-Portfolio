@@ -1,5 +1,101 @@
 # Arquitectura
 
+## Reparación del enlace de comunicaciones
+
+El panel CDS-R4 ocupa el antiguo nicho de dos cajas, a la izquierda de la
+entrada del puente. `RelayStation` monta la carcasa de Blender con materiales
+PBR y el entorno de reflejos compartido; no añade luces. El asset de transición
+retira únicamente el nicho y conserva las fotografías, UVs y estantes vecinos.
+
+`ProtocolState.relay` conserva los tres circuitos durante la sesión. La función
+`relayOnline` habilita el formulario de comunicaciones y protege el evento de
+transmisión en el reducer. Reparar no completa la misión de contactar: todavía
+hay que enviar o elegir Skip en el formulario. Reiniciar el protocolo o recargar
+reinicia la reparación; omitir la guía no evita el bloqueo. Quick Portfolio
+Access conserva el contacto directo sin minijuego.
+
+La reparación se activa después de revisar los archivos (`relayAvailable`);
+el reducer rechaza conexiones anticipadas incluso con la guía omitida.
+`Interaction` usa esa misma disponibilidad para ocultar el objetivo y rechazar
+E antes de tiempo, incluso si queda un objetivo del cuadro anterior.
+La inspección utiliza el enfoque de cámara y la salida E/Escape de las otras
+estaciones, conservando el mismo modelo 3D. Las puntas libres quedan junto a
+los conectores izquierdos y se arrastran sobre el plano del panel. Los lotes
+de los enchufes de Blender se desplazan y los buffers de los cables se actualizan
+sin recrear geometrías ni renderizar React por movimiento. Solo el destino
+del mismo canal confirma la conexión. `RelayPanel` ofrece únicamente instrucciones,
+estado y una alternativa de teclado; no sustituye el modelo con otro diseño.
+El arrastre conserva el punto de agarre y levanta ligeramente el enchufe. La
+conexión se confirma después de 0,28 s de alineación e inserción; salir o perder
+foco cancela una inserción pendiente. El socket correcto señala la proximidad,
+y el verde indica que la conexión ya terminó. Movimiento reducido omite esa espera.
+
+`RelayMount` adelanta todo el conjunto 0,70 m hasta el frente del mueble vecino.
+Sus retornos sólidos y colisión cierran el hueco detrás. El enfoque, las pruebas
+y el arrastre comparten ese desplazamiento; el rayo del mouse se convierte a
+coordenadas locales del montaje. No se modifican las fotografías ni sus estantes.
+
+## HUD compacto y señal de voz
+
+El HUD muestra el objetivo actual y el progreso; la lista completa sigue en la
+tablet. El indicador superior de sonido lee el mismo estado que la reproducción
+y remite a ESC → Sound. Cada fragmento de subtítulo capitaliza su primera letra
+sin modificar los tiempos ni el texto fuente. Las barras de voz se animan solo
+con `speaking`, respetando pausa, silencio y movimiento reducido. Es una señal
+visual de reproducción, no un análisis de amplitud del audio.
+
+## Techo aprobado y orientación de entrada
+
+`BridgeArchitecturalFinish` incorpora el techo esculpido de Blender, con 629
+piezas agrupadas en 11 lotes y sin luces de Cycles. El GLB pesa 4,9 MB; los
+materiales usan el entorno compartido del interior. La exportación conserva
+colores PBR y relieve geométrico; el microdetalle procedural de Cycles no se
+transfiere automáticamente. El script `export-approved-ceiling.py` exporta
+piezas visibles y restaura la escena abierta, sin guardar cambios en el maestro.
+También completa los retornos junto al arco y las guías cálidas del piso.
+
+El foco de los terminales utiliza el acento cian. El borde de interacción tiene
+5,5 cm de grosor y un halo de 12 cm; el objetivo pulsa entre 60% y 100%, con
+hover y movimiento reducido estables. La entrada muestra una instrucción
+explícita de Crew Access y E.
+
+## Orientación de la mesa táctica
+
+La mesa presenta estado de la nave y diagnóstico con destino, sin controles de
+zoom ni lista de pasos. `getTacticalGuidance` reutiliza el orden de misiones para
+indicar la siguiente estación al abrir o reabrir la mesa. La inspección se
+registra una sola vez; el mensaje visual permanece disponible en cada visita.
+Completar objetivos no afirma que se hayan reparado las averías.
+
+## Movimiento exterior de crucero
+
+`CruiseStars` añade 420 partículas deterministas en una sola llamada de dibujo.
+El shader desplaza las partículas a lo largo del eje de viaje y desvanece los
+extremos antes de reciclarlas. La cámara y el panorama lejano permanecen estables;
+la deriva de mundos y asteroides conserva su amplitud, con ciclos más cortos.
+El reloj se detiene con pausa, pestaña oculta o movimiento reducido. No agrega
+luces ni texturas; el impacto en FPS todavía requiere una medición comparativa.
+
+## HUD adaptable y luces prácticas
+
+`GameHud.css` centraliza margen, ancho y alto de cabecera mediante `clamp()` con
+límites en `rem` y valores fluidos `vw`/`vh`. `HudControls.css` adapta teclas,
+iconos y separación; es la única definición base de `.hud-key`. Se conserva la
+paleta del HUD. El E2E del puente compara 1920×1080 y 1366×768, comprueba que
+cabecera, misiones y controles no se solapen y captura el resultado en notebook.
+
+`warmPracticals.ts` comparte el amarillo cálido de las luces arquitectónicas y
+limita su emisión para evitar que se vean blancas. El ajuste se aplica a copias
+propias de materiales identificados por nombre; conserva geometría y texturas
+compartidas y no recolorea navegación cian, pantallas ni alarmas.
+
+## Luz de alarma inactiva
+
+CabinLighting mantiene la luz de alarma fuera del listado de iluminación cuando
+no hay emergencia, en lugar de procesarla con intensidad cero en cada material.
+La emergencia conserva su pulso e intensidad. Mediciones y límites en
+[sombreado visible](audits/fps-shading-bounds-nov26/README.md).
+
 ## Coste GPU de superficies ocultas
 
 El panorama Asterion se dibuja al final de los opacos, con profundidad en el
@@ -839,3 +935,63 @@ y revelado de la intro mantienen sus condiciones previas. El contador de cuadros
 de diagnóstico es de sólo lectura y exclusivo de desarrollo, para comprobar el
 reposo y la reanudación con entrada nativa. Evidencia y límites de las mediciones:
 `docs/audits/asterion-motion/`.
+
+## Ventanales de los puestos laterales
+
+`SIDE_WINDOW` define tres paños en cada lateral detrás de las computadoras
+del puente, en coordenadas locales. `bridgeWallPanels` conserva el
+zócalo, dintel, montantes y el respaldo opaco de la cocina. `ShipHull` reutiliza
+`HullPanel` para el vidrio y mantiene el collider lateral completo.
+El casco visual usa `cruz-del-sur-vestibule-window-ready.glb`, derivado mediante
+`scripts/assets/open-personal-window.py`. El recorte afecta solo la abertura
+de ambos puestos; seis rayos por lado comprueban que el casco no las tape.
+
+Los marcos laterales usan tres capas: junta oscura, perfil estructural y cara
+satinada. Las fijaciones y los difusores cálidos se repiten en ambos lados;
+`StaticPanels` agrupa las piezas por acabado. Las tiras son emisivas y no añaden
+luces dinámicas ni sombras. Se retiró el antiguo montante duplicado en Z=1.2.
+
+La intro de acople se omite en desarrollo. En producción se recuerda una reproducción terminada mediante localStorage (cruz-del-sur:docking-intro-seen); si el almacenamiento está deshabilitado, la app sigue funcionando. Omitir la película no omite la preparación del interior. Escape → Replay docking intro permite repetirla sin reiniciar las misiones ni la posición.
+
+## Retiro de implementaciones sustituidas
+
+La limpieza del 26/11 retira la tablet modal y el checklist antiguos: los consumidores vigentes son HeldTabletDisplay y GameHud. Los modelos actuales de Blender sustituyen los antiguos ArrivalOutfitting, EVAEquipment, BridgeThroatFrame y RoofFrames; sus componentes sin consumidores y materiales auxiliares se retiraron. El informe docs/audits/cleanup-nov26/README.md registra evidencia, tamaño de publicación y límites. Las secciones históricas anteriores describen etapas previas.
+
+## Preferencias de audio y subtítulos
+
+Las preferencias de sonido (incluida la voz) y subtítulos se conservan por navegador mediante `useMediaPreference`, en `cruz-del-sur:preferences:sound` y `cruz-del-sur:preferences:subtitles`. Se leen al montar Game, antes de arrancar diálogos o audio ambiente, y se guardan al cambiar. Ambas empiezan activadas si no hay una preferencia válida; si localStorage falla siguen funcionando durante la sesión. No forman parte del progreso de misiones. El sonido sigue requiriendo un gesto del usuario cuando lo exige el navegador.
+
+## Contador de renderizado en desarrollo
+
+`GameDiagnostics` monta `PerformanceOverlay` únicamente en desarrollo. En la esquina inferior derecha muestra FPS medios, ms por cuadro, triángulos enviados y llamadas de dibujo del último render. Usa el `useFrame` existente para acumular intervalos y actualiza un elemento DOM dos veces por segundo, sin estado React por cuadro, consultas GPU ni otro bucle de animación. Limpia el temporizador y el elemento al desmontarse. En reposo o con pestaña oculta no presenta FPS antiguos como actuales.
+
+Los triángulos incluyen pasadas adicionales de profundidad y no representan geometría única ni píxeles visibles. Cambian con la cámara: la auditoría histórica mirando a la izquierda de la entrada registró aproximadamente 762–766 mil; la comprobación funcional del contador mirando al acceso registró 2.125.370 y 410 dibujos. Esta última se ejecutó bajo carga de validación y sus FPS no son un benchmark. El E2E `performance-overlay.spec.ts` comprueba lectura y reposo con entrada nativa. El contador y sus textos no deben aparecer en el build publicado.
+
+## Descarte de iluminación sin contribución
+
+El hook de iluminación omite el cálculo BRDF cuando la normal base y, si existe, la normal de clearcoat reciben irradiancia nula. Para luces rectangulares adelanta el mismo test de cara posterior de LTC_Evaluate. Se mantienen todos los parámetros de materiales y luces. La auditoría docs/audits/fps-entry-nov26/README.md registra paridad de píxeles y una mejora controlada de entrada de 29,2 a 27,4 ms por cuadro en Intel UHD a 1280×720.
+
+El mismo hook reutiliza la muestra de rugosidad para metal y AO únicamente cuando
+comparten el mismo objeto Texture y no existe un hook personalizado que pueda
+alterar las UV. `packedMaterialSamples` conserva factores, canales y filtrado;
+la clave del programa distingue las combinaciones. No modifica assets ni luces.
+La auditoría `docs/audits/fps-gpu-dec04/README.md` documenta paridad exacta en ocho
+vistas del asset real; la ganancia de FPS fue pequeña y no concluyente.
+
+## Campo difuso estático de la cabina
+
+`staticAreaDiffuse` precalcula la integral geométrica de las cuatro luces
+rectangulares en los vértices de cuatro acabados estáticos de la cabina: esmalte,
+techo, piso y perfiles. Conserva normal maps, colores/intensidades actuales y el
+cálculo especular original. La interpolación se validó contra el shader original;
+no se aplica a puertas móviles, personajes, vidrios ni al fondo. Al cambiar la
+geometría, los transforms, el layout de luces o sus uniforms, vuelve al shader
+original. Layouts o capacidades no admitidos conservan el renderizador habitual.
+
+Se instala después del hook de iluminación, antes del primer render; cleanup
+restaura los hooks, defines y geometría original. Los buffers clonados suman unos
+8,07 MiB y la preparación medida tomó 60–80 ms. Se mantienen los índices y la BVH
+de raycasting. El primer cambio de variante puede compilar un shader; después se
+reutiliza su caché. Los detalles de imagen y rendimiento están en
+`docs/audits/fps-vertex-ltc-dec04/README.md`. Al reexportar esos acabados hay que
+repetir las comparaciones de imagen: el campo interpolado depende de la malla.

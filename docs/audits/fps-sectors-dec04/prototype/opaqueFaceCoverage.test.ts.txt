@@ -1,0 +1,41 @@
+// @vitest-environment node
+import { expect, it } from 'vitest'
+import {
+  trianglesCoverRectangle,
+  type Point2,
+  type Triangle2,
+} from './opaqueFaceCoverage'
+
+const rectangle: Point2[] = [
+  [-0.8, -0.8],
+  [0.8, -0.8],
+  [0.8, 0.8],
+  [-0.8, 0.8],
+]
+it('certifies a fan without filling holes, overlaps or disconnected faces', () => {
+  const corners: Point2[] = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ]
+  const fan: Triangle2[] = corners.map((p, i) => [
+    [0, 0],
+    p,
+    corners[(i + 1) % 4],
+  ])
+  expect(trianglesCoverRectangle(fan, rectangle)).toBe(true)
+  expect(trianglesCoverRectangle(fan.slice(1), rectangle)).toBe(false)
+  expect(
+    trianglesCoverRectangle([fan[0], fan[0], fan[1], fan[2]], rectangle),
+  ).toBe(false)
+  const hole: Triangle2[] = []
+  for (let i = 0; i < 4; i++) {
+    const a = corners[i],
+      b = corners[(i + 1) % 4]
+    const ai: Point2 = [a[0] * 0.001, a[1] * 0.001],
+      bi: Point2 = [b[0] * 0.001, b[1] * 0.001]
+    hole.push([a, b, bi], [a, bi, ai])
+  }
+  expect(trianglesCoverRectangle(hole, rectangle)).toBe(false)
+})

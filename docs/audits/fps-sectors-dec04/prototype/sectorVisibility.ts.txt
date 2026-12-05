@@ -1,0 +1,98 @@
+import {
+  InstancedMesh,
+  Mesh,
+  MeshStandardMaterial,
+  Object3D,
+  SkinnedMesh,
+  Vector3,
+} from 'three'
+import { bulkheadRectangles, OcclusionCoverage } from './opaqueSectorCoverage'
+import { partitionSectorIndices } from './sectorIndices'
+
+export function installSectorVisibility(scene: Object3D) {
+  scene.updateMatrixWorld(true)
+  const coverage = new OcclusionCoverage(bulkheadRectangles(scene))
+  const entries: {
+    mesh: Mesh
+    original: Mesh['geometry']
+    partition: NonNullable<ReturnType<typeof partitionSectorIndices>>
+    proxies: Mesh[]
+    matrix: Mesh['matrixWorld']
+    raycast: Mesh['raycast']
+  }[] = []
+  scene.traverseVisible((mesh) => {
+    if (
+      !(mesh instanceof Mesh) ||
+      mesh instanceof InstancedMesh ||
+      mesh instanceof SkinnedMesh ||
+      mesh.castShadow ||
+      !/^(REFINED_bridge_|UNIFIED_RUNTIME_bridge_|GALLEY_|PORT_static_|TRANSITION_)/.test(
+        mesh.name,
+      ) ||
+      mesh.name.endsWith(':opaque-depth-proxy') ||
+      !(mesh.material instanceof MeshStandardMaterial) ||
+      mesh.material.transparent ||
+      mesh.material.opacity !== 1
+    )
+      return
+    const original = mesh.geometry
+    const partition = partitionSectorIndices(original, mesh.matrixWorld)
+    if (!partition) return
+    const proxies = mesh.children.filter(
+      (child): child is Mesh =>
+        child instanceof Mesh &&
+        child.name.endsWith(':opaque-depth-proxy') &&
+        child.geometry === original,
+    )
+    entries.push({
+      mesh,
+      original,
+      partition,
+      proxies,
+      matrix: mesh.matrixWorld.clone(),
+      raycast: mesh.raycast,
+    })
+  })
+  for (const entry of entries) {
+    entry.mesh.geometry = entry.partition.geometry
+    // Keep input picking on the immutable original geometry and its existing BVH.
+    entry.mesh.raycast = (raycaster, intersections) => {
+      const renderGeometry = entry.mesh.geometry
+      entry.mesh.geometry = entry.original
+      try {
+        entry.raycast.call(entry.mesh, raycaster, intersections)
+      } finally {
+        entry.mesh.geometry = renderGeometry
+      }
+    }
+    for (const proxy of entry.proxies) proxy.geometry = entry.partition.geometry
+  }
+  const last = new Vector3(Infinity, Infinity, Infinity)
+  const radius = 0.005
+  let disposed = false
+  return {
+    update(camera: Vector3) {
+      // Coverage certifies the entire 5 mm camera neighborhood, avoiding a full
+      // recomputation for microscopic resting-body drift without unsafe throttling.
+      if (last.distanceToSquared(camera) <= radius * radius) return
+      last.copy(camera)
+      coverage.update(camera, radius)
+      for (const entry of entries) {
+        if (!entry.matrix.equals(entry.mesh.matrixWorld)) {
+          entry.mesh.geometry = entry.original
+          for (const proxy of entry.proxies) proxy.geometry = entry.original
+        } else entry.partition.update(coverage)
+      }
+    },
+    dispose() {
+      if (disposed) return
+      disposed = true
+      for (const entry of entries) {
+        entry.mesh.geometry = entry.original
+        entry.mesh.raycast = entry.raycast
+        for (const proxy of entry.proxies) proxy.geometry = entry.original
+        entry.partition.dispose()
+      }
+    },
+  }
+}

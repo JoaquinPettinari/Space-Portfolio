@@ -1,0 +1,457 @@
+[
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_GLASS_MASTER_Clear_pressure_glazing",
+    "vertices": 8,
+    "unique": 8,
+    "triangles": 6,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_GLASS_REV_EVA_display_clear_glass",
+    "vertices": 12,
+    "unique": 12,
+    "triangles": 6,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_GLASS_VESTIBULE_Clear_inspection_glass",
+    "vertices": 48,
+    "unique": 48,
+    "triangles": 28,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_GLASS_WINDOW_Keepsake_protective_glass",
+    "vertices": 8,
+    "unique": 8,
+    "triangles": 4,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_MEMORY_01_001",
+    "vertices": 4,
+    "unique": 4,
+    "triangles": 2,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Gaskets",
+    "vertices": 7288,
+    "unique": 7288,
+    "triangles": 4379,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Graphite_frame",
+    "vertices": 611,
+    "unique": 611,
+    "triangles": 460,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V4_Ivory_cabinets",
+    "vertices": 8356,
+    "unique": 8356,
+    "triangles": 5312,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V6_Medical_red",
+    "vertices": 216,
+    "unique": 216,
+    "triangles": 108,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V8_Flag_sky_blue",
+    "vertices": 48,
+    "unique": 48,
+    "triangles": 24,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V8_Flag_white",
+    "vertices": 24,
+    "unique": 24,
+    "triangles": 12,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V8_Sun_features",
+    "vertices": 33,
+    "unique": 33,
+    "triangles": 25,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_ARRIVAL_V8_Sun_gold",
+    "vertices": 547,
+    "unique": 547,
+    "triangles": 318,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Aged_brass_001",
+    "vertices": 3484,
+    "unique": 3480,
+    "triangles": 3524,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Brushed_titanium",
+    "vertices": 26112,
+    "unique": 26112,
+    "triangles": 12784,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Cyan_status",
+    "vertices": 11454,
+    "unique": 11454,
+    "triangles": 5882,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Padded_ceiling",
+    "vertices": 3840,
+    "unique": 3840,
+    "triangles": 1880,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Warm_diffuser",
+    "vertices": 11258,
+    "unique": 11258,
+    "triangles": 5664,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CABIN_REFERENCE_Woven_cream_001",
+    "vertices": 2291,
+    "unique": 2291,
+    "triangles": 1303,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Amber_diffuser_001",
+    "vertices": 1382,
+    "unique": 1360,
+    "triangles": 564,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Graphite_001",
+    "vertices": 9406,
+    "unique": 9406,
+    "triangles": 3760,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Off_white_enamel_001",
+    "vertices": 3511,
+    "unique": 3511,
+    "triangles": 2580,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Rubber_seals_001",
+    "vertices": 12588,
+    "unique": 12500,
+    "triangles": 5032,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Safety_ochre_001",
+    "vertices": 3897,
+    "unique": 3897,
+    "triangles": 1748,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_CDS_hardware_Steel_fasteners_001",
+    "vertices": 8656,
+    "unique": 8656,
+    "triangles": 3408,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_DETAIL_Dark_anti_slip_insert",
+    "vertices": 17856,
+    "unique": 17856,
+    "triangles": 8944,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_EVA_closed_gold_visor",
+    "vertices": 7624,
+    "unique": 7624,
+    "triangles": 9154,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_EVA_metal_fittings",
+    "vertices": 517,
+    "unique": 517,
+    "triangles": 844,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_EVA_ochre_safety_bands",
+    "vertices": 1543,
+    "unique": 1543,
+    "triangles": 2251,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_EVA_reinforced_gray_seams",
+    "vertices": 1610,
+    "unique": 1610,
+    "triangles": 2206,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_EVA_woven_pressure_fabric",
+    "vertices": 24205,
+    "unique": 24205,
+    "triangles": 41751,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_MASTER_Graphite_alloy_deck",
+    "vertices": 13762,
+    "unique": 13762,
+    "triangles": 7336,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_Material_0",
+    "vertices": 96,
+    "unique": 96,
+    "triangles": 48,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_Material_1",
+    "vertices": 48,
+    "unique": 48,
+    "triangles": 24,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_Material_2",
+    "vertices": 72,
+    "unique": 72,
+    "triangles": 36,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_Material_3",
+    "vertices": 48,
+    "unique": 48,
+    "triangles": 24,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_Material_4",
+    "vertices": 48,
+    "unique": 48,
+    "triangles": 24,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Black_instrument_glass",
+    "vertices": 669,
+    "unique": 654,
+    "triangles": 380,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Brushed_copper_coolant",
+    "vertices": 1643,
+    "unique": 1643,
+    "triangles": 2304,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Carbon_rubber",
+    "vertices": 56774,
+    "unique": 56757,
+    "triangles": 31952,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Dark_saddle_leather",
+    "vertices": 3776,
+    "unique": 3776,
+    "triangles": 4304,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Leather_stitching",
+    "vertices": 2432,
+    "unique": 2432,
+    "triangles": 3456,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Living_vine",
+    "vertices": 10652,
+    "unique": 10652,
+    "triangles": 12736,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Oxide_red_emergency_enamel",
+    "vertices": 384,
+    "unique": 384,
+    "triangles": 188,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Powder_coated_structural_rails",
+    "vertices": 56987,
+    "unique": 56987,
+    "triangles": 30744,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_graphite_enamel",
+    "vertices": 27132,
+    "unique": 27106,
+    "triangles": 13680,
+    "duplicates": 8
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Warm_stencil_ink",
+    "vertices": 8049,
+    "unique": 8049,
+    "triangles": 4692,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_STUDIO_Worn_machined_bronze_steel",
+    "vertices": 112469,
+    "unique": 112469,
+    "triangles": 82628,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Deep_pressure_seals",
+    "vertices": 4,
+    "unique": 4,
+    "triangles": 2,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Machined_seam_edges",
+    "vertices": 2808,
+    "unique": 2808,
+    "triangles": 1404,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_UNIFIED_Warm_practical_cores",
+    "vertices": 1080,
+    "unique": 1080,
+    "triangles": 540,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Brushed_edge_alloy",
+    "vertices": 10206,
+    "unique": 10206,
+    "triangles": 6884,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Leaf_veins",
+    "vertices": 4212,
+    "unique": 4212,
+    "triangles": 6656,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_0",
+    "vertices": 810,
+    "unique": 810,
+    "triangles": 1152,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_1",
+    "vertices": 765,
+    "unique": 765,
+    "triangles": 1088,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_foliage_2",
+    "vertices": 765,
+    "unique": 765,
+    "triangles": 1088,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Living_stems",
+    "vertices": 1008,
+    "unique": 1008,
+    "triangles": 992,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Lower_wall_protective_enamel",
+    "vertices": 2612,
+    "unique": 2612,
+    "triangles": 1520,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Mineral_specimen",
+    "vertices": 358,
+    "unique": 358,
+    "triangles": 528,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Perimeter_deck_satin",
+    "vertices": 1728,
+    "unique": 1728,
+    "triangles": 880,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_1",
+    "vertices": 4,
+    "unique": 4,
+    "triangles": 2,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Photographic_print_2",
+    "vertices": 4,
+    "unique": 4,
+    "triangles": 2,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Recessed_amber_diffuser",
+    "vertices": 3840,
+    "unique": 3840,
+    "triangles": 1880,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Satin_graphite_finish",
+    "vertices": 4348,
+    "unique": 4348,
+    "triangles": 2164,
+    "duplicates": 0
+  },
+  {
+    "name": "CABIN_MASTER_cabin_CABIN_PBR_WINDOW_Sighting_instrument_brass",
+    "vertices": 900,
+    "unique": 900,
+    "triangles": 1552,
+    "duplicates": 0
+  }
+]

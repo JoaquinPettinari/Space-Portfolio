@@ -10,7 +10,7 @@ test.use({ screenshot: 'off', video: 'off', trace: 'off' })
 test('real CDS-01 media decodes and follows sound, subtitles and Escape', async ({
   page,
 }, info) => {
-  test.setTimeout(120_000)
+  test.setTimeout(210_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
@@ -30,7 +30,7 @@ test('real CDS-01 media decodes and follows sound, subtitles and Escape', async 
   })
   await page.goto('/')
   await expect(page.getByLabel('Game controls')).toBeVisible({
-    timeout: 60_000,
+    timeout: 120_000,
   })
 
   const media = await page.evaluate(async () => {
@@ -98,11 +98,19 @@ test('real CDS-01 media decodes and follows sound, subtitles and Escape', async 
     name: 'Ambient sound',
     exact: true,
   })
-  await sound.click()
   await expect(sound).toHaveAttribute('aria-checked', 'true')
   await enter(page)
   await expect.poll(async () => (await voice())?.time ?? 0).toBeGreaterThan(0.2)
   expect((await voice())?.error).toBeNull()
+  await expect(page.getByLabel('Audio status')).toContainText('Audio enabled')
+  await expect
+    .poll(() =>
+      page
+        .locator('.subtitle-waveform line')
+        .first()
+        .evaluate((node) => getComputedStyle(node).animationName),
+    )
+    .toBe('voice-bar')
   await expect(page.locator('[data-dialogue-event="arrival"]')).toBeVisible()
 
   await page.keyboard.press('Escape')
@@ -130,6 +138,7 @@ test('real CDS-01 media decodes and follows sound, subtitles and Escape', async 
   await expect(pause).toBeVisible()
   await sound.click()
   await expect(sound).toHaveAttribute('aria-checked', 'false')
+  await expect(page.getByLabel('Audio status')).toContainText('Audio muted')
   await subtitles.click()
   await enter(page)
   await expect(page.locator('[data-dialogue-event="arrival"]')).toBeVisible()

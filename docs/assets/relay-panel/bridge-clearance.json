@@ -1,0 +1,22 @@
+{
+  "clearance": {
+    "min": [
+      -3.4,
+      -0.1,
+      1.7
+    ],
+    "max": [
+      -2.9,
+      3.4,
+      2.2
+    ]
+  },
+  "wholeComponentsOnly": true,
+  "source": "cruz-del-sur-clean-bridge-transition-ready.glb",
+  "sourceSha256": "e3f2ade59008e296cd25f169a0b6226df43405f0ec26ccf3b761ea4a2e619669",
+  "output": "cruz-del-sur-clean-bridge-relay-ready.glb",
+  "originalBytes": 22314728,
+  "outputBytes": 20582084,
+  "elapsedMs": 7932.410099999999,
+  "changedMeshes": 3
+}

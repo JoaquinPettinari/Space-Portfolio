@@ -4,6 +4,20 @@ import { AmbientAudio } from './AmbientAudio'
 
 afterEach(() => vi.unstubAllGlobals())
 
+it('honours a saved muted preference without unlocking audio on movement', () => {
+  const constructor = vi.fn()
+  vi.stubGlobal('AudioContext', constructor)
+  const { unmount } = render(<AmbientAudio initialEnabled={false} />)
+  expect(screen.getByRole('switch', { name: 'Ambient sound' })).toHaveAttribute(
+    'aria-checked',
+    'false',
+  )
+  fireEvent.pointerDown(document)
+  fireEvent.keyDown(document, { key: 'w' })
+  expect(constructor).not.toHaveBeenCalled()
+  unmount()
+})
+
 it('does not create audio until requested and disables unavailable audio', () => {
   vi.stubGlobal('AudioContext', undefined)
   render(<AmbientAudio />)
@@ -11,7 +25,7 @@ it('does not create audio until requested and disables unavailable audio', () =>
   expect(screen.getByRole('status')).toHaveTextContent('unavailable')
 })
 
-it('starts only on request, pauses in background, mutes and closes on unmount', async () => {
+it('defaults on, unlocks on a gesture, pauses in background, mutes and closes on unmount', async () => {
   const node = () => {
     const result = {
       connect: vi.fn(),
@@ -54,8 +68,10 @@ it('starts only on request, pauses in background, mutes and closes on unmount', 
   const { unmount, rerender } = render(<AmbientAudio />)
   const button = screen.getByRole('switch', { name: 'Ambient sound' })
   expect(constructor).not.toHaveBeenCalled()
-  fireEvent.click(button)
-  await waitFor(() => expect(button).toHaveAttribute('aria-checked', 'true'))
+  expect(button).toHaveAttribute('aria-checked', 'true')
+  fireEvent.pointerDown(document)
+  await waitFor(() => expect(context.resume).toHaveBeenCalled())
+  fireEvent.keyDown(document, { key: 'w' })
   expect(context.resume).toHaveBeenCalledOnce()
   const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
   fireEvent(document, new Event('visibilitychange'))
@@ -85,7 +101,11 @@ it('starts only on request, pauses in background, mutes and closes on unmount', 
   expect(context.suspend).toHaveBeenCalledTimes(4)
   rerender(<AmbientAudio scanning scanSignal={2} coffeeSignal={2} />)
   expect(scanner).toHaveBeenCalledTimes(2)
+  fireEvent.pointerDown(document)
+  expect(context.resume).toHaveBeenCalledTimes(3)
   unmount()
+  fireEvent.pointerDown(document)
+  expect(constructor).toHaveBeenCalledOnce()
   expect(context.close).toHaveBeenCalledOnce()
   hidden.mockRestore()
 })

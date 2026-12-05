@@ -90,8 +90,10 @@ export function CabinLighting({ emergency }: { emergency: boolean }) {
             emissiveIntensity={1}
           />
         </mesh>
+        {/* Exclude the extinguished alarm from the light loop of every PBR surface. */}
         <pointLight
           name="cabin-alarm"
+          visible={emergency}
           ref={light}
           position={[0, -0.2, -0.35]}
           color="#ff3525"

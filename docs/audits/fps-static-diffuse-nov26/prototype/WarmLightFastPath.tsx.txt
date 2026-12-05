@@ -1,0 +1,34 @@
+import { useLayoutEffect } from 'react'
+import { useThree } from '@react-three/fiber'
+import { optimizeZeroContributionLights } from './zeroContributionLights'
+
+/** Mount inside the world's Suspense boundary: all materials exist at this
+ * commit, and their final shader hooks are installed before the first frame. */
+export function ZeroContributionLights() {
+  const scene = useThree((state) => state.scene)
+  const renderer = useThree((state) => state.gl)
+  const camera = useThree((state) => state.camera)
+  useLayoutEffect(() => {
+    return optimizeZeroContributionLights(scene)
+  }, [scene])
+  useLayoutEffect(() => {
+    if (
+      !import.meta.env.DEV ||
+      !new URLSearchParams(location.search).has('staticAreaBake')
+    )
+      return
+    let active = true
+    let cleanup: (() => void) | undefined
+    const timer = window.setTimeout(() => {
+      void import('../debug/staticAreaBake').then(({ bakeStaticArea }) => {
+        if (active) cleanup = bakeStaticArea(renderer, scene, camera)
+      })
+    }, 2500)
+    return () => {
+      active = false
+      clearTimeout(timer)
+      cleanup?.()
+    }
+  }, [renderer, scene, camera])
+  return null
+}

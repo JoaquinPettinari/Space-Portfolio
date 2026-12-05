@@ -37,6 +37,7 @@ export function DockingOverlay({ intro }: { intro: DockingIntroController }) {
       onAnimationEnd={(event) => onPresentationEnd(event.animationName)}
     >
       {phase !== 'revealing' &&
+        phase !== 'waiting-interior' &&
         (reducedMotion ? (
           <img
             className="docking-intro__poster"

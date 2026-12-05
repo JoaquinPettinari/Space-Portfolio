@@ -8,6 +8,7 @@ import {
   UNIFIED_COLLISION_ASSET,
   UNIFIED_ENVELOPE_ASSET,
   UNIFIED_ARRIVAL_ASSET,
+  WALKABLE_ENVELOPE_ASSET,
 } from './unifiedShipAssets'
 import { ARRIVAL_FLOOR_HULLS } from './arrivalRoomLayout'
 import { TERMINAL_SCREENS } from '../interaction/station'
@@ -35,6 +36,38 @@ function release(scene: import('three').Object3D) {
     materials.forEach((material) => material.dispose())
   })
 }
+
+it.each([-1, 1])(
+  'leaves workstation window %s open through the imported hull',
+  async (side) => {
+    const { scene } = await load(WALKABLE_ENVELOPE_ASSET)
+    try {
+      scene.traverse((object) => {
+        if (!(object instanceof Mesh)) return
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material]
+        materials.forEach((material) => (material.side = DoubleSide))
+      })
+      for (const z of [-2.4, -1.3, -0.1]) {
+        for (const y of [1.6, 2.6]) {
+          const ray = new Raycaster(
+            new Vector3(side * 4.3, y, z),
+            new Vector3(side, 0, 0),
+            0,
+            1.2,
+          )
+          expect(
+            ray.intersectObject(scene, true),
+            `window at ${y}, ${z}`,
+          ).toHaveLength(0)
+        }
+      }
+    } finally {
+      release(scene)
+    }
+  },
+)
 
 it('loads the retained arrival furnishings without the old room roof or reference terminal', () => {
   const bytes = readFileSync(

@@ -1,0 +1,52 @@
+{
+  "objects": [
+    {
+      "object": "HAND_SURFACE.L",
+      "changedVertices": 854
+    },
+    {
+      "object": "Grip pad thumb0.L",
+      "changedVertices": 0
+    },
+    {
+      "object": "Grip pad thumb1.L",
+      "changedVertices": 0
+    },
+    {
+      "object": "Grip pad thumb2.L",
+      "changedVertices": 260
+    },
+    {
+      "object": "HAND_STITCHING.L",
+      "changedVertices": 288
+    },
+    {
+      "object": "HAND_SURFACE.R",
+      "changedVertices": 861
+    },
+    {
+      "object": "Grip pad thumb0.R",
+      "changedVertices": 0
+    },
+    {
+      "object": "Grip pad thumb1.R",
+      "changedVertices": 0
+    },
+    {
+      "object": "Grip pad thumb2.R",
+      "changedVertices": 260
+    },
+    {
+      "object": "HAND_STITCHING.R",
+      "changedVertices": 288
+    }
+  ],
+  "credentialFreeFingerOffsetsRadians": {
+    "middle.1": 0.1,
+    "middle.2": 0.18,
+    "ring.1": 0.06,
+    "ring.2": 0.12,
+    "pinky.2": 0.08
+  },
+  "contactTipExclusionRadiusM": 0.007
+}

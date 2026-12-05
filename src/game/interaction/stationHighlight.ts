@@ -11,7 +11,11 @@ const destinations: Record<ObjectiveId, TerminalKind | null> = {
   dossier: 'personal',
 }
 
-export function objectiveStation(objective: ObjectiveId | undefined) {
+export function objectiveStation(
+  objective: ObjectiveId | undefined,
+  relayReady = true,
+) {
+  if (objective === 'uplink' && !relayReady) return 'relay'
   return objective ? destinations[objective] : null
 }
 
@@ -22,5 +26,5 @@ export function highlightOpacity(
 ) {
   return hovered || reduced
     ? 1
-    : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(seconds * Math.PI))
+    : 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(seconds * Math.PI))
 }
