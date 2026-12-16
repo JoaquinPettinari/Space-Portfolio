@@ -222,13 +222,13 @@
   "assets": [
     {
       "file": "cabin-master-static.glb",
-      "sourceObjects": 1665,
+      "sourceObjects": 1835,
       "meshBatches": 76,
       "materials": 71,
       "nodes": 76,
       "images": 74,
-      "triangles": 374331,
-      "bytes": 20835364,
+      "triangles": 377843,
+      "bytes": 21079108,
       "boundsRuntime": {
         "min": [-5.172361850738525, -0.24000000953674316, 10.820000648498535],
         "max": [4.949999809265137, 3.299999952316284, 21.135000228881836]
@@ -258,16 +258,16 @@
     },
     {
       "file": "cabin-master-sliding-leaves.glb",
-      "sourceObjects": 60,
+      "sourceObjects": 63,
       "meshBatches": 12,
       "materials": 6,
       "nodes": 14,
       "images": 15,
-      "triangles": 14078,
-      "bytes": 986168,
+      "triangles": 14114,
+      "bytes": 988688,
       "boundsRuntime": {
-        "min": [-1.3550000190734863, 0.0, -0.049999237060546875],
-        "max": [1.3550000190734863, 2.8600001335144043, 0.14600077271461487]
+        "min": [-1.3700000047683716, 0.0, -0.07999995350837708],
+        "max": [1.3700000047683716, 2.8600001335144043, 0.14600077271461487]
       },
       "glassMaterials": [],
       "pivots": [

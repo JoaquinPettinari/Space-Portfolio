@@ -180,6 +180,9 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
   await expect(status).toContainText('Verifying credentials')
   const scanningBounds = await panel.boundingBox()
   const scanningStatus = await status.boundingBox()
+  const captions = await page.locator('.subtitle-overlay').boundingBox()
+  expect(captions).not.toBeNull()
+  expect(captions!.y + captions!.height).toBeLessThan(scanningBounds!.y)
   const started = Date.now()
   await expect(status).toContainText('ACCESS GRANTED', { timeout: 3000 })
   const contactSamples = await gestureSamples

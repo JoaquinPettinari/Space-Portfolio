@@ -9,10 +9,28 @@ import type { RelayChannel } from '../relay'
 const ROWS = { power: 1.8, signal: 1.57, sync: 1.34 }
 const SEGMENTS = 24
 const SIDES = 8
+const PLUG_REAR_OFFSET = 0.046 * 0.7
 export const RELAY_DRAG_Z = 2.13 - 0.061 * 0.7
 export const RELAY_SEAT_DURATION = 0.28
 
 const smoothStep = (t: number) => t * t * (3 - 2 * t)
+
+/** Keep the cable behind its plug and inside the panel while preserving the grab offset. */
+export function writeRelayDragPosition(
+  output: Vector3,
+  point: Vector3,
+  gripOffset: Vector3,
+  anchor: Vector3,
+) {
+  output.set(
+    Math.max(
+      -2.95,
+      Math.min(anchor.x - PLUG_REAR_OFFSET - 0.01, point.x + gripOffset.x),
+    ),
+    Math.max(1.33, Math.min(1.79, point.y + gripOffset.y)),
+    RELAY_DRAG_Z - 0.025,
+  )
+}
 
 /** Align the connector in front of its socket, then push it into the collar. */
 export function writeRelaySeatPosition(
@@ -97,7 +115,7 @@ export function updateRelayCable(
 ) {
   const positions = geometry.getAttribute('position') as BufferAttribute
   const normals = geometry.getAttribute('normal') as BufferAttribute
-  const dx = plug.x + 0.046 * 0.7 - anchor.x
+  const dx = plug.x + PLUG_REAR_OFFSET - anchor.x
   const dy = plug.y - anchor.y
   const dz = plug.z - anchor.z
   const sag = Math.min(0.007, Math.hypot(dx, dy) * 0.03)

@@ -70,7 +70,7 @@ export function HandheldTablet({
       pose.toRotation.copy(motion.quaternion)
       motion.quaternion.copy(pose.fromRotation).slerp(pose.toRotation, weight)
     }
-    const scale = Math.min(1, size.width / size.height / 1.3)
+    const scale = Math.min(1.18, size.width / size.height / 1.24)
     root.current.position.copy(camera.position)
     root.current.quaternion.copy(camera.quaternion)
     model.scene.scale.setScalar(scale)
@@ -97,8 +97,8 @@ export function HandheldTablet({
   }, 1)
   return createPortal(
     <>
-      <hemisphereLight args={['#fff0db', '#52606b', 1.3]} />
-      <directionalLight position={[3, 5, 4]} intensity={2} color="#ffe4c5" />
+      <hemisphereLight args={['#fff3e3', '#81999a', 1.65]} />
+      <directionalLight position={[3, 5, 4]} intensity={2.45} color="#ffd19c" />
       <group ref={root} name="handheld-mission-tablet" visible={false}>
         <group position={[0, -0.02, -0.36]} rotation={[-0.055, 0, 0]}>
           <primitive object={model.scene} dispose={null} />

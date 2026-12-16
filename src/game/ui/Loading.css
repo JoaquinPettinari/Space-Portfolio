@@ -1,0 +1,130 @@
+.arrival-load {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 5vh, 64px) 6vw 8vh;
+  background:
+    linear-gradient(
+      180deg,
+      #02080899,
+      transparent 24%,
+      transparent 54%,
+      #02090ee8 96%
+    ),
+    url('/images/cruz-orbit.jpg') center 45% / min(100vw, 184vh) auto no-repeat,
+    #03090e;
+  color: #f7fbf9;
+  font:
+    14px 'Share Tech Mono',
+    monospace;
+  letter-spacing: 0.15em;
+}
+.arrival-load__identity,
+.arrival-load__footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.arrival-load__identity span + span {
+  border-left: 1px solid #80eee0aa;
+  padding-left: 16px;
+  color: #b5ddd9;
+}
+.arrival-load__footer {
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.arrival-load__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffd29c;
+  letter-spacing: 0.36em;
+  font-size: clamp(11px, 1vw, 15px);
+}
+.arrival-load__label::before {
+  content: '';
+  width: 28px;
+  height: 0.85em;
+  transform: skew(-30deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #ffa441 0 5px,
+    transparent 5px 9px
+  );
+}
+.arrival-load strong {
+  display: block;
+  margin-top: 12px;
+  font:
+    700 clamp(30px, 5vw, 90px)/0.86 Rajdhani,
+    sans-serif;
+  letter-spacing: 0.045em;
+  text-shadow: 0 2px 16px #000;
+}
+.arrival-load__activity {
+  width: clamp(240px, 26vw, 460px);
+  color: var(--terminal-accent);
+  font-size: clamp(12px, 1vw, 16px);
+}
+.arrival-load__activity small {
+  display: block;
+  font:
+    500 13px Inter,
+    sans-serif;
+  color: #d5e9e5;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+}
+.arrival-load__activity > div {
+  margin-top: 14px;
+  height: 6px;
+  overflow: hidden;
+  background: #255054;
+  mask: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 15px);
+}
+.arrival-load__activity > div::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, #42f5eb 66%, #e3fffc);
+  animation: arrival-scan 1.85s linear infinite;
+}
+@keyframes arrival-scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrival-load__activity > div::before {
+    animation: none;
+    width: 100%;
+    background: linear-gradient(90deg, #41f6e6, #256569);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .arrival-load {
+    background-position:
+      center,
+      center 38%;
+    padding-bottom: 10vh;
+  }
+  .arrival-load__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .arrival-load strong {
+    font-size: 10vw;
+  }
+  .arrival-load__activity {
+    width: 100%;
+  }
+}

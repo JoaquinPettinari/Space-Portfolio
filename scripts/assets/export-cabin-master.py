@@ -4,6 +4,7 @@ Procedural finishes are baked to reusable 512px PBR tiles (no scene illumination
 Photographs and authored image textures retain their source UVs. Run in background Blender.
 """
 from pathlib import Path
+import runpy
 import bpy,json,hashlib,struct,re,sys
 from mathutils import Matrix,Vector
 
@@ -12,6 +13,7 @@ OUT=ROOT/'docs/assets/cabin-master/runtime-export';OUT.mkdir(parents=True,exist_
 TEX=OUT/'textures';TEX.mkdir(exist_ok=True)
 SOURCE=Path(bpy.data.filepath);assert SOURCE.name=='cabin-master.blend'
 source_hash=hashlib.sha256(SOURCE.read_bytes()).hexdigest();source=bpy.context.scene
+runpy.run_path(str(Path(__file__).with_name('seal-cabin-access.py')))
 excluded={'09 Credential terminal','10 Lighting and cameras','11 Packed references','12 Space backdrop','13 Preview displays - not for export','90 Archive / Superseded layout - excluded'}
 leaf_root=bpy.data.objects['SLOT / Sliding leaves'];leaf_sources=[bpy.data.objects['LEAF_LEFT_SLIDE'],bpy.data.objects['LEAF_RIGHT_SLIDE']]
 leaf_objects={o for leaf in leaf_sources for o in leaf.children_recursive}

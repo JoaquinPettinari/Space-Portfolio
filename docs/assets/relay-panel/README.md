@@ -15,6 +15,21 @@ El enchufe sigue el punto agarrado, se eleva ligeramente y se alinea antes de
 entrar en el socket. El circuito se confirma al finalizar esa inserción de 0,28 s.
 El montaje en la app adelanta el panel 0,70 m y cierra sus laterales y fondo,
 alineándolo con el mueble de fotografías también desde vistas oblicuas.
+El conector se resalta al apuntarlo o arrastrarlo; una entrega fuera de su toma
+muestra un aviso rojo breve y devuelve la punta al origen. El recorrido queda
+limitado para no plegar el cable sobre su salida. Los halos interpolan sin luces
+adicionales y respetan movimiento reducido. La ayuda pasa al borde inferior en
+pantallas estrechas para dejar libre el indicador de audio.
+Al agarrar una punta, su toma de destino aumenta el contraste antes de llegar
+a la zona de encaje. El indicador inferior muestra POWER, SIGNAL y SYNC con
+casillas que se marcan al completar cada conexión; comparte la misma textura
+de estado, sin añadir mallas ni luces.
+
+Verificación del último ajuste de indicadores: 13 pruebas específicas aprobadas,
+TypeScript y lint correctos. Dos intentos E2E se detuvieron antes de inspeccionar
+el panel por falta de entrega del movimiento nativo del mouse en Chromium.
+La revisión visual de estos últimos indicadores queda pendiente; los resultados
+E2E anteriores documentados abajo corresponden al pulido previo.
 
 Verificación de esta revisión: reglas de progresión, buffers y destinos de
 cables, alternativa de teclado y geometría exportada. El recorrido Playwright

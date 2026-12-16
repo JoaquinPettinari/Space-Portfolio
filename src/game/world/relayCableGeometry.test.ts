@@ -8,9 +8,34 @@ import {
   updateRelayCable,
   writeRelaySeatPosition,
   RELAY_SEAT_DURATION,
+  writeRelayDragPosition,
+  RELAY_DRAG_Z,
 } from './relayCableGeometry'
 
 describe('physical relay leads', () => {
+  it('constrains dragging without reversing the cable through its source and keeps all sockets reachable', () => {
+    const output = new Vector3()
+    const offset = new Vector3(0.01, -0.02, 0)
+    for (const channel of ['power', 'signal', 'sync'] as const) {
+      const anchor = relayCableAnchor(channel)
+      writeRelayDragPosition(output, new Vector3(100, 100, 100), offset, anchor)
+      expect(output.x + 0.046 * 0.7).toBeLessThan(anchor.x)
+      expect(output.y).toBe(1.79)
+      expect(output.z).toBe(RELAY_DRAG_Z - 0.025)
+      writeRelayDragPosition(
+        output,
+        new Vector3(-100, -100, -100),
+        offset,
+        anchor,
+      )
+      expect(output.x).toBe(-2.95)
+      expect(output.y).toBe(1.33)
+      const socket = relayPlugPosition(channel)
+      writeRelayDragPosition(output, socket.clone().sub(offset), offset, anchor)
+      expect(matchesRelaySocket(output, socket)).toBe(true)
+    }
+  })
+
   it('parks every unplugged connector beside its source rather than across the cavity', () => {
     for (const channel of ['power', 'signal', 'sync'] as const) {
       const parked = relayPlugPosition(channel, true)

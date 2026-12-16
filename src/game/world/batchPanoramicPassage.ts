@@ -4,8 +4,10 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshStandardMaterial,
   type BufferGeometry,
   type Object3D,
+  type Texture,
 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
@@ -20,18 +22,39 @@ export function batchPanoramicPassage(
   const materials = new Map<Material, Material>()
   const groups = new Map<Material, Map<string, BufferGeometry[]>>()
   const geometries: BufferGeometry[] = []
+  let deck: MeshStandardMaterial | undefined
   for (const z of centers)
     source.traverse((object) => {
       if (!(object instanceof Mesh) || Array.isArray(object.material)) return
       let material: Material = object.material
-      if (material.transparent) {
+      if (
+        material instanceof MeshStandardMaterial &&
+        material.name === 'Passage / Satin deck'
+      ) {
+        if (!deck) {
+          deck = material.clone()
+          deck.envMapIntensity = 0.55
+        }
+        material = deck
+      } else if (material.name === 'Black glazing gaskets') {
+        // The unlit backing is visible only between bars and in narrow seals.
+        let liner = materials.get(material)
+        if (!liner) {
+          liner = new MeshBasicMaterial({
+            name: material.name,
+            color: '#10171c',
+          })
+          materials.set(material, liner)
+        }
+        material = liner
+      } else if (material.transparent) {
         let local = materials.get(material)
         if (!local) {
-          // Unlit, neutral glass stays clear at eye level as well as overhead.
+          // The baked RGBA varies along the seals, keeping the view clear at eye level.
           local = new MeshBasicMaterial({
-            color: '#bcdce4',
+            vertexColors: true,
             transparent: true,
-            opacity: 0.025,
+            opacity: material.opacity,
             side: material.side,
             toneMapped: false,
           })
@@ -66,11 +89,20 @@ export function batchPanoramicPassage(
       geometries.push(geometry)
       const mesh = new Mesh(geometry, material)
       mesh.name = 'panoramic-' + material.name
+      // Write the plate depth before shading the recessed liner and hull.
+      if (material === deck) mesh.renderOrder = -9
+      else if (material.name === 'Black glazing gaskets') mesh.renderOrder = -8
       root.add(mesh)
     }
   return {
     root,
+    setReflection(texture: Texture | null) {
+      if (!deck || deck.envMap === texture) return
+      deck.envMap = texture
+      deck.needsUpdate = true
+    },
     dispose: () => {
+      deck?.dispose()
       geometries.forEach((g) => g.dispose())
       materials.forEach((m) => m.dispose())
     },

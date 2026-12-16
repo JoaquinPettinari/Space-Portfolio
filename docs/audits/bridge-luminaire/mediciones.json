@@ -1,0 +1,228 @@
+{
+  "control": {
+    "graphics": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [1280, 720],
+      "dpr": 1
+    },
+    "errors": [],
+    "ceiling": [
+      {
+        "medianMs": 24.6,
+        "p95Ms": 36.1,
+        "drawCalls": 179,
+        "triangles": 1304229,
+        "cameraPosition": {
+          "x": 0.0008326463284902275,
+          "y": 1.6987234354019165,
+          "z": 1.287304401397705
+        }
+      },
+      {
+        "medianMs": 23.1,
+        "p95Ms": 28.2,
+        "drawCalls": 179,
+        "triangles": 1304229,
+        "cameraPosition": {
+          "x": 0.0008326463284902275,
+          "y": 1.6987234354019165,
+          "z": 1.287304401397705
+        }
+      },
+      {
+        "medianMs": 23.3,
+        "p95Ms": 26.8,
+        "drawCalls": 179,
+        "triangles": 1304229,
+        "cameraPosition": {
+          "x": 0.0008326463284902275,
+          "y": 1.6987234354019165,
+          "z": 1.287304401397705
+        }
+      }
+    ],
+    "table-hover": [
+      {
+        "medianMs": 22.6,
+        "p95Ms": 27.8,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      },
+      {
+        "medianMs": 23.2,
+        "p95Ms": 30.6,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      },
+      {
+        "medianMs": 22.9,
+        "p95Ms": 27,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      }
+    ],
+    "table-hologram": [
+      {
+        "medianMs": 23.7,
+        "p95Ms": 28.1,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      },
+      {
+        "medianMs": 22.7,
+        "p95Ms": 27.8,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      },
+      {
+        "medianMs": 23,
+        "p95Ms": 27.7,
+        "drawCalls": 178,
+        "triangles": 1092564,
+        "cameraPosition": {
+          "x": -1.5804842710494995,
+          "y": 1.6987237930297852,
+          "z": -2.52751088142395
+        }
+      }
+    ]
+  },
+  "finished": {
+    "graphics": {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "viewport": [1280, 720],
+      "dpr": 1
+    },
+    "errors": [],
+    "ceiling": [
+      {
+        "medianMs": 20,
+        "p95Ms": 26.2,
+        "drawCalls": 181,
+        "triangles": 1254069,
+        "cameraPosition": {
+          "x": -0.015409005548804998,
+          "y": 1.6987243294715881,
+          "z": 1.3797898292541504
+        }
+      },
+      {
+        "medianMs": 20.9,
+        "p95Ms": 27.5,
+        "drawCalls": 181,
+        "triangles": 1254069,
+        "cameraPosition": {
+          "x": -0.01540878279134631,
+          "y": 1.6987243294715881,
+          "z": 1.3797898292541504
+        }
+      },
+      {
+        "medianMs": 22.8,
+        "p95Ms": 32,
+        "drawCalls": 181,
+        "triangles": 1254069,
+        "cameraPosition": {
+          "x": -0.015408547924831508,
+          "y": 1.6987243294715881,
+          "z": 1.3797898292541504
+        }
+      }
+    ],
+    "table-hover": [
+      {
+        "medianMs": 21.8,
+        "p95Ms": 26.2,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      },
+      {
+        "medianMs": 22.2,
+        "p95Ms": 27.3,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      },
+      {
+        "medianMs": 22.1,
+        "p95Ms": 25.9,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      }
+    ],
+    "table-hologram": [
+      {
+        "medianMs": 21.6,
+        "p95Ms": 25.8,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      },
+      {
+        "medianMs": 21.5,
+        "p95Ms": 25.8,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      },
+      {
+        "medianMs": 21.6,
+        "p95Ms": 26.2,
+        "drawCalls": 178,
+        "triangles": 1035332,
+        "cameraPosition": {
+          "x": -1.5739153623580933,
+          "y": 1.69872385263443,
+          "z": -2.477226972579956
+        }
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Preparation } from '../ui/Loading'
 import {
   advanceIntroSequence,
   type IntroEvent,
@@ -34,6 +35,7 @@ export function claimArrivalWelcome() {
 }
 export function useDockingIntro(suspended = false) {
   const [phase, setPhase] = useState(session.phase)
+  const [preparation, setPreparation] = useState<Preparation>('Flight systems')
   const [shouldLoadGame, setShouldLoadGame] = useState(
     () =>
       session.loadGame ||
@@ -174,6 +176,8 @@ export function useDockingIntro(suspended = false) {
   return {
     phase,
     complete: phase === 'complete',
+    preparation,
+    setPreparation,
     shouldLoadGame,
     setInteriorReady,
     reducedMotion,

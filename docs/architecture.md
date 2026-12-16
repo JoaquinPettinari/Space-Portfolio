@@ -1,5 +1,36 @@
 # Arquitectura
 
+## Cocina y vitrinas del puente
+
+`Galley` monta un único lote en coordenadas de la nave para las superficies
+de la cocina y las dos vitrinas. Blender calcula la oclusión de los objetos
+fijos y aproxima la luz indirecta en una textura compartida. Los paneles
+se atenúan con la alimentación de la cabina y quedan fuera de la selección
+por mirada. Los objetos originales conservan sus colisiones e interacciones.
+Ver [escena, regeneración y mediciones](audits/bridge-furniture/README.md).
+
+## Carga y color de las pantallas
+
+`DockingOverlay` y la pantalla de espera del HUD comparten `Loading`.
+`useDockingIntro` recibe avisos del lienzo y de `InteriorReady` para
+mostrar la etapa actual. Esos avisos son informativos y la apertura
+sigue dependiendo del primer render con física. La tablet y las terminales
+usan tonos oscuros, turquesa para información y ámbar para el objetivo
+o la sección elegida. Ver [capturas y mediciones](audits/bridge-color/README.md).
+
+## Techo del puente
+
+La [revisión de las ópticas](audits/bridge-color/README.md) conserva los
+once lotes de Blender y actualiza los perfiles y el mapa de luz. El archivo
+actual es `bridge-optics.blend`. La revisión anterior se conserva como base
+de la escena editable del piso.
+
+El [acabado de las vigas y luminarias](audits/bridge-luminaire/README.md)
+se exporta desde Blender en once lotes. Los metales comparten un mapa de
+emisión que simula luz indirecta. `prepareTransitionModel` conserva los
+acabados del archivo y modula su intensidad con la energía de la nave.
+El color uniforme anterior solo se aplica a versiones sin ese mapa.
+
 ## Reparación del enlace de comunicaciones
 
 El panel CDS-R4 ocupa el antiguo nicho de dos cajas, a la izquierda de la
@@ -197,6 +228,15 @@ y `cabin-master-sliding-leaves.glb` con los pivotes locales de las hojas. El
 exportador `scripts/assets/export-cabin-master.py` lee el maestro sin guardarlo,
 excluye archivos, cámaras, luces y pantallas de previsualización, agrupa por
 material y convierte acabados procedurales a mapas PBR reutilizables.
+
+Antes de agrupar, el exportador ejecuta `scripts/assets/seal-cabin-access.py`
+en memoria sobre el maestro. Los refuerzos del techo y el cierre del carril
+quedan en la cabina fija. Cada respaldo sigue el pivote de su hoja y la junta
+solapada viaja con la izquierda. Para revisar el resultado en Blender, ejecutar
+el script de cierre sobre el maestro original con `-P` genera una copia editable
+en `artifacts/cabin-access.blend`. Después de exportar, regenerar el holograma
+con `node scripts/assets/prepare-tactical-display.ts`.
+Ver [comparación del acceso](audits/cabin-access/README.md).
 
 `ArrivalCabinModel` conserva los mapas exportados y gestiona copias de materiales
 para reflejos locales y alimentación. `EntryAirlock` conserva la física separada:
@@ -518,7 +558,21 @@ mamparo y el túnel de docking; dos luces cálidas sin sombras iluminan la sala.
 Crew Access y el estado/cuerpos cinemáticos de la puerta permanecen independientes.
 Fuente editable, exportación por materiales y límites: `assets/arrival-room/README.md`.
 
-El pasaje utiliza ahora tres módulos GLB V2 a escala real, con piso de 3.4 m y perfil lateral ensanchado a 4.1 m entre ejes de marcos. `passageLayout.ts` define colisiones facetadas y adaptadores a las aberturas existentes de 2.68 m. Se conserva la longitud de 6.1 m, el mamparo y el puente. Fuente Blender, medidas y exportación: `assets/panoramic-bay/V2.md`.
+El pasaje utiliza tres copias del módulo panorámico [V5 de Blender](assets/panoramic-bay/panoramic-bay-v5.blend).
+El techo de cada tramo lleva un único cristal entre los canales de luz. Los
+arcos se encuentran en los límites de los módulos. El piso de 3,4 m, el ancho
+entre marcos de 4,1 m y los 6,1 m de largo conservan el perfil de la
+[versión anterior](assets/panoramic-bay/V2.md). `passageLayout.ts` define
+colisiones facetadas, adaptadores para las aberturas de 2,68 m y remates
+visuales en los dos extremos. Los tres cuerpos convexos de cada adaptador
+siguen separados aunque la cubierta visible se dibuja en una sola malla.
+El acero del piso comparte el mapa de reflejos de la cabina. El fondo opaco
+de las rejillas es la propia bandeja estructural. Se dibuja después de las
+placas para omitir los píxeles que ya cubre el metal. Los marcos y las placas exteriores
+comparten una textura con iluminación precalculada. Ver la
+[construcción del techo V3](audits/panoramic-passage/README.md), la
+[exportación del piso V4](audits/passage-deck/README.md) y la
+[comparación de ventanas y casco V5](audits/passage-windows/README.md).
 
 Revisión compacta aprobada: piso principal 9.6 × 10.5 m (antes 13.5 m); proa, consola y puestos adelantados 3 m hacia la mesa, manteniendo la zona trasera. Ver `audits/EXPLORATION_BRIDGE_COMPACT.md`. Etapa 1 de exploración implementada: cinco facetas delanteras y cubierta exterior visible. La etapa 2 ya cierra la cubierta con techo de 3.30 a 2.75 m, vidrio superior y colisiones compartidas con el perfil de las ventanas. La etapa 3 lleva la consola a la proa con Archive y Communications a ±45°, y cierra las paredes traseras sobre el ancho del piso. Detalles y límites: `audits/EXPLORATION_BRIDGE_STAGE1.md` y `audits/EXPLORATION_BRIDGE_STAGE2.md` y `audits/EXPLORATION_BRIDGE_STAGE3.md`.
 
@@ -675,7 +729,7 @@ Esta revisión reemplaza el fondo orbital descrito anteriormente: la nave y la e
 
 La Tierra y el cielo usan ahora mapas de Solar System Scope con licencia CC BY 4.0, acreditados en `/credits.html` desde pausa. Se preparan como WebP con `scripts/assets/prepare-solar-textures.py`; los originales JPG quedan fuera del directorio público. La Tierra combina superficie, nubes, ciudades nocturnas, reflejo del océano y borde atmosférico en una sola superficie. La Luna y los otros siete planetas son cuerpos distantes con posiciones cinematográficas; no representan un sistema solar a escala ni una alineación real. Se reduce la presencia de asteroides a 24 piezas pequeñas y oscuras, instanciadas.
 
-El pasillo conserva sus colisiones y usa vidrio neutro sin iluminación, con opacidad 0,025, también en los laterales. Las rejillas profundizan únicamente la geometría visual bajo el plano caminable. `interiorShelfPanels` agrega repisas y soportes en coordenadas mundiales: sus límites se comprueban contra `BRIDGE_OFFSET_Z`, para que los objetos no terminen fuera del puente al desplazarse el casco compacto. Se preservan el tablero de expedición y la planta colgante.
+El pasillo conserva sus colisiones. El vidrio usa un material sin iluminación en una sola pasada. El color y la opacidad por vértice conservan el 2,5 % de opacidad por cara en el techo y acentúan los bordes de los cristales laterales hasta un 12 %. Las rejillas profundizan únicamente la geometría visual bajo el plano caminable. `interiorShelfPanels` agrega repisas y soportes en coordenadas mundiales: sus límites se comprueban contra `BRIDGE_OFFSET_Z`, para que los objetos no terminen fuera del puente al desplazarse el casco compacto. Se preservan el tablero de expedición y la planta colgante.
 
 `passageRecessPanels` llena las dos ranuras del corredor opaco entre puente y vidrio. Sus objetos quedan detrás del plano físico en |X| = 1,5 m y dentro de los tres metros de transición; comparten los acabados instanciados con las repisas del puente. No se agregan colisiones para detalles inaccesibles detrás de ese límite.
 
@@ -853,7 +907,10 @@ Pausa, documento oculto y pérdida de foco congelan ambos gestos. Movimiento
 reducido conserva el tiempo de acción con una pose de contacto estática.
 
 La tablet sube en 0,8 s y baja en 0,6 s, con interpolación suave y las manos
-ancladas al marco. La tarjeta termina su retirada a los 1,25 s; la radio libera
+ancladas al marco. El clip de tarjeta de 1,25 s mantiene la pose de contacto
+0,28 s adicionales en ejecución. El barrido empieza con la lectura a los 0,58 s,
+la muñeca inicia la retirada a los 1,18 s y el acceso se confirma a los 1,53 s.
+La radio libera
 el botón a los 0,72 s y termina a 1 s. Los observadores exclusivos de desarrollo
 miden distancia tarjeta/lector y dedo/botón; las pruebas con entrada nativa
 comprueban contacto antes de la acción. Las nuevas manos de Blender siguen
@@ -861,6 +918,12 @@ siendo el recurso de autoría; la integración descrita abajo sustituye las mall
 procedurales que se usaban durante la preparación de los clips.
 
 ## Manos y tablet exportadas — 2026-11-20
+
+La revisión de [traje y techo](audits/pressure-suit/README.md) incluye las
+fuentes de Blender, capturas y pasos de exportación. El puño usa el hueso
+del antebrazo y comparte materiales con el instrumento de muñeca. Durante
+el acceso de tripulación los subtítulos ocupan el borde superior para
+dejar visibles el cierre del guante, la credencial y el lector.
 
 `handInteractionModel` clona únicamente la raíz necesaria del GLB compartido
 (`TABLET_ASSEMBLY`, `CARD_GESTURE` o `RADIO_GESTURE`) con esqueletos privados y
@@ -995,3 +1058,32 @@ de raycasting. El primer cambio de variante puede compilar un shader; después s
 reutiliza su caché. Los detalles de imagen y rendimiento están en
 `docs/audits/fps-vertex-ltc-dec04/README.md`. Al reexportar esos acabados hay que
 repetir las comparaciones de imagen: el campo interpolado depende de la malla.
+
+`bridgeDepthPrepass` instala profundidad sin color para tres lotes opacos medidos
+de mesa y techo, antes de los hooks de iluminación. Reutiliza las restricciones
+y limpieza de `installOpaqueDepthProxy`, sin modificar materiales ni geometría.
+La selección es explícita por nombre de lote; al reexportar estos modelos se debe
+repetir el perfil y la revisión visual. Las mediciones de sala completa están en
+`docs/audits/table-room/README.md`.
+
+## Piso del puente
+
+`BridgeInterior` retira las placas antiguas de la copia de la escena antes de
+construir el índice espacial. Conserva los travesaños de las rejillas y las
+colisiones existentes. `BridgeArchitecturalFinish` monta el piso de Blender
+en coordenadas del puente. Las placas llevan la iluminación en una textura
+de 512 × 1024 compartida entre ambas mitades. `prepareTransitionModel` regula
+su brillo con la energía de la nave y dibuja las placas después de la pasada
+de profundidad. Los perfiles metálicos usan el entorno de reflejos compartido.
+
+El [informe del piso](audits/bridge-deck/README.md) incluye la exportación,
+las capturas y las mediciones.
+
+## Instrumentos de la sala principal
+
+`BridgeArchitecturalFinish` monta el equipamiento decorativo de las consolas
+y el borde de la mesa en una malla independiente. `prepareTransitionModel`
+aplica la energía de la cabina a la textura de los instrumentos y excluye esa
+malla de la selección con la mirada. Los objetos originales conservan los
+puntos de interacción y las colisiones. El [informe de instrumentos](audits/bridge-instruments/README.md)
+incluye el modelo editable, el proceso de exportación y las mediciones.

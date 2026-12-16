@@ -16,7 +16,7 @@
 .contact-form textarea {
   width: 100%;
   padding: 10px;
-  background: #081b29;
+  background: #031619;
   border: 1px solid #7098aa;
   border-radius: 4px;
   color: #e8f7ff;
@@ -31,7 +31,7 @@
   padding: 10px 16px;
   border: 1px solid #73c9e4;
   border-radius: 4px;
-  background: #16394c;
+  background: #083b39;
   color: #ecfaff;
   cursor: pointer;
 }
@@ -206,7 +206,7 @@
 .forward-terminal .contact-form textarea {
   border-color: var(--terminal-border);
   color: var(--terminal-text);
-  background: #04131c;
+  background: #021416;
   font-size: 14px;
   padding: 7px 10px;
   border-radius: 3px;
@@ -227,7 +227,7 @@
 
 .forward-terminal .contact-actions .contact-send {
   border-color: var(--terminal-accent);
-  background: linear-gradient(110deg, #07576a, #0b3442);
+  background: linear-gradient(110deg, #05635f, #033837);
   color: var(--terminal-text);
   box-shadow: inset 0 0 12px #42e8f51a;
 }

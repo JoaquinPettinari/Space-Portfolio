@@ -17,6 +17,9 @@ it('shows real objectives, completed state and current room map without stealing
     />,
   )
   expect(screen.getByText('0 / 5')).toBeVisible()
+  expect(
+    document.querySelectorAll('.held-progress i[data-filled="true"]'),
+  ).toHaveLength(0)
   expect(screen.getByText(/Objective: Verify crew identity/)).toBeVisible()
   expect(
     screen.getByRole('img', { name: /CRUZ DEL SUR current deck map/ }),
@@ -29,6 +32,26 @@ it('shows real objectives, completed state and current room map without stealing
   expect(screen.getByText('Bridge · Starboard communications')).toBeVisible()
   expect(screen.getByText('Bridge · Personal workstation')).toBeVisible()
   expect(screen.queryByText(/Arrival systems online/)).not.toBeInTheDocument()
+})
+
+it('counts only completed missions in the tablet segments', () => {
+  const state: ProtocolState = {
+    version: 1,
+    completed: ['lighting', 'tablet', 'crew', 'tactical'],
+    guidance: 'active',
+    relay: [],
+  }
+  const { container } = render(
+    <HeldTabletDisplay
+      state={state}
+      currentObjective={getCurrentObjective(state)}
+    />,
+  )
+  expect(screen.getByText('2 / 5')).toBeVisible()
+  expect(
+    container.querySelectorAll('.held-progress i[data-filled="true"]'),
+  ).toHaveLength(2)
+  expect(screen.getByText('ARCHIVE')).toHaveAttribute('fill', '#ffbd56')
 })
 
 it('keeps completed objectives visible when guidance is skipped', () => {

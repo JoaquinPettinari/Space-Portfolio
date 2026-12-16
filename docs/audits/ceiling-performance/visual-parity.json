@@ -1,0 +1,56 @@
+[
+  {
+    "view": 0,
+    "gpuMs": [
+      4.89898,
+      5.199479
+    ],
+    "changedPixelRatio": 0,
+    "meanChannelError": 0
+  },
+  {
+    "view": 1,
+    "gpuMs": [
+      1.043912,
+      4.99673
+    ],
+    "changedPixelRatio": 0.000006510416666666667,
+    "meanChannelError": 0.00015733506944444445
+  },
+  {
+    "view": 2,
+    "gpuMs": [
+      1.296161,
+      4.708147
+    ],
+    "changedPixelRatio": 0.000006510416666666667,
+    "meanChannelError": 0.0001388888888888889
+  },
+  {
+    "view": 3,
+    "gpuMs": [
+      0.948996,
+      5.172062
+    ],
+    "changedPixelRatio": 0,
+    "meanChannelError": 0
+  },
+  {
+    "view": 4,
+    "gpuMs": [
+      1.227245,
+      1.130495
+    ],
+    "changedPixelRatio": 0,
+    "meanChannelError": 0
+  },
+  {
+    "view": 5,
+    "gpuMs": [
+      4.603898,
+      0.981829
+    ],
+    "changedPixelRatio": 0.0000032552083333333335,
+    "meanChannelError": 0.00013020833333333333
+  }
+]

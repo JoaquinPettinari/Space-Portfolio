@@ -1,4 +1,10 @@
 import { ENTRY_OFFSET } from './bridgeLayout'
+import {
+  TRANSITION_CENTER,
+  TRANSITION_END,
+  TRANSITION_START,
+} from './bridgePlacement'
+import type { StaticPanel } from './StaticPanels'
 
 export const PANORAMIC_BAY_ASSET = '/models/cruz-del-sur-panoramic-bay.glb'
 
@@ -58,4 +64,60 @@ export const COLLAR_POLYGONS: [number, number][][] = [
     [1.34, 3.2],
     [-1.34, 3.2],
   ],
+]
+
+// The display cabinets stop short of the roof and deck. Seat the returns
+// behind the existing fascia, overlapping the outer shell at both ends.
+const returnDepth = TRANSITION_END - TRANSITION_START + 0.08
+const backPlate = '#383c40'
+const strip = '#ffc384'
+export const PASSAGE_FINISHES: StaticPanel[] = [
+  // Underlap both deck plates, including the corners outside the door sill.
+  {
+    at: [0, -0.082, TRANSITION_START - 0.04],
+    size: [3.94, 0.06, 0.32],
+    color: backPlate,
+  },
+  ...[-1, 1].flatMap((side): StaticPanel[] => [
+    {
+      at: [side * 1.73, 3.11, TRANSITION_CENTER],
+      size: [0.56, 0.14, returnDepth],
+      color: backPlate,
+    },
+    {
+      at: [side * 1.94, 1.51, TRANSITION_CENTER],
+      size: [0.075, 3.12, returnDepth],
+      color: backPlate,
+    },
+    {
+      at: [side * 1.73, -0.063, TRANSITION_CENTER],
+      size: [0.56, 0.11, returnDepth],
+      color: backPlate,
+    },
+    // The fixed arch faces the passage, clear of the leaf travel behind it.
+    {
+      at: [side * 1.515, 1.32, 10.875],
+      size: [0.244, 2.64, 0.155],
+      color: backPlate,
+    },
+    {
+      at: [side * 1.51, 1.7, 10.788],
+      size: [0.035, 0.57, 0.022],
+      color: strip,
+      glow: true,
+    },
+    {
+      at: [side * 1.51, 0.39, 10.788],
+      size: [0.035, 0.29, 0.022],
+      color: strip,
+      glow: true,
+    },
+  ]),
+  { at: [0, 2.733, 10.861], size: [3.26, 0.36, 0.165], color: backPlate },
+  {
+    at: [0, 2.691, 10.77],
+    size: [1.19, 0.034, 0.024],
+    color: strip,
+    glow: true,
+  },
 ]

@@ -1,20 +1,13 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
 import { Box3, Group, Mesh, Raycaster, Vector3 } from 'three'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { expect, it } from 'vitest'
+import { loadPanoramicBay } from '../../test/loadPanoramicBay'
 import { batchPanoramicPassage } from './batchPanoramicPassage'
-import { BAY_CENTERS, PANORAMIC_BAY_ASSET } from './passageLayout'
+import { BAY_CENTERS, BAY_DEPTH } from './passageLayout'
 import { createCoffeeGeometry } from './coffeeGeometry'
 
 it('batches the real panoramic bays without losing triangles, placement or sight boundaries', async () => {
-  const bytes = readFileSync(
-    new URL('../../../public' + PANORAMIC_BAY_ASSET, import.meta.url),
-  )
-  const { scene } = await new GLTFLoader().parseAsync(
-    new Uint8Array(bytes).buffer,
-    '',
-  )
+  const scene = await loadPanoramicBay()
   const original = new Group()
   for (const z of BAY_CENTERS) {
     const copy = scene.clone(true)
@@ -39,10 +32,34 @@ it('batches the real panoramic bays without losing triangles, placement or sight
   try {
     expect(count(batched.root).triangles).toBe(count(original).triangles)
     expect(count(batched.root).meshes).toBeLessThan(count(original).meshes / 2)
+    // Stay within the previous three-bay geometry and material budget.
+    expect(count(batched.root).triangles).toBeLessThanOrEqual(3 * 8304)
+    expect(count(batched.root).meshes).toBeLessThanOrEqual(9)
     const a = new Box3().setFromObject(original),
       b = new Box3().setFromObject(batched.root)
     expect(a.min.distanceTo(b.min)).toBeLessThan(0.00001)
     expect(a.max.distanceTo(b.max)).toBeLessThan(0.00001)
+    // Probe the former skylight slits and the gap under both sills, including
+    // the exact shared planes where adjacent bay edges meet.
+    const seams = BAY_CENTERS.slice(1).map((z) => z - BAY_DEPTH / 2)
+    for (const z of [...BAY_CENTERS, ...seams]) {
+      for (const side of [-1, 1]) {
+        const up = new Raycaster(
+          new Vector3(side * 0.075, 1.7, z),
+          new Vector3(0, 1, 0),
+          0,
+          1.6,
+        )
+        const sill = new Raycaster(
+          new Vector3(0, 0.018, z),
+          new Vector3(side, 0, 0),
+          0,
+          1.72,
+        )
+        expect(up.intersectObject(batched.root).length).toBeGreaterThan(0)
+        expect(sill.intersectObject(batched.root).length).toBeGreaterThan(0)
+      }
+    }
     for (const z of BAY_CENTERS)
       for (const side of [-1, 1])
         for (const y of [0.5, 1.7, 2.8]) {

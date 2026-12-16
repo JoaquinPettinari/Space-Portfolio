@@ -1,12 +1,14 @@
 import { expect, it } from 'vitest'
 import {
   advanceIdentification,
+  cardClipTime,
   identificationReach,
   IDENTIFICATION_DURATION,
-  CARD_GESTURE_DURATION,
+  WITHDRAWAL_START,
   IDENTIFICATION_CONTACT_TIME,
   IDENTIFICATION_SCAN_TIME,
 } from './identification'
+import gestureTiming from './gestureTiming.json'
 
 it('reaches contact before scanning even when a frame stalls', () => {
   const contact = advanceIdentification(0.4, 100, false)
@@ -16,7 +18,11 @@ it('reaches contact before scanning even when a frame stalls', () => {
   const scan = advanceIdentification(contact, 100, false)
   expect(scan).toBe(IDENTIFICATION_SCAN_TIME)
   expect(identificationReach(scan)).toBe(1)
-  expect(advanceIdentification(scan, 100, false)).toBe(IDENTIFICATION_DURATION)
+  const release = advanceIdentification(scan, 100, false)
+  expect(release).toBe(WITHDRAWAL_START)
+  expect(advanceIdentification(release, 100, false)).toBe(
+    IDENTIFICATION_DURATION,
+  )
 })
 
 it('freezes every phase while paused without consuming a pending action', () => {
@@ -42,17 +48,44 @@ it('finishes after holding and withdrawing across ordinary frame rates', () => {
     }
     expect(elapsed).toBe(IDENTIFICATION_DURATION)
   }
-  expect(IDENTIFICATION_DURATION).toBe(1.25)
-  expect(identificationReach(CARD_GESTURE_DURATION)).toBe(1)
-  expect(identificationReach(1.1)).toBeGreaterThan(0)
-  expect(identificationReach(1.1)).toBeLessThan(1)
+  expect(identificationReach(WITHDRAWAL_START)).toBe(1)
+  const halfway = (WITHDRAWAL_START + IDENTIFICATION_DURATION) / 2
+  expect(identificationReach(halfway)).toBeCloseTo(0.5)
+})
+
+it('keeps the card flush while reading and uses the original withdrawal speed', () => {
+  expect(cardClipTime(0.2, false)).toBe(0.2)
+  for (
+    let time = IDENTIFICATION_CONTACT_TIME;
+    time < WITHDRAWAL_START;
+    time += 0.01
+  ) {
+    expect(identificationReach(time)).toBe(1)
+    expect(cardClipTime(time, false)).toBe(IDENTIFICATION_CONTACT_TIME)
+  }
+  expect(cardClipTime(WITHDRAWAL_START + 0.1, false)).toBeCloseTo(
+    gestureTiming.card.holdUntil + 0.1,
+  )
+  expect(cardClipTime(IDENTIFICATION_DURATION, false)).toBeCloseTo(
+    gestureTiming.card.duration,
+  )
+})
+
+it('keeps a static contact pose throughout reduced motion', () => {
+  for (const time of [
+    0,
+    IDENTIFICATION_SCAN_TIME,
+    WITHDRAWAL_START,
+    IDENTIFICATION_DURATION,
+  ])
+    expect(cardClipTime(time, true)).toBe(IDENTIFICATION_CONTACT_TIME)
 })
 
 it('reports bounded semantic progress through reach, hold and withdrawal', () => {
   expect(identificationReach(0)).toBe(0)
   expect(identificationReach(IDENTIFICATION_CONTACT_TIME)).toBe(1)
   expect(identificationReach(IDENTIFICATION_DURATION)).toBe(0)
-  for (let time = -0.1; time <= 1.4; time += 0.01) {
+  for (let time = -0.1; time <= IDENTIFICATION_DURATION + 0.1; time += 0.01) {
     expect(identificationReach(time)).toBeGreaterThanOrEqual(0)
     expect(identificationReach(time)).toBeLessThanOrEqual(1)
   }

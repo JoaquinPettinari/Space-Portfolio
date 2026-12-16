@@ -102,6 +102,7 @@ export default function App() {
                         intro.phase !== 'failed')
                     }
                     onInteriorReady={intro.setInteriorReady}
+                    onPreparation={intro.setPreparation}
                     onReplayIntro={intro.replayIntro}
                   />
                 )}

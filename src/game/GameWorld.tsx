@@ -1,6 +1,7 @@
 import { Suspense, useRef, type ReactNode } from 'react'
 import { Html } from '@react-three/drei'
 import { InteriorReady } from './intro/InteriorReady'
+import type { Preparation } from './ui/Loading'
 import { Physics } from '@react-three/rapier'
 import { Greybox } from './world/Greybox'
 import { DockingHatch } from './world/DockingHatch'
@@ -34,6 +35,7 @@ import type { BulkheadPhase } from './world/bulkhead'
 import type { IdentityPhase } from './world/identification'
 
 type Props = {
+  onPreparation?: (stage: Preparation) => void
   prepareInterior: boolean
   subtitle: ReactNode
   controls: StationControls
@@ -53,6 +55,7 @@ type Props = {
   onTransmission: (outcome: 'accepted' | 'skipped') => void
 }
 export function GameWorld({
+  onPreparation,
   prepareInterior,
   subtitle,
   controls,
@@ -148,7 +151,11 @@ export function GameWorld({
           transitioning={transitioning}
           onRest={onCameraRest}
         />
-        <InteriorReady active={prepareInterior} onReady={setReady} />
+        <InteriorReady
+          active={prepareInterior}
+          onReady={setReady}
+          onPreparation={onPreparation}
+        />
       </Physics>
       {mode === 'crew' && !transitioning && (
         <PhysicalTerminal

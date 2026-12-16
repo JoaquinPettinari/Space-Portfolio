@@ -1,6 +1,5 @@
 import { useInteriorFixture } from './useInteriorFixture'
 import { StaticPanels, type StaticPanel } from './StaticPanels'
-import { WARM_PRACTICAL_COLOR } from './warmPracticals'
 
 const panels: StaticPanel[] = []
 for (const side of [-1, 1]) {
@@ -17,29 +16,24 @@ for (const side of [-1, 1]) {
     size: [0.8, 0.14, 0.08],
     color: '#192329',
   })
-  for (const z of [0.6, -0.5, -1.6, -2.7, -3.8, -4.9]) {
-    panels.push({
-      at: [side * 1.85, 0.018, z],
-      size: [0.085, 0.024, 0.86],
-      color: '#172126',
-    })
-    panels.push({
-      at: [side * 1.85, 0.034, z],
-      size: [0.025, 0.012, 0.73],
-      color: WARM_PRACTICAL_COLOR,
-      glow: true,
-    })
-  }
 }
 
-/** Approved Blender ceiling in world coordinates; static finishes share batches. */
+/** Blender fixtures in world coordinates share the cabin reflection. */
 export function BridgeArchitecturalFinish() {
   const { model } = useInteriorFixture(
     '/models/cruz-del-sur-sculpted-ceiling.glb',
   )
+  const { model: deck } = useInteriorFixture(
+    '/models/cruz-del-sur-bridge-deck.glb',
+  )
+  const { model: instruments } = useInteriorFixture(
+    '/models/cruz-del-sur-bridge-instruments.glb',
+  )
   return (
     <group name="bridge-approved-architectural-finish">
       <primitive object={model.root} dispose={null} />
+      <primitive object={deck.root} dispose={null} />
+      <primitive object={instruments.root} dispose={null} />
       <StaticPanels panels={panels} />
     </group>
   )

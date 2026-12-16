@@ -62,11 +62,11 @@ export function CabinLighting({ emergency }: { emergency: boolean }) {
         distance={14}
         decay={2}
       />
-      {/* Reuse the lateral fill as a cool window bounce, above the consoles. */}
+      {/* Spread the window reflection across both banks of consoles. */}
       <pointLight
         name="bridge-window-bounce"
         ref={sideSpill}
-        position={[-2.8, 2.2, -2.5]}
+        position={[0, 2.05, -3.65]}
         color="#9bc9e5"
         intensity={emergency ? 5.04 : 18}
         distance={9}

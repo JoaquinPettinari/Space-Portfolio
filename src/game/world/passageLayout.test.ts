@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest'
+import { Box3, Ray, Vector3 } from 'three'
+import { TRANSITION_CENTER, TRANSITION_START } from './bridgePlacement'
 import {
   BAY_CENTERS,
   BAY_DEPTH,
@@ -7,10 +9,36 @@ import {
   COLLAR_OPENING,
   COLLAR_POLYGONS,
   PASSAGE_DEPTH,
+  PASSAGE_FINISHES,
   PASSAGE_PROFILE,
   PASSAGE_START,
   PASSAGE_WALLS,
 } from './passageLayout'
+
+it('backs both shelf corners and the deck seam without entering the opening', () => {
+  const panels = PASSAGE_FINISHES.map(({ at, size }) =>
+    new Box3().setFromCenterAndSize(new Vector3(...at), new Vector3(...size)),
+  )
+  const opening = new Box3(
+    new Vector3(-COLLAR_OPENING.width / 2, 0, TRANSITION_START),
+    new Vector3(
+      COLLAR_OPENING.width / 2,
+      COLLAR_OPENING.height,
+      PASSAGE_START + PASSAGE_DEPTH,
+    ),
+  )
+  expect(panels.some((panel) => panel.intersectsBox(opening))).toBe(false)
+  for (const side of [-1, 1]) {
+    const eye = new Vector3(0, 1.7, TRANSITION_CENTER)
+    for (const direction of [
+      new Vector3(side * 1.58, 1.4, 0),
+      new Vector3(side * 0.64, -0.766, -0.7),
+    ]) {
+      const ray = new Ray(eye, direction.normalize())
+      expect(panels.some((panel) => ray.intersectsBox(panel))).toBe(true)
+    }
+  }
+})
 
 it('tiles three native bays without longitudinal gaps between the unchanged room anchors', () => {
   expect(BAY_CENTERS[0] - BAY_DEPTH / 2).toBeCloseTo(5.1)

@@ -1,0 +1,2792 @@
+{
+  "variant": "optimized",
+  "profiling": false,
+  "graphics": {
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1
+  },
+  "reducedMotion": true,
+  "views": [
+    {
+      "name": "table-hover",
+      "trials": [
+        {
+          "samples": [
+            22.699999928474426,
+            21.40000009536743,
+            22.299999952316284,
+            22,
+            22.299999952316284,
+            24.40000009536743,
+            22.59999990463257,
+            22.700000047683716,
+            20.700000047683716,
+            22.799999952316284,
+            21.600000023841858,
+            20.899999976158142,
+            22.200000047683716,
+            22.199999928474426,
+            21.399999976158142,
+            23.600000023841858,
+            23.399999976158142,
+            23.300000071525574,
+            22.799999952316284,
+            24.200000047683716,
+            22.799999952316284,
+            23.899999976158142,
+            21.700000047683716,
+            23.700000047683716,
+            22.699999928474426,
+            22.200000047683716,
+            22.199999928474426,
+            23.100000023841858,
+            23,
+            24.399999976158142,
+            24.600000023841858,
+            22,
+            26,
+            21.399999976158142,
+            22.700000047683716,
+            21.799999952316284,
+            24.300000071525574,
+            34.699999928474426,
+            22.100000023841858,
+            21.899999976158142,
+            23.90000009536743,
+            24.5,
+            23.199999928474426,
+            21.200000047683716,
+            23.399999976158142,
+            21.799999952316284,
+            21.90000009536743,
+            21.59999990463257,
+            22.300000071525574,
+            23.199999928474426,
+            20.600000023841858,
+            21.200000047683716,
+            21.5,
+            20.799999952316284,
+            53.800000071525574,
+            20.5,
+            85.89999997615814,
+            20.899999976158142,
+            18.200000047683716,
+            13.399999976158142,
+            12.199999928474426,
+            10.800000071525574,
+            13.100000023841858,
+            13.699999928474426,
+            13.399999976158142,
+            13.600000023841858,
+            16.899999976158142,
+            22.5,
+            24.90000009536743,
+            12.899999976158142,
+            15.699999928474424,
+            17.100000023841858,
+            23.200000047683716,
+            22.199999928474426,
+            23.40000009536743,
+            24,
+            21.899999976158142,
+            22.699999928474426,
+            22.40000009536743,
+            21.299999952316284,
+            23.200000047683716,
+            21.699999928474426,
+            21.800000071525574,
+            22,
+            31.199999928474426,
+            21.200000047683716,
+            21.199999928474426,
+            21.5,
+            23.600000023841858,
+            23.5,
+            23.399999976158142,
+            22.200000047683716,
+            24.799999952316284,
+            24.90000009536743,
+            27.799999952316284,
+            23.100000023841858,
+            23.799999952316284,
+            24.5,
+            21.899999976158142,
+            26.800000071525574,
+            23.5,
+            25.299999952316284,
+            23,
+            25.600000023841858,
+            22.700000047683716,
+            25.699999928474426,
+            21.800000071525574,
+            23.199999928474426,
+            24.5,
+            23.100000023841858,
+            22.799999952316284,
+            25.100000023841858,
+            24.600000023841858,
+            23,
+            22.899999976158142,
+            25.200000047683716,
+            24.699999928474426,
+            23.90000009536743,
+            21.5,
+            23.59999990463257,
+            28.200000047683716,
+            24.700000047683716,
+            24.09999990463257,
+            24.200000047683716,
+            22.5,
+            33.700000047683716,
+            22.799999952316284,
+            24.600000023841858,
+            22,
+            23.100000023841858,
+            22.399999976158142,
+            22.699999928474426,
+            21.300000071525574,
+            21.699999928474426,
+            23.700000047683716,
+            21.799999952316284,
+            22.700000047683716,
+            22.100000023841858,
+            22.699999928474426,
+            22.200000047683716,
+            23.200000047683716,
+            22,
+            22,
+            22.199999928474426,
+            24,
+            21,
+            21.700000047683716,
+            22.5,
+            21.699999928474426,
+            22.200000047683716
+          ],
+          "medianMs": 22.699999928474426,
+          "p95Ms": 26.800000071525574,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.134214870691666,
+            "y": -0.6721620393341078,
+            "z": -0.12578829707966535,
+            "w": 0.7171902576591729
+          }
+        },
+        {
+          "samples": [
+            22.100000023841858,
+            24.399999976158142,
+            23.399999976158142,
+            22.100000023841858,
+            26.100000023841858,
+            21.699999928474426,
+            23.100000023841858,
+            25,
+            21.399999976158142,
+            22.5,
+            21.300000071525574,
+            22.399999976158142,
+            23.100000023841858,
+            20.899999976158142,
+            21.299999952316284,
+            21.800000071525574,
+            21.199999928474426,
+            22,
+            22.40000009536743,
+            20.899999976158142,
+            23.199999928474426,
+            21,
+            20.700000047683716,
+            21.5,
+            22.700000047683716,
+            21.09999990463257,
+            21.90000009536743,
+            20.799999952316284,
+            22.399999976158142,
+            22.5,
+            21.200000047683716,
+            22.600000023841858,
+            22.899999976158142,
+            31.600000023841854,
+            22.5,
+            25.299999952316284,
+            21.700000047683716,
+            21.59999990463257,
+            22.200000047683716,
+            21,
+            22.399999976158142,
+            22.600000023841858,
+            22.399999976158142,
+            22.800000071525574,
+            26.5,
+            22.899999976158142,
+            24.100000023841858,
+            24,
+            24.699999928474426,
+            22.100000023841858,
+            24.200000047683716,
+            22.399999976158142,
+            23.799999952316284,
+            22.399999976158142,
+            24.700000047683716,
+            24,
+            27.5,
+            23.399999976158142,
+            25.899999976158142,
+            22.800000071525574,
+            21.5,
+            23.399999976158142,
+            24.700000047683716,
+            22.899999976158142,
+            27.699999928474426,
+            23.700000047683716,
+            25.200000047683716,
+            22.5,
+            24.09999990463257,
+            23.100000023841858,
+            21.800000071525574,
+            24.59999990463257,
+            22.600000023841858,
+            26.399999976158142,
+            21.800000071525574,
+            25.899999976158142,
+            31.100000023841858,
+            24.399999976158142,
+            26,
+            26.299999952316284,
+            22.100000023841858,
+            22.899999976158142,
+            21.40000009536743,
+            21,
+            24.299999952316284,
+            23.5,
+            20.899999976158142,
+            21,
+            21.800000071525574,
+            20.899999976158142,
+            22.600000023841858,
+            22,
+            21.799999952316284,
+            22.600000023841858,
+            21.799999952316284,
+            21.200000047683716,
+            22.899999976158142,
+            22.600000023841858,
+            22.600000023841858,
+            21.09999990463257,
+            22.300000071525574,
+            20.899999976158142,
+            22.399999976158142,
+            22.600000023841858,
+            23.200000047683716,
+            21.5,
+            23.5,
+            22.399999976158142,
+            22.399999976158142,
+            22.799999952316284,
+            21.5,
+            22.700000047683716,
+            23.299999952316284,
+            21.600000023841858,
+            22.399999976158142,
+            21.200000047683716,
+            22.600000023841858,
+            23.5,
+            21.100000023841858,
+            21.899999976158142,
+            33.199999928474426,
+            21,
+            24,
+            22.100000023841858,
+            24.200000047683716,
+            23.199999928474426,
+            24.40000009536743,
+            22,
+            25.09999990463257,
+            24.800000071525574,
+            23.100000023841858,
+            25.09999990463257,
+            23.90000009536743,
+            22.799999952316284,
+            22.5,
+            24.200000047683716,
+            23.299999952316284,
+            24.399999976158142,
+            23.5,
+            23.300000071525574,
+            22.799999952316284,
+            23.5,
+            21.5,
+            21.700000047683716,
+            22.299999952316284,
+            22.799999952316284,
+            23.40000009536743,
+            23.899999976158142,
+            24,
+            22.399999976158142
+          ],
+          "medianMs": 22.600000023841858,
+          "p95Ms": 26.299999952316284,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.134214870691666,
+            "y": -0.6721620393341078,
+            "z": -0.12578829707966535,
+            "w": 0.7171902576591729
+          }
+        },
+        {
+          "samples": [
+            21.59999990463257,
+            24.300000071525574,
+            24.299999952316284,
+            22.300000071525574,
+            23,
+            23.09999990463257,
+            22.100000023841858,
+            25.800000071525574,
+            21.59999990463257,
+            23.600000023841858,
+            24.300000071525574,
+            23.199999928474426,
+            22.399999976158142,
+            24.100000023841858,
+            24.200000047683716,
+            24,
+            24.399999976158142,
+            24.299999952316284,
+            22.800000071525574,
+            27.600000023841858,
+            23.399999976158142,
+            23.399999976158142,
+            24.299999952316284,
+            24.40000009536743,
+            24.5,
+            24.09999990463257,
+            32.40000009536743,
+            30.899999976158142,
+            23.899999976158142,
+            22.100000023841858,
+            24.199999928474426,
+            23.300000071525574,
+            23.699999928474426,
+            21.90000009536743,
+            22.59999990463257,
+            23.300000071525574,
+            22.899999976158142,
+            23,
+            23.299999952316284,
+            23.5,
+            22.300000071525574,
+            21.600000023841858,
+            24.899999976158142,
+            21.100000023841858,
+            21.299999952316284,
+            22.299999952316284,
+            21,
+            22.100000023841858,
+            22.100000023841858,
+            21,
+            22.5,
+            22,
+            20.899999976158142,
+            22.200000047683716,
+            22.199999928474426,
+            21,
+            22,
+            23.100000023841858,
+            20.5,
+            21.899999976158142,
+            22.300000071525574,
+            21,
+            22.299999952316284,
+            23.399999976158142,
+            20.800000071525574,
+            21.5,
+            22.600000023841858,
+            23.399999976158142,
+            22.799999952316284,
+            21.5,
+            23.5,
+            22.100000023841858,
+            23.100000023841858,
+            21.699999928474426,
+            22.5,
+            21.300000071525574,
+            22.299999952316284,
+            23.399999976158142,
+            20.90000009536743,
+            21.799999952316284,
+            22.5,
+            21.299999952316284,
+            29.40000009536743,
+            23,
+            21.09999990463257,
+            20.700000047683716,
+            24.100000023841858,
+            24.399999976158142,
+            21.600000023841858,
+            23.5,
+            22.100000023841858,
+            23.59999990463257,
+            24.300000071525574,
+            24.299999952316284,
+            21.700000047683716,
+            21.899999976158142,
+            22,
+            21.399999976158142,
+            23.600000023841858,
+            22,
+            23.5,
+            24.600000023841858,
+            22,
+            22.799999952316284,
+            23.899999976158142,
+            22.100000023841858,
+            21.600000023841858,
+            22.100000023841858,
+            21.899999976158142,
+            24.299999952316284,
+            22.700000047683716,
+            22.799999952316284,
+            23.5,
+            25.600000023841858,
+            23.5,
+            33.89999997615814,
+            20.800000071525574,
+            24,
+            21.399999976158142,
+            21.899999976158142,
+            23.100000023841858,
+            22.200000047683716,
+            24.09999990463257,
+            23.300000071525574,
+            24.299999952316284,
+            22.100000023841858,
+            22.700000047683716,
+            23.399999976158142,
+            23,
+            24,
+            20.899999976158142,
+            24.299999952316284,
+            24.100000023841858,
+            22.700000047683716,
+            25.100000023841858,
+            22.299999952316284,
+            21.700000047683716,
+            25.5,
+            21.5,
+            27.199999928474426,
+            22.800000071525574,
+            23.199999928474426,
+            24.399999976158142,
+            22.40000009536743,
+            23.5,
+            24.59999990463257,
+            22.800000071525574,
+            24.799999952316284,
+            22.600000023841858,
+            24.799999952316284
+          ],
+          "medianMs": 22.800000071525574,
+          "p95Ms": 25.600000023841858,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.134214870691666,
+            "y": -0.6721620393341078,
+            "z": -0.12578829707966535,
+            "w": 0.7171902576591729
+          }
+        }
+      ],
+      "gpu": null,
+      "inventory": [
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "station-highlight-tactical/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "station-highlight-tactical/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "orbital-drift/fixed-galactic-sky",
+          "draws": 1,
+          "triangles": 2208
+        },
+        {
+          "name": "orbital-drift/asterion-worlds-motion/asterion-worlds/ASTERION__CINDER__iron_moon",
+          "draws": 1,
+          "triangles": 3968
+        },
+        {
+          "name": "orbital-drift/asterion-worlds-motion/asterion-worlds/asterion-debris",
+          "draws": 1,
+          "triangles": 17360
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Blue_titanium_closed_solids",
+          "draws": 1,
+          "triangles": 4336
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Deep_pressure_seals_closed_solids",
+          "draws": 1,
+          "triangles": 4516
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Graphite_ceramic_closed_solids",
+          "draws": 1,
+          "triangles": 5700
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Machined_seam_edges_closed_solids",
+          "draws": 1,
+          "triangles": 2708
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Warm_practical_cores_closed_solids",
+          "draws": 1,
+          "triangles": 568
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_connector_UNIFIED_Blue_titanium_closed_solids",
+          "draws": 1,
+          "triangles": 616
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_connector_UNIFIED_Machined_seam_edges_closed_solids",
+          "draws": 1,
+          "triangles": 1728
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Amber_navigation002",
+          "draws": 1,
+          "triangles": 136
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Black_elastomer_seals002",
+          "draws": 1,
+          "triangles": 1298
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ceramic_graphite002",
+          "draws": 1,
+          "triangles": 9362
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Dark_armor002",
+          "draws": 1,
+          "triangles": 3845
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Deep_recess002",
+          "draws": 1,
+          "triangles": 8096
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ion_cyan002",
+          "draws": 1,
+          "triangles": 2378
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ivory_markings002",
+          "draws": 1,
+          "triangles": 10633
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Machined_edges002",
+          "draws": 1,
+          "triangles": 29551
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Muted_safety_ochre002",
+          "draws": 1,
+          "triangles": 1498
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Petrol_livery002",
+          "draws": 1,
+          "triangles": 191
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Smoked_sapphire_glazing002",
+          "draws": 1,
+          "triangles": 537
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Technical_stencil002",
+          "draws": 1,
+          "triangles": 3623
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Titanium_armor002",
+          "draws": 1,
+          "triangles": 1757
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_interior_light002",
+          "draws": 1,
+          "triangles": 2016
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_white_strip002",
+          "draws": 1,
+          "triangles": 1418
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Printed_keycaps_shared_atlas",
+          "draws": 1,
+          "triangles": 456
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Satin_keycap_sides",
+          "draws": 1,
+          "triangles": 1824
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Brushed_steel_rebates",
+          "draws": 1,
+          "triangles": 48
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic",
+          "draws": 1,
+          "triangles": 24
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Recesses_and_gaskets",
+          "draws": 1,
+          "triangles": 40
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_control_inset",
+          "draws": 1,
+          "triangles": 176
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_encoder_satin_metal",
+          "draws": 1,
+          "triangles": 1056
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_instrument_engraving",
+          "draws": 1,
+          "triangles": 823
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005",
+          "draws": 1,
+          "triangles": 2364
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Subtle_sewn_leather_piping",
+          "draws": 1,
+          "triangles": 2496
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_FINISH_Brushed_edge_alloy",
+          "draws": 1,
+          "triangles": 4016
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_FINISH_Satin_charcoal_titanium",
+          "draws": 1,
+          "triangles": 376
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_POLISH_Matte_recessed_gasket",
+          "draws": 1,
+          "triangles": 5472
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_POLISH_Small_cyan_status_guide",
+          "draws": 1,
+          "triangles": 564
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_GALLEY_DETAIL_Satin_stainless_steel",
+          "draws": 1,
+          "triangles": 1600
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_SHELVES_Medal_satin_brass",
+          "draws": 1,
+          "triangles": 1320
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_CEILING_FINISH_Brushed_edge_alloy",
+          "draws": 1,
+          "triangles": 5604
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_CEILING_POLISH_Matte_recessed_gasket",
+          "draws": 1,
+          "triangles": 3588
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_FINISH_Ivory_stoneware",
+          "draws": 1,
+          "triangles": 1784
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_Honey_diffuser",
+          "draws": 1,
+          "triangles": 564
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Graphite_ceramic_coated_wall",
+          "draws": 1,
+          "triangles": 3084
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_0",
+          "draws": 1,
+          "triangles": 2928
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_1",
+          "draws": 1,
+          "triangles": 2480
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_2",
+          "draws": 1,
+          "triangles": 1984
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_veins",
+          "draws": 1,
+          "triangles": 4480
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Potting_substrate",
+          "draws": 1,
+          "triangles": 3432
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Powder_coated_pot",
+          "draws": 1,
+          "triangles": 156
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_WALL_FINISH_Fine_graphite_ceramic",
+          "draws": 1,
+          "triangles": 964
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_WALL_Pale_brushed_composite",
+          "draws": 1,
+          "triangles": 376
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/sloped-panoramic-roof/Mesh",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "panoramic-industrial-bridge/sloped-panoramic-roof/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "panoramic-industrial-bridge/exploration-exterior-hull/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/exploration-exterior-hull/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "forward-command-console/bridge-portal-pressure-closure",
+          "draws": 1,
+          "triangles": 64
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_0",
+          "draws": 1,
+          "triangles": 8140
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_1",
+          "draws": 1,
+          "triangles": 3008
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_2",
+          "draws": 1,
+          "triangles": 2368
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_3",
+          "draws": 1,
+          "triangles": 12376
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_4",
+          "draws": 1,
+          "triangles": 5264
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_5",
+          "draws": 1,
+          "triangles": 3008
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_6",
+          "draws": 1,
+          "triangles": 3204
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_7",
+          "draws": 1,
+          "triangles": 10904
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_7/APPROVED_CEILING_7:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 10904
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_8",
+          "draws": 1,
+          "triangles": 19992
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_9",
+          "draws": 1,
+          "triangles": 22788
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_10",
+          "draws": 1,
+          "triangles": 192
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 324
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 2948
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 174
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 3268
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 10
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 324
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 2624
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 87
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 2944
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 34
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_Safety_paint001/REFINED_bridge_static_BRIDGE_Safety_paint001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 34
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 7300
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Amber001/REFINED_bridge_static_BRIDGE_V15_Amber001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 7300
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Cyan001",
+          "draws": 1,
+          "triangles": 216
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Cyan001/REFINED_bridge_static_BRIDGE_V15_Cyan001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 216
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Gasket001",
+          "draws": 1,
+          "triangles": 17674
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Gasket001/REFINED_bridge_static_BRIDGE_V15_Gasket001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 17674
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 47628
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Graphite001/REFINED_bridge_static_BRIDGE_V15_Graphite001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 47628
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 13492
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Ivory001/REFINED_bridge_static_BRIDGE_V15_Ivory001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 13492
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 58140
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Metal001/REFINED_bridge_static_BRIDGE_V15_Metal001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 58140
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop",
+          "draws": 1,
+          "triangles": 1316
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1316
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic",
+          "draws": 1,
+          "triangles": 3446
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 3446
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005",
+          "draws": 1,
+          "triangles": 2816
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 2816
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001",
+          "draws": 1,
+          "triangles": 8224
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 8224
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001",
+          "draws": 1,
+          "triangles": 4464
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4464
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005",
+          "draws": 1,
+          "triangles": 1968
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1968
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather",
+          "draws": 1,
+          "triangles": 5616
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 5616
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Amber005",
+          "draws": 1,
+          "triangles": 1776
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Amber005/REFINED_bridge_static_FURNISH_Amber005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1776
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Graphite005",
+          "draws": 1,
+          "triangles": 936
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Graphite005/REFINED_bridge_static_FURNISH_Graphite005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 936
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 648
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Gasket001",
+          "draws": 1,
+          "triangles": 1512
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 4560
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Graphite001/REFINED_bridge_tactical_BRIDGE_V15_Graphite001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4560
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 476
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 4504
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Metal001/REFINED_bridge_tactical_BRIDGE_V15_Metal001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4504
+        },
+        {
+          "name": "forward-command-console/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "galley-coffee-status/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "tactical-ship-model/tactical-ship-visual/Mesh",
+          "draws": 1,
+          "triangles": 419751
+        },
+        {
+          "name": "tactical-ship-model/tactical-ship-interaction-proxy",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 32
+        },
+        {
+          "name": "cds-desk-radio/radio-previous/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-previous/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-play/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-play/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-next/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-next/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-quieter/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-quieter/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-louder/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-louder/Mesh",
+          "draws": 1,
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "name": "table-hologram",
+      "trials": [
+        {
+          "samples": [
+            34,
+            26.59999990463257,
+            33.40000009536743,
+            23.59999990463257,
+            21.700000047683716,
+            23.200000047683716,
+            23.299999952316284,
+            24.5,
+            24.399999976158142,
+            24.200000047683716,
+            31.199999928474426,
+            25.200000047683716,
+            22.399999976158142,
+            23,
+            25.100000023841858,
+            23.5,
+            28.200000047683716,
+            23,
+            24.5,
+            22.299999952316284,
+            26.200000047683716,
+            24.199999928474426,
+            22.200000047683716,
+            27.5,
+            22.699999928474426,
+            24.700000047683716,
+            22.200000047683716,
+            23.299999952316284,
+            24.100000023841858,
+            24.600000023841858,
+            24.699999928474426,
+            22.5,
+            22.899999976158142,
+            24.5,
+            23.300000071525574,
+            24.100000023841858,
+            24.59999990463257,
+            25.5,
+            23.700000047683716,
+            24.200000047683716,
+            23.5,
+            24.5,
+            23.09999990463257,
+            25.300000071525574,
+            22.5,
+            26.299999952316284,
+            22.399999976158142,
+            28.600000023841858,
+            22.100000023841858,
+            24.700000047683716,
+            24.899999976158142,
+            25.899999976158142,
+            24.899999976158142,
+            21.899999976158142,
+            28.90000009536743,
+            26.59999990463257,
+            22.800000071525574,
+            24.600000023841858,
+            21.699999928474426,
+            21.5,
+            22.800000071525574,
+            21.699999928474426,
+            23.5,
+            21.899999976158142,
+            21.300000071525574,
+            26.199999928474426,
+            20.90000009536743,
+            24.5,
+            24,
+            24.699999928474426,
+            24.300000071525574,
+            22.5,
+            25.799999952316284,
+            21.899999976158142,
+            21.600000023841858,
+            23.600000023841858,
+            23.699999928474426,
+            24.5,
+            23.600000023841858,
+            24.399999976158142,
+            24.40000009536743,
+            23.199999928474426,
+            23.100000023841858,
+            23.200000047683716,
+            21.299999952316284,
+            22.899999976158142,
+            25,
+            21.899999976158142,
+            23.300000071525574,
+            25.399999976158142,
+            24.100000023841858,
+            24.199999928474426,
+            25,
+            23.700000047683716,
+            23,
+            21.600000023841858,
+            30.899999976158142,
+            22,
+            23.5,
+            21.899999976158142,
+            25.200000047683716,
+            23.199999928474426,
+            23.300000071525574,
+            21.5,
+            22.799999952316284,
+            22.899999976158142,
+            22.800000071525574,
+            21.5,
+            23.199999928474426,
+            21.5,
+            24.100000023841858,
+            21,
+            21.399999976158142,
+            22.100000023841858,
+            23.100000023841858,
+            21.799999952316284,
+            23,
+            23.600000023841858,
+            24.600000023841858,
+            21.600000023841858,
+            22.199999928474426,
+            22.800000071525574,
+            23.600000023841858,
+            22,
+            23.09999990463257,
+            21.90000009536743,
+            23.5,
+            22,
+            23.199999928474426,
+            24.100000023841858,
+            20.899999976158142,
+            21.5,
+            22.700000047683716,
+            21.899999976158142,
+            24.100000023841858,
+            21.600000023841858,
+            23.799999952316284,
+            24.100000023841858,
+            24.5,
+            24,
+            31.600000023841854,
+            25.799999952316284,
+            26.600000023841858,
+            27.899999976158142,
+            24,
+            24,
+            23.799999952316284,
+            24.600000023841858,
+            22.300000071525574,
+            26.399999976158142
+          ],
+          "medianMs": 23.59999990463257,
+          "p95Ms": 28.200000047683716,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.017509694869855433,
+            "y": -0.6836338221606147,
+            "z": -0.01641036264247899,
+            "w": 0.7294305366390798
+          }
+        },
+        {
+          "samples": [
+            30.399999976158142,
+            22.300000071525574,
+            23.59999990463257,
+            22.100000023841858,
+            25.899999976158142,
+            22.600000023841858,
+            23.200000047683716,
+            23.699999928474426,
+            22.40000009536743,
+            22.799999952316284,
+            24.200000047683716,
+            22.59999990463257,
+            22.40000009536743,
+            24.299999952316284,
+            21.700000047683716,
+            22.799999952316284,
+            22.799999952316284,
+            23.700000047683716,
+            23,
+            21.799999952316284,
+            24,
+            22.200000047683716,
+            22.100000023841858,
+            23.100000023841858,
+            23.299999952316284,
+            22.799999952316284,
+            22.5,
+            24.40000009536743,
+            25.09999990463257,
+            23.700000047683716,
+            24.100000023841858,
+            25.5,
+            23.399999976158142,
+            24,
+            22.5,
+            22.100000023841858,
+            24.399999976158142,
+            22.799999952316284,
+            23.300000071525574,
+            25.299999952316284,
+            25.5,
+            22.800000071525574,
+            33.89999997615814,
+            24.899999976158142,
+            22.700000047683716,
+            21.5,
+            24.199999928474426,
+            21.899999976158142,
+            24.700000047683716,
+            22.399999976158142,
+            24.100000023841858,
+            23.200000047683716,
+            26.299999952316284,
+            21.799999952316284,
+            23.5,
+            23.300000071525574,
+            22,
+            21.5,
+            22.5,
+            24.299999952316284,
+            20.899999976158142,
+            22.90000009536743,
+            23.399999976158142,
+            23.299999952316284,
+            21.300000071525574,
+            22.899999976158142,
+            22.699999928474426,
+            21.200000047683716,
+            23.5,
+            22.399999976158142,
+            22.600000023841858,
+            23.899999976158142,
+            22.200000047683716,
+            22.100000023841858,
+            22.699999928474426,
+            23.800000071525574,
+            21.5,
+            24.299999952316284,
+            23.399999976158142,
+            22.399999976158142,
+            22.700000047683716,
+            23.899999976158142,
+            21.800000071525574,
+            22.899999976158142,
+            23,
+            22.5,
+            22.600000023841858,
+            23.199999928474426,
+            24,
+            22.200000047683716,
+            33.799999952316284,
+            27,
+            22.800000071525574,
+            23.59999990463257,
+            23.800000071525574,
+            23.899999976158142,
+            24.799999952316284,
+            25.100000023841858,
+            23.700000047683716,
+            26.799999952316284,
+            25.700000047683716,
+            23.600000023841858,
+            27.09999990463257,
+            23.800000071525574,
+            24.799999952316284,
+            21.5,
+            24.100000023841858,
+            26.899999976158142,
+            26.700000047683716,
+            28.600000023841858,
+            26.399999976158142,
+            22.899999976158142,
+            26.700000047683716,
+            23.09999990463257,
+            26.100000023841858,
+            24.899999976158142,
+            21.40000009536743,
+            25.199999928474426,
+            25.100000023841858,
+            25.700000047683716,
+            25.699999928474426,
+            23.5,
+            27,
+            23.200000047683716,
+            23,
+            23.600000023841858,
+            22.199999928474426,
+            30.5,
+            23.5,
+            22.100000023841858,
+            24.200000047683716,
+            22.799999952316284,
+            22.100000023841858,
+            22.699999928474426,
+            22.800000071525574,
+            22.799999952316284,
+            22.700000047683716,
+            22.600000023841858,
+            21,
+            23.899999976158142,
+            22,
+            21.699999928474426,
+            22.700000047683716,
+            23.899999976158142,
+            21,
+            22.200000047683716,
+            22.699999928474426,
+            24.800000071525574,
+            22.399999976158142,
+            22.700000047683716
+          ],
+          "medianMs": 23.200000047683716,
+          "p95Ms": 27,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.017509694869855433,
+            "y": -0.6836338221606147,
+            "z": -0.01641036264247899,
+            "w": 0.7294305366390798
+          }
+        },
+        {
+          "samples": [
+            23.40000009536743,
+            23.09999990463257,
+            23.90000009536743,
+            23.59999990463257,
+            24,
+            21.90000009536743,
+            23,
+            22,
+            24.399999976158142,
+            24.199999928474426,
+            23.5,
+            23.5,
+            25,
+            23.700000047683716,
+            22.700000047683716,
+            23.59999990463257,
+            22.200000047683716,
+            22,
+            24.5,
+            21.600000023841858,
+            22.699999928474426,
+            21.700000047683716,
+            22.5,
+            22.799999952316284,
+            21.5,
+            22.600000023841858,
+            23.200000047683716,
+            20.799999952316284,
+            23.100000023841858,
+            23.299999952316284,
+            22.100000023841858,
+            23.800000071525574,
+            22.899999976158142,
+            23,
+            23.699999928474426,
+            21.800000071525574,
+            26.899999976158142,
+            29,
+            27.799999952316284,
+            23.100000023841858,
+            24.800000071525574,
+            23.399999976158142,
+            24.600000023841858,
+            25.699999928474426,
+            23,
+            23,
+            25.600000023841858,
+            23.100000023841858,
+            25.699999928474426,
+            22.90000009536743,
+            22.699999928474426,
+            24.200000047683716,
+            23.100000023841858,
+            25.899999976158142,
+            24,
+            24.199999928474426,
+            24.100000023841858,
+            26.100000023841858,
+            23.399999976158142,
+            24.700000047683716,
+            27.199999928474426,
+            23.200000047683716,
+            24.399999976158142,
+            24.5,
+            24.700000047683716,
+            22.799999952316284,
+            25.100000023841858,
+            25.600000023841858,
+            23.5,
+            23.399999976158142,
+            31.600000023841854,
+            22.100000023841858,
+            26.59999990463257,
+            20.700000047683716,
+            23.100000023841858,
+            22.899999976158142,
+            24.299999952316284,
+            34.700000047683716,
+            22.899999976158142,
+            23.600000023841858,
+            24.600000023841858,
+            25.299999952316284,
+            21.899999976158142,
+            26.800000071525574,
+            21.600000023841858,
+            22.799999952316284,
+            21.899999976158142,
+            24,
+            22.399999976158142,
+            23,
+            21.90000009536743,
+            23.199999928474426,
+            22.200000047683716,
+            21.600000023841858,
+            22.799999952316284,
+            21.799999952316284,
+            23.100000023841858,
+            22.399999976158142,
+            21.90000009536743,
+            22.299999952316284,
+            23,
+            22.200000047683716,
+            21.59999990463257,
+            23,
+            23.5,
+            21,
+            22.800000071525574,
+            22.899999976158142,
+            24.399999976158142,
+            22.399999976158142,
+            22.700000047683716,
+            23.600000023841858,
+            21.899999976158142,
+            23.299999952316284,
+            24.200000047683716,
+            21.5,
+            22.899999976158142,
+            23.600000023841858,
+            26.100000023841858,
+            24.799999952316284,
+            23.200000047683716,
+            21.600000023841858,
+            30.699999928474426,
+            21.600000023841858,
+            21.200000047683716,
+            22.699999928474426,
+            25.100000023841858,
+            21.799999952316284,
+            26.600000023841858,
+            22.600000023841858,
+            23.5,
+            23.5,
+            24.700000047683716,
+            24.199999928474426,
+            24,
+            24,
+            22.5,
+            22.5,
+            25.5,
+            23.200000047683716,
+            25.299999952316284,
+            21,
+            26.700000047683716,
+            21.399999976158142,
+            23.100000023841858,
+            23.299999952316284,
+            23.300000071525574,
+            22.899999976158142,
+            24.899999976158142,
+            21.5
+          ],
+          "medianMs": 23.200000047683716,
+          "p95Ms": 26.800000071525574,
+          "drawCalls": 178,
+          "triangles": 1089300,
+          "resources": {
+            "geometries": 386,
+            "textures": 200,
+            "programs": 43
+          },
+          "dpr": 1,
+          "cameraPosition": {
+            "x": -1.5838243961334229,
+            "y": 1.69872385263443,
+            "z": -2.549607992172241
+          },
+          "cameraRotation": {
+            "x": -0.017509694869855433,
+            "y": -0.6836338221606147,
+            "z": -0.01641036264247899,
+            "w": 0.7294305366390798
+          }
+        }
+      ],
+      "gpu": null,
+      "inventory": [
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/personal-workstation-glazing/Mesh",
+          "draws": 2,
+          "triangles": 2
+        },
+        {
+          "name": "station-highlight-tactical/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "station-highlight-tactical/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "orbital-drift/fixed-galactic-sky",
+          "draws": 1,
+          "triangles": 2208
+        },
+        {
+          "name": "orbital-drift/asterion-worlds-motion/asterion-worlds/ASTERION__CINDER__iron_moon",
+          "draws": 1,
+          "triangles": 3968
+        },
+        {
+          "name": "orbital-drift/asterion-worlds-motion/asterion-worlds/asterion-debris",
+          "draws": 1,
+          "triangles": 17360
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Blue_titanium_closed_solids",
+          "draws": 1,
+          "triangles": 4336
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Deep_pressure_seals_closed_solids",
+          "draws": 1,
+          "triangles": 4516
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Graphite_ceramic_closed_solids",
+          "draws": 1,
+          "triangles": 5700
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Machined_seam_edges_closed_solids",
+          "draws": 1,
+          "triangles": 2708
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_bridge_UNIFIED_Warm_practical_cores_closed_solids",
+          "draws": 1,
+          "triangles": 568
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_connector_UNIFIED_Blue_titanium_closed_solids",
+          "draws": 1,
+          "triangles": 616
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_connector_UNIFIED_Machined_seam_edges_closed_solids",
+          "draws": 1,
+          "triangles": 1728
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Amber_navigation002",
+          "draws": 1,
+          "triangles": 136
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Black_elastomer_seals002",
+          "draws": 1,
+          "triangles": 1298
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ceramic_graphite002",
+          "draws": 1,
+          "triangles": 9362
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Dark_armor002",
+          "draws": 1,
+          "triangles": 3845
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Deep_recess002",
+          "draws": 1,
+          "triangles": 8096
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ion_cyan002",
+          "draws": 1,
+          "triangles": 2378
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Ivory_markings002",
+          "draws": 1,
+          "triangles": 10633
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Machined_edges002",
+          "draws": 1,
+          "triangles": 29551
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Muted_safety_ochre002",
+          "draws": 1,
+          "triangles": 1498
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Petrol_livery002",
+          "draws": 1,
+          "triangles": 191
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Smoked_sapphire_glazing002",
+          "draws": 1,
+          "triangles": 537
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Technical_stencil002",
+          "draws": 1,
+          "triangles": 3623
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Titanium_armor002",
+          "draws": 1,
+          "triangles": 1757
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_interior_light002",
+          "draws": 1,
+          "triangles": 2016
+        },
+        {
+          "name": "cruz-del-sur-player-hull/Scene/UNIFIED_RUNTIME_lower-hull_SHIP_GAME_CDS_Warm_white_strip002",
+          "draws": 1,
+          "triangles": 1418
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Printed_keycaps_shared_atlas",
+          "draws": 1,
+          "triangles": 456
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Satin_keycap_sides",
+          "draws": 1,
+          "triangles": 1824
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Brushed_steel_rebates",
+          "draws": 1,
+          "triangles": 48
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic",
+          "draws": 1,
+          "triangles": 24
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Recesses_and_gaskets",
+          "draws": 1,
+          "triangles": 40
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_control_inset",
+          "draws": 1,
+          "triangles": 176
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_encoder_satin_metal",
+          "draws": 1,
+          "triangles": 1056
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_POLISH_Console_instrument_engraving",
+          "draws": 1,
+          "triangles": 823
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005",
+          "draws": 1,
+          "triangles": 2364
+        },
+        {
+          "name": "TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Subtle_sewn_leather_piping",
+          "draws": 1,
+          "triangles": 2496
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_FINISH_Brushed_edge_alloy",
+          "draws": 1,
+          "triangles": 4016
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_FINISH_Satin_charcoal_titanium",
+          "draws": 1,
+          "triangles": 376
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_POLISH_Matte_recessed_gasket",
+          "draws": 1,
+          "triangles": 5472
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_CEILING_POLISH_Small_cyan_status_guide",
+          "draws": 1,
+          "triangles": 564
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_GALLEY_DETAIL_Satin_stainless_steel",
+          "draws": 1,
+          "triangles": 1600
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_coffee_TRANSITION_PBR_SHELVES_Medal_satin_brass",
+          "draws": 1,
+          "triangles": 1320
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_CEILING_FINISH_Brushed_edge_alloy",
+          "draws": 1,
+          "triangles": 5604
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_CEILING_POLISH_Matte_recessed_gasket",
+          "draws": 1,
+          "triangles": 3588
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_FINISH_Ivory_stoneware",
+          "draws": 1,
+          "triangles": 1784
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_Honey_diffuser",
+          "draws": 1,
+          "triangles": 564
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Graphite_ceramic_coated_wall",
+          "draws": 1,
+          "triangles": 3084
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_0",
+          "draws": 1,
+          "triangles": 2928
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_1",
+          "draws": 1,
+          "triangles": 2480
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_2",
+          "draws": 1,
+          "triangles": 1984
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Leaf_veins",
+          "draws": 1,
+          "triangles": 4480
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Potting_substrate",
+          "draws": 1,
+          "triangles": 3432
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_POLISH_Powder_coated_pot",
+          "draws": 1,
+          "triangles": 156
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_WALL_FINISH_Fine_graphite_ceramic",
+          "draws": 1,
+          "triangles": 964
+        },
+        {
+          "name": "bridge-galley/TEMP__Static_transition_export/GALLEY_static_TRANSITION_PBR_GALLEY_WALL_Pale_brushed_composite",
+          "draws": 1,
+          "triangles": 376
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "panoramic-industrial-bridge/sloped-panoramic-roof/Mesh",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "panoramic-industrial-bridge/sloped-panoramic-roof/Mesh",
+          "draws": 1,
+          "triangles": 16
+        },
+        {
+          "name": "panoramic-industrial-bridge/exploration-exterior-hull/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "panoramic-industrial-bridge/exploration-exterior-hull/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "tactical-table/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "forward-command-console/bridge-portal-pressure-closure",
+          "draws": 1,
+          "triangles": 64
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_0",
+          "draws": 1,
+          "triangles": 8140
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_1",
+          "draws": 1,
+          "triangles": 3008
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_2",
+          "draws": 1,
+          "triangles": 2368
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_3",
+          "draws": 1,
+          "triangles": 12376
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_4",
+          "draws": 1,
+          "triangles": 5264
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_5",
+          "draws": 1,
+          "triangles": 3008
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_6",
+          "draws": 1,
+          "triangles": 3204
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_7",
+          "draws": 1,
+          "triangles": 10904
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_7/APPROVED_CEILING_7:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 10904
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_8",
+          "draws": 1,
+          "triangles": 19992
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_9",
+          "draws": 1,
+          "triangles": 22788
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/TEMP_ceiling_export/APPROVED_CEILING_10",
+          "draws": 1,
+          "triangles": 192
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/bridge-approved-architectural-finish/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 324
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 2948
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 174
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_communications_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 3268
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 10
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 324
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 2624
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 87
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_personal_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 2944
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 34
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_Safety_paint001/REFINED_bridge_static_BRIDGE_Safety_paint001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 34
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 7300
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Amber001/REFINED_bridge_static_BRIDGE_V15_Amber001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 7300
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Cyan001",
+          "draws": 1,
+          "triangles": 216
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Cyan001/REFINED_bridge_static_BRIDGE_V15_Cyan001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 216
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Gasket001",
+          "draws": 1,
+          "triangles": 17674
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Gasket001/REFINED_bridge_static_BRIDGE_V15_Gasket001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 17674
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 47628
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Graphite001/REFINED_bridge_static_BRIDGE_V15_Graphite001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 47628
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 13492
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Ivory001/REFINED_bridge_static_BRIDGE_V15_Ivory001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 13492
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 58140
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_BRIDGE_V15_Metal001/REFINED_bridge_static_BRIDGE_V15_Metal001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 58140
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop",
+          "draws": 1,
+          "triangles": 1316
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop/REFINED_bridge_static_CDS_CONSOLE_Brushed_graphite_desktop:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1316
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic",
+          "draws": 1,
+          "triangles": 3446
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic/REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 3446
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005",
+          "draws": 1,
+          "triangles": 2816
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf_light005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 2816
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001",
+          "draws": 1,
+          "triangles": 8224
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001/REFINED_bridge_static_CDS_ORGANIC_CDS_REFINE_FURNISH_Leaf001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 8224
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001",
+          "draws": 1,
+          "triangles": 4464
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001/REFINED_bridge_static_CDS_REFINE_FURNISH_Ivory001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4464
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005",
+          "draws": 1,
+          "triangles": 1968
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005/REFINED_bridge_static_CDS_REFINE_FURNISH_Metal005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1968
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather",
+          "draws": 1,
+          "triangles": 5616
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather/REFINED_bridge_static_CDS_TAILORED_Blue_charcoal_performance_leather:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 5616
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Amber005",
+          "draws": 1,
+          "triangles": 1776
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Amber005/REFINED_bridge_static_FURNISH_Amber005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 1776
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Graphite005",
+          "draws": 1,
+          "triangles": 936
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_static_FURNISH_Graphite005/REFINED_bridge_static_FURNISH_Graphite005:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 936
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_Safety_paint001",
+          "draws": 1,
+          "triangles": 20
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Amber001",
+          "draws": 1,
+          "triangles": 648
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Gasket001",
+          "draws": 1,
+          "triangles": 1512
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Graphite001",
+          "draws": 1,
+          "triangles": 4560
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Graphite001/REFINED_bridge_tactical_BRIDGE_V15_Graphite001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4560
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Ivory001",
+          "draws": 1,
+          "triangles": 476
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Metal001",
+          "draws": 1,
+          "triangles": 4504
+        },
+        {
+          "name": "forward-command-console/TEMP__Refined_runtime_export/REFINED_bridge_tactical_BRIDGE_V15_Metal001/REFINED_bridge_tactical_BRIDGE_V15_Metal001:opaque-depth-proxy",
+          "draws": 1,
+          "triangles": 4504
+        },
+        {
+          "name": "forward-command-console/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "galley-coffee-status/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "tactical-ship-model/tactical-ship-visual/Mesh",
+          "draws": 1,
+          "triangles": 419751
+        },
+        {
+          "name": "tactical-ship-model/tactical-ship-interaction-proxy",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/static-pressure-panels",
+          "draws": 1,
+          "triangles": 12
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/Mesh",
+          "draws": 1,
+          "triangles": 32
+        },
+        {
+          "name": "cds-desk-radio/radio-previous/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-previous/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-play/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-play/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-next/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-next/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-quieter/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-quieter/Mesh",
+          "draws": 1,
+          "triangles": 2
+        },
+        {
+          "name": "cds-desk-radio/radio-louder/Mesh",
+          "draws": 1,
+          "triangles": 716
+        },
+        {
+          "name": "cds-desk-radio/radio-louder/Mesh",
+          "draws": 1,
+          "triangles": 2
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

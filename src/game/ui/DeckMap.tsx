@@ -45,6 +45,17 @@ const locations: Record<ObjectiveId, readonly [number, number]> = {
   uplink: [COMMUNICATIONS_POSITION[0], COMMUNICATIONS_POSITION[2]],
   dossier: [PERSONAL_POSITION[0], PERSONAL_POSITION[2]],
 }
+// Place labels outside the plan so the marker never covers the station name.
+const labels = [
+  ['ARCHIVE', locations.archives, 'left', 58],
+  ['COMMS', locations.uplink, 'right', 58],
+  ['TABLE', locations.tactical, 'left', 126],
+  ['PERSONAL', locations.dossier, 'right', 142],
+  ['COFFEE', [COFFEE_POSITION[0], COFFEE_POSITION[2]], 'right', 212],
+  ['PASSAGE', [0, 8.2], 'left', 310],
+  ['CREW', locations.crew, 'right', 390],
+  ['ARRIVAL', [0, 13.7], 'left', 424],
+] as const
 const scale = 18
 const x = (v: number) => 200 + v * scale,
   z = (v: number) => 170 + v * scale
@@ -57,14 +68,14 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
   const point = locations[selected]
   return (
     <svg
-      viewBox="0 0 400 550"
+      viewBox="-140 0 680 550"
       role="img"
       aria-label="CRUZ DEL SUR current deck map: faceted bridge, glass passage, Crew Access in the docking arrival room, docking hatch and PAMPA-07 arrival."
     >
       <path
         d={bridgePath(BRIDGE_OUTLINE) + ' Z'}
-        fill="#102c3b"
-        stroke="#6dabbf"
+        fill="#063337"
+        stroke="#81d5cf"
         strokeWidth="3"
       />
       <rect
@@ -72,25 +83,25 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         y={z(5.1)}
         width={2.8 * scale}
         height={6.1 * scale}
-        fill="#102c3b"
-        stroke="#9ce8ff"
+        fill="#063337"
+        stroke="#ccfffe"
       />
-      <path d={path(arrivalOutline) + ' Z'} fill="#102c3b" stroke="#6dabbf" />
+      <path d={path(arrivalOutline) + ' Z'} fill="#063337" stroke="#81d5cf" />
       <rect
         x={x(-1.5)}
         y={z(TRANSITION_START)}
         width={3 * scale}
         height={(TRANSITION_END - TRANSITION_START) * scale}
-        fill="#26343c"
-        stroke="#6dabbf"
+        fill="#142c2b"
+        stroke="#81d5cf"
       />
       {BOW_EDGES.map((edge, i) => (
-        <path key={i} d={bridgePath(edge)} stroke="#9ce8ff" strokeWidth="5" />
+        <path key={i} d={bridgePath(edge)} stroke="#ccfffe" strokeWidth="5" />
       ))}
       <path
         d={bridgePath(CONSOLE_PATH)}
         fill="none"
-        stroke="#3eacc4"
+        stroke="#21b7bb"
         strokeWidth={1.05 * scale}
       />
       <rect
@@ -99,7 +110,7 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         width={2.1 * scale}
         height={2.7 * scale}
         rx="8"
-        fill="#234554"
+        fill="#072124"
         stroke="#8bb0c2"
       />
       {(['computer', 'communications'] as const).map((kind) => {
@@ -121,7 +132,7 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         y={z(PERSONAL_POSITION[2] - 0.9)}
         width={0.8 * scale}
         height={1.8 * scale}
-        fill="#3eacc4"
+        fill="#21b7bb"
       />
       <rect
         x={x(COFFEE_POSITION[0] - 0.6)}
@@ -153,47 +164,50 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         stroke="#b4e9f4"
         strokeWidth="5"
       />
+      <path
+        transform={`translate(${x(point[0])} ${z(point[1])})`}
+        d="M0 -11 10 0 0 11 -10 0 Z"
+        fill="#ffb347"
+        stroke="#39200b"
+        strokeWidth="3"
+      />
       <circle
         cx={x(point[0])}
         cy={z(point[1])}
         r="18"
         fill="none"
-        stroke="#8ff4ff"
+        stroke="#ffb347"
         strokeWidth="3"
         strokeDasharray="4 5"
       />
-      <g fill="#d8eff6" fontSize="13" textAnchor="middle">
-        <text x={x(-2.4)} y={z(-4.9 + BRIDGE_OFFSET_Z)}>
-          ARCHIVE
-        </text>
-        <text x={x(2.4)} y={z(-2.8 + BRIDGE_OFFSET_Z)}>
-          COMMS
-        </text>
-        <text x={x(0)} y={z(0.5)}>
-          TABLE
-        </text>
-        <text x={x(-3.8)} y={z(4.6)}>
-          COFFEE
-        </text>
-        <text x={x(3.4)} y={z(4.6)}>
-          PERSONAL
-        </text>
-        <text x="200" y={z(8.2)}>
-          PASSAGE
-        </text>
-        <text x="200" y={z(13.7)}>
-          ARRIVAL
-        </text>
-        <text
-          x={x(CREW_ACCESS_POSITION[0] + 1.1)}
-          y={z(CREW_ACCESS_POSITION[2] + 0.4)}
-        >
-          CREW
-        </text>
+      <g fill="#d8eff6" fontSize="21" textAnchor="middle">
+        {labels.map(([name, location, side, top]) => {
+          const left = side === 'left'
+          const end = left ? 43 : 357
+          const active = location === point
+          return (
+            <g key={name}>
+              <path
+                d={`M${x(location[0])} ${z(location[1])} L${left ? 79 : 321} ${top} H${end}`}
+                fill="none"
+                stroke={active ? '#ffb347' : '#5aa6a5'}
+                strokeWidth="2"
+              />
+              <text
+                x={end + (left ? -9 : 9)}
+                y={top + 7}
+                textAnchor={left ? 'end' : 'start'}
+                fill={active ? '#ffbd56' : '#d8eff6'}
+              >
+                {name}
+              </text>
+            </g>
+          )
+        })}
         <text x="200" y={z(ENTRY_DOCKING_DEPTH + 1.2)}>
           PAMPA-07
         </text>
-        <text x="200" y="12">
+        <text x="200" y="18">
           BOW
         </text>
       </g>

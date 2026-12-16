@@ -506,6 +506,10 @@ test('reduced motion completes without sound and preserves the welcome subtitles
 }) => {
   const errors = watchErrors(page)
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  // Motion and sound are independent preferences. A fresh profile enables voice.
+  await page.addInitScript(() => {
+    localStorage.setItem('cruz-del-sur:preferences:sound', 'false')
+  })
   await observeIntro(page)
   await page.goto('/')
   await expect(page.getByLabel('Game controls')).toBeVisible({
@@ -515,6 +519,7 @@ test('reduced motion completes without sound and preserves the welcome subtitles
   const subtitle = page.getByRole('status', { name: 'Station assistant' })
   await expect(subtitle).toHaveAttribute('data-dialogue-event', 'arrival')
   await expect(subtitle).toHaveAttribute('data-speaking', 'false')
+  await expect(page.getByLabel('Audio status')).toContainText('Audio muted')
   const observed = await page.evaluate(
     () => (window as unknown as ObservedWindow).__dockingObservation,
   )

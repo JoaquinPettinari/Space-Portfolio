@@ -22,7 +22,7 @@ import {
   TACTICAL_MODEL_TILT,
 } from './tacticalDisplayLayout'
 
-/** The lossless offline miniature shares cached geometry and owns its materials. */
+/** The zero-error offline miniature shares cached geometry and owns its materials. */
 export function TacticalStation({
   active,
   paused,

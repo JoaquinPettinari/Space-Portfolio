@@ -82,6 +82,17 @@ test('repairs three cables with real drag input before communications unlocks', 
   await dragCable(page, 'sync')
   await expect(panel.getByText('ONLINE', { exact: true })).toBeVisible()
   await page.screenshot({ path: info.outputPath('relay-connected.png') })
+  const originalViewport = page.viewportSize()!
+  await page.setViewportSize({ width: 800, height: 600 })
+  await expect(
+    panel.getByRole('button', { name: 'Leave terminal' }),
+  ).toBeInViewport()
+  const assistanceBounds = await panel.boundingBox()
+  expect(assistanceBounds).not.toBeNull()
+  expect(assistanceBounds!.x).toBeGreaterThanOrEqual(0)
+  expect(assistanceBounds!.x + assistanceBounds!.width).toBeLessThanOrEqual(800)
+  await page.screenshot({ path: info.outputPath('relay-compact.png') })
+  await page.setViewportSize(originalViewport)
   await panel.getByRole('button', { name: 'Leave terminal' }).click()
   await forwardStation(page, 1)
   await page.keyboard.press('e')

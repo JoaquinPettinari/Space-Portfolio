@@ -1,0 +1,143 @@
+{
+  "renderer": "WebKit WebGL",
+  "views": [
+    {
+      "view": 0,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0.00003950617283950617,
+      "before": {
+        "submissionMedianMs": 0.20000004768371582,
+        "gpuMedianMs": 1.228245,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.20000004768371582,
+        "gpuMedianMs": 0.70308,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    },
+    {
+      "view": 1,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0,
+      "before": {
+        "submissionMedianMs": 0.19999992847442627,
+        "gpuMedianMs": 1.236411,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.19999992847442627,
+        "gpuMedianMs": 0.737913,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    },
+    {
+      "view": 2,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0.000001234567901234568,
+      "before": {
+        "submissionMedianMs": 0.19999992847442627,
+        "gpuMedianMs": 1.402161,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 0.735997,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    },
+    {
+      "view": 3,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0,
+      "before": {
+        "submissionMedianMs": 0.19999992847442627,
+        "gpuMedianMs": 1.244578,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 0.688247,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    },
+    {
+      "view": 4,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0.00002345679012345679,
+      "before": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 1.171245,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 0.75558,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    },
+    {
+      "view": 5,
+      "changedPixelRatio": 0,
+      "meanChannelError": 0.000022222222222222223,
+      "before": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 1.201328,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 482752,
+        "lines": 10790,
+        "calls": 2
+      },
+      "after": {
+        "submissionMedianMs": 0.10000002384185791,
+        "gpuMedianMs": 0.749163,
+        "gpuSamples": 3,
+        "gpuSupported": true,
+        "triangles": 419751,
+        "lines": 10790,
+        "calls": 2
+      }
+    }
+  ]
+}

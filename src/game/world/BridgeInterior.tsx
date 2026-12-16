@@ -25,27 +25,40 @@ const backPanels = trimTransitionBackPanels([
 /** Static Blender architecture. Screen hit targets and physics remain independent. */
 export function BridgeInterior() {
   const { scene } = useGLTF('/models/cruz-del-sur-clean-bridge-relay-ready.glb')
-  const { root, warmMaterials } = useMemo(() => {
+  const { root, finishes } = useMemo(() => {
     const root = scene.clone(true)
-    const warmMaterials = new Map<MeshStandardMaterial, MeshStandardMaterial>()
+    // The replacement deck keeps the cutouts for the original grille slats.
+    root
+      .getObjectByName(
+        'REFINED_bridge_static_CDS_DETAIL_Graphite_deck_-_restrained_foot_traffic',
+      )
+      ?.removeFromParent()
+    const finishes = new Map<MeshStandardMaterial, MeshStandardMaterial>()
     root.traverse((object) => {
       if (!(object instanceof Mesh)) return
       const originals = Array.isArray(object.material)
         ? object.material
         : [object.material]
       const updated = originals.map((material) => {
-        if (!isWarmPractical(material)) return material
-        let warm = warmMaterials.get(material)
-        if (!warm) {
-          warm = material.clone()
-          warmPractical(warm)
-          warmMaterials.set(material, warm)
+        if (!(material instanceof MeshStandardMaterial)) return material
+        const lamp = isWarmPractical(material)
+        const metal = material.name.startsWith('BRIDGE V15 Metal.')
+        const graphite = material.name.startsWith('BRIDGE V15 Graphite.')
+        if (!lamp && !metal && !graphite) return material
+        let finish = finishes.get(material)
+        if (!finish) {
+          finish = material.clone()
+          if (lamp) warmPractical(finish)
+          else {
+            finish.emissive.set(metal ? '#292723' : '#14191f')
+          }
+          finishes.set(material, finish)
         }
-        return warm
+        return finish
       })
       object.material = Array.isArray(object.material) ? updated : updated[0]
     })
-    return { root, warmMaterials }
+    return { root, finishes }
   }, [scene])
   useLayoutEffect(() => {
     const meshes: Mesh[] = []
@@ -60,8 +73,8 @@ export function BridgeInterior() {
     return () => dispose.forEach((cleanup) => cleanup())
   }, [root])
   useEffect(
-    () => () => warmMaterials.forEach((material) => material.dispose()),
-    [warmMaterials],
+    () => () => finishes.forEach((material) => material.dispose()),
+    [finishes],
   )
   return (
     <>

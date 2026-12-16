@@ -1,7 +1,7 @@
 .personal-desktop {
   min-height: 320px;
   padding: 8px;
-  background: linear-gradient(135deg, #112e44, #0a1827);
+  background: linear-gradient(135deg, #063939, #021315);
   line-height: 1.55;
 }
 .personal-desktop-icons {
@@ -16,7 +16,7 @@
 }
 .personal-desktop button {
   border: 1px solid #7597af;
-  background: #18384b;
+  background: #073335;
   padding: 8px 12px;
   cursor: pointer;
   font: inherit;
@@ -38,7 +38,7 @@
 }
 .personal-desktop-icons button[aria-pressed='true'] {
   border-color: #bef6ff;
-  background: #285267;
+  background: #135651;
 }
 .personal-desktop-icons span {
   font-family: monospace;
@@ -52,7 +52,7 @@
 }
 .personal-desktop-window {
   border: 1px solid #8fb3c9;
-  background: #091c2b;
+  background: #021719;
   padding: 16px;
 }
 .personal-desktop-window header {
@@ -112,7 +112,7 @@
   min-width: 0;
   flex: 1 1 180px;
   border: 1px solid #86bad1;
-  background: #05131f;
+  background: #001011;
   color: #c4f3ff;
   padding: 12px;
   font: inherit;
@@ -127,7 +127,7 @@
 /* Personal monitor: crew card and applications, then a single active window. */
 .personal-terminal .desktop {
   background:
-    linear-gradient(90deg, #03131bf2 0%, #031923c9 65%, #03192330),
+    linear-gradient(90deg, #010d0ef2 0%, #011516c9 65%, #01151630),
     url('/textures/cruz-del-sur/orbital-vista.webp') center / cover;
   color: var(--terminal-text);
 }
@@ -159,8 +159,8 @@
   border-radius: 20px 3px 20px 3px;
   background:
     linear-gradient(135deg, #2f74832c 0 31%, transparent 31% 100%),
-    radial-gradient(ellipse at top right, #15526699, transparent 65%),
-    linear-gradient(145deg, #082a37e8, #02141eef);
+    radial-gradient(ellipse at top right, #0c5a5699, transparent 65%),
+    linear-gradient(145deg, #042b2de8, #011113ef);
   box-shadow:
     inset 0 1px 0 #9fefff28,
     inset 0 -2px 0 #0ed0df2b;
@@ -217,8 +217,8 @@
   border-radius: 18px 3px 18px 3px;
   background:
     linear-gradient(137deg, #32748433 0 55%, #051c2680 55% 100%),
-    radial-gradient(ellipse at 100% 0, #14576b8c, transparent 75%),
-    linear-gradient(145deg, #062431ec, #01121be8);
+    radial-gradient(ellipse at 100% 0, #07635e8c, transparent 75%),
+    linear-gradient(145deg, #032728ec, #010f11e8);
   color: #eaf9ff;
   box-shadow:
     inset 0 1px 0 #9fefff25,
@@ -233,12 +233,12 @@
   position: absolute;
   right: 19px;
   bottom: 23px;
-  color: #71eeff;
+  color: var(--terminal-accent);
 }
 .personal-terminal .personal-desktop-icons button:hover,
 .personal-terminal .personal-desktop-icons button[aria-pressed='true'] {
   border-color: var(--terminal-accent);
-  background: linear-gradient(135deg, #14566b, #042532);
+  background: linear-gradient(135deg, #09645c, #012827);
   box-shadow: inset 0 0 0 1px #42e8f54d;
 }
 .personal-terminal .personal-desktop .personal-desktop-help {
@@ -284,7 +284,7 @@
   border-color: var(--terminal-border);
   border-radius: 10px 3px;
   padding: 12px;
-  background: linear-gradient(135deg, #082b38f5, #02131df5);
+  background: linear-gradient(135deg, #05282af5, #011215f5);
 }
 .personal-terminal .personal-desktop-window header {
   position: sticky;

@@ -1,5 +1,9 @@
 import { BadgeCheck, CreditCard, LoaderCircle } from 'lucide-react'
 import { education, profile } from '../../data/portfolio'
+import {
+  IDENTIFICATION_SCAN_TIME,
+  WITHDRAWAL_START,
+} from '../world/identification'
 import './CrewIdentity.css'
 
 /** Factual identity; the existing reader owns verification and access. */
@@ -13,12 +17,34 @@ export function CrewIdentity({
   const master = education.find((item) => item.title.includes('Master'))
   return (
     <div className="crew-identity">
-      <div className="crew-reader-display" aria-hidden="true">
+      <div
+        className="crew-reader-display"
+        data-verified={verified}
+        aria-hidden="true"
+      >
         <span>IDENTIFICATION</span>
         <div className="crew-card-symbol">
-          <CreditCard size={100} strokeWidth={1} />
+          {verified ? (
+            <BadgeCheck size={100} strokeWidth={1} />
+          ) : (
+            <CreditCard size={100} strokeWidth={1} />
+          )}
+          {scanning && !verified && (
+            <span
+              className="crew-reader-beam"
+              style={{
+                animationDuration: `${WITHDRAWAL_START - IDENTIFICATION_SCAN_TIME}s`,
+              }}
+            />
+          )}
         </div>
-        <strong>{verified ? 'CARD VERIFIED' : 'SCAN CREW CARD'}</strong>
+        <strong>
+          {verified
+            ? 'CARD VERIFIED'
+            : scanning
+              ? 'READING CARD'
+              : 'SCAN CREW CARD'}
+        </strong>
         <small>CRUZ DEL SUR · CDS-01</small>
       </div>
       <div className="crew-identity-record">
@@ -51,17 +77,12 @@ export function CrewIdentity({
             </>
           ) : (
             <div className="crew-scan-copy">
-              {scanning ? (
-                <LoaderCircle
-                  className="crew-loading-spinner"
-                  size={40}
-                  aria-hidden="true"
-                />
-              ) : (
-                <CreditCard size={40} aria-hidden="true" />
-              )}
               <h2>Crew verification</h2>
-              <p>Presenting personnel card to the access reader.</p>
+              <p>
+                {scanning
+                  ? 'Checking the crew manifest.'
+                  : 'Presenting personnel card to the access reader.'}
+              </p>
             </div>
           )}
         </div>

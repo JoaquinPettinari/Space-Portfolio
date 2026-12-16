@@ -219,6 +219,7 @@ export function GameHud({
       {!ready && <Loading />}
       {!showMouseHint && (
         <div
+          data-mode={mode}
           className={
             mode === 'walking'
               ? 'subtitle-overlay'

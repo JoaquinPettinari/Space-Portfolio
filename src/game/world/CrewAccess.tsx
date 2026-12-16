@@ -8,11 +8,10 @@ import { CrewStandbyScreen } from './CrewStandbyScreen'
 import { useHandInteraction } from './useHandInteraction'
 import {
   advanceIdentification,
+  cardClipTime,
   identificationReach,
   IDENTIFICATION_DURATION,
   IDENTIFICATION_SCAN_TIME,
-  IDENTIFICATION_CONTACT_TIME,
-  CARD_GESTURE_DURATION,
   CARD_READER_SURFACE_Z,
 } from './identification'
 
@@ -20,6 +19,8 @@ import {
   CREW_ACCESS_POSITION,
   CREW_ACCESS_ROTATION,
 } from '../interaction/station'
+
+const READER_Y = -0.48
 
 /** Reader and animation share this terminal's local coordinate system. */
 export function CrewAccess({
@@ -52,10 +53,12 @@ export function CrewAccess({
           <CrewStandbyScreen verified={verified} scanning={scanning} />
           <mesh
             name="crew-reader-contact-surface"
-            position={[0, -0.48, CARD_READER_SURFACE_Z]}
+            position={[0, READER_Y, CARD_READER_SURFACE_Z]}
           >
             <planeGeometry args={[0.3, 0.045]} />
-            <meshBasicMaterial color={verified ? '#83e5b4' : '#e4ba74'} />
+            <meshBasicMaterial
+              color={verified ? '#83e5b4' : scanning ? '#54eaff' : '#e4ba74'}
+            />
           </mesh>
         </group>
       </RigidBody>
@@ -96,20 +99,22 @@ function ReaderGesture({
       return
     elapsed.current = advanceIdentification(elapsed.current, delta, false)
     const reach = reduced.current ? 1 : identificationReach(elapsed.current)
+    // Rotate the glove and card together around the contact point. The extra
+    // drop keeps the wrist outside the frame when the gesture mounts/unmounts.
+    const away = 1 - reach
+    hand.current.position.set(
+      0.085 * away,
+      READER_Y - 0.22 * away,
+      CARD_READER_SURFACE_Z,
+    )
+    hand.current.rotation.z = -0.24 * away
+    // Reapply the contact pose even if the mixer was reset between frames.
+    model.sample('card_present', cardClipTime(elapsed.current, reduced.current))
     if (import.meta.env.DEV) {
       hand.current.userData.identificationElapsed = elapsed.current
       hand.current.userData.identificationReach = reach
       hand.current.userData.identificationActionCommitted = contacted.current
     }
-    model.sample(
-      'card_present',
-      reduced.current
-        ? Math.max(
-            IDENTIFICATION_CONTACT_TIME,
-            Math.min(CARD_GESTURE_DURATION, elapsed.current),
-          )
-        : elapsed.current,
-    )
     // The card is already flush with the reader before scanning changes the UI.
     if (!contacted.current && elapsed.current >= IDENTIFICATION_SCAN_TIME) {
       contacted.current = true
@@ -126,7 +131,7 @@ function ReaderGesture({
     <group
       ref={hand}
       name="crew-reader-gesture"
-      position={[0, -0.48, CARD_READER_SURFACE_Z]}
+      position={[0, READER_Y, CARD_READER_SURFACE_Z]}
     >
       <primitive object={model.scene} dispose={null} />
     </group>

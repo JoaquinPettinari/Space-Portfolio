@@ -1,3 +1,4 @@
+import { Loading } from '../ui/Loading'
 import type { DockingIntroController } from './useDockingIntro'
 import './DockingOverlay.css'
 
@@ -77,9 +78,10 @@ export function DockingOverlay({ intro }: { intro: DockingIntroController }) {
         aria-hidden="true"
       />
       {status && (
-        <p className="docking-intro__status" role="status">
-          {status}
-        </p>
+        <Loading
+          status={status}
+          stage={phase === 'waiting-interior' ? intro.preparation : undefined}
+        />
       )}
       {phase === 'failed' ? (
         <div className="docking-intro__actions" role="alert">

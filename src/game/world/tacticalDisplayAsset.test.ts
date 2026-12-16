@@ -13,6 +13,7 @@ import {
 import { UNIFIED_ENVELOPE_ASSET } from './unifiedShipAssets'
 import { readTacticalShipModel } from './tacticalShipModel'
 import { loadTacticalSource } from '../../../scripts/assets/tacticalSources'
+import { optimizeTacticalSurface } from '../../../scripts/assets/optimizeTacticalSurface'
 
 function attributeBytes(attribute: BufferAttribute) {
   return Buffer.from(
@@ -22,7 +23,7 @@ function attributeBytes(attribute: BufferAttribute) {
   )
 }
 
-it('retains every projected triangle and edge byte-for-byte from the current ship sources', async () => {
+it('exports the zero-error surface and retains every contour from the current ship sources', async () => {
   const paths = [
     UNIFIED_ENVELOPE_ASSET,
     CABIN_MASTER_ASSET,
@@ -36,6 +37,7 @@ it('retains every projected triangle and edge byte-for-byte from the current shi
   const expected = createTacticalShipModel(
     assembleCurrentShip(sources[0].scene, sources[1].scene, sources[2].scene),
   )
+  const optimized = await optimizeTacticalSurface(expected.surface)
   try {
     const bytes = readFileSync(
       new URL(
@@ -61,7 +63,7 @@ it('retains every projected triangle and edge byte-for-byte from the current shi
     if (!(surface instanceof Mesh) || !(edges instanceof LineSegments))
       throw new Error('Missing tactical geometry')
     for (const [actual, original] of [
-      [surface.geometry, expected.surface],
+      [surface.geometry, optimized],
       [edges.geometry, expected.edges],
     ]) {
       expect(
@@ -74,7 +76,7 @@ it('retains every projected triangle and edge byte-for-byte from the current shi
     }
     expect(
       attributeBytes(surface.geometry.getIndex()!).equals(
-        attributeBytes(expected.surface.getIndex()!),
+        attributeBytes(optimized.getIndex()!),
       ),
     ).toBe(true)
     expect(parsed.userData.sourceHashes).toEqual(
@@ -85,10 +87,19 @@ it('retains every projected triangle and edge byte-for-byte from the current shi
     expect(runtime.surface).toBe(surface.geometry)
     expect(runtime.edges).toBe(edges.geometry)
     expect(runtime.size.toArray()).toEqual(expected.size.toArray())
-    expect(parsed.userData.triangleCount).toBe(expected.triangleCount)
+    expect(parsed.userData.sourceTriangleCount).toBe(expected.triangleCount)
+    expect(parsed.userData.triangleCount).toBe(optimized.index!.count / 3)
+    expect(parsed.userData.triangleCount).toBeLessThan(
+      expected.triangleCount * 0.9,
+    )
+    expect(parsed.userData.vertexCount).toBeLessThan(
+      expected.surface.getAttribute('position').count * 0.3,
+    )
+    expect(parsed.userData.simplificationError).toBe(0)
     expect(parsed.userData.edgeSegments).toBe(expected.edgeSegments)
     expect(parsed.scene.children).toHaveLength(2)
   } finally {
+    optimized.dispose()
     expected.dispose()
   }
 }, 120_000)

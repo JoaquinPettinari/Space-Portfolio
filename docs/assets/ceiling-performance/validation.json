@@ -1,0 +1,98 @@
+{
+  "sourceSha256": "a4c54c398c7d8ad35d1be0265e4bb22a36df0d219602f375cfdd777a3a73e49a",
+  "candidateSha256": "d54d89c9de2acbc1f1a1f3bebdf2813e886ebf5169a5c121baf426127ce04f76",
+  "binaryChunkUnchanged": true,
+  "weldAuditToleranceMeters": 1e-06,
+  "geometryChanged": false,
+  "lightsChanged": false,
+  "meshes": [
+    {
+      "name": "APPROVED_CEILING_0",
+      "triangles": 8140,
+      "closedComponents": 45,
+      "badEdges": 0,
+      "minimumSignedVolume": 0.002815336472374715,
+      "eligible": true
+    },
+    {
+      "name": "APPROVED_CEILING_1",
+      "triangles": 3008,
+      "closedComponents": 16,
+      "badEdges": 0,
+      "minimumSignedVolume": 0.002144805049242009,
+      "eligible": true
+    },
+    {
+      "name": "APPROVED_CEILING_2",
+      "triangles": 2368,
+      "closedComponents": 16,
+      "badEdges": 0,
+      "minimumSignedVolume": 0.00945697771579096,
+      "eligible": true
+    },
+    {
+      "name": "APPROVED_CEILING_3",
+      "triangles": 12376,
+      "closedComponents": 82,
+      "badEdges": 0,
+      "minimumSignedVolume": 1.9773493760468406e-06,
+      "eligible": true
+    },
+    {
+      "name": "APPROVED_CEILING_4",
+      "triangles": 5264,
+      "closedComponents": 28,
+      "badEdges": 0,
+      "minimumSignedVolume": 0.00041563631618537426,
+      "eligible": true
+    },
+    {
+      "name": "APPROVED_CEILING_5",
+      "triangles": 3008,
+      "closedComponents": 16,
+      "badEdges": 0,
+      "minimumSignedVolume": -0.00012613693081979976,
+      "eligible": false
+    },
+    {
+      "name": "APPROVED_CEILING_6",
+      "triangles": 3204,
+      "closedComponents": 23,
+      "badEdges": 0,
+      "minimumSignedVolume": -0.0012331924009239689,
+      "eligible": false
+    },
+    {
+      "name": "APPROVED_CEILING_7",
+      "triangles": 10904,
+      "closedComponents": 50,
+      "badEdges": 0,
+      "minimumSignedVolume": -0.3267455429130805,
+      "eligible": false
+    },
+    {
+      "name": "APPROVED_CEILING_8",
+      "triangles": 19992,
+      "closedComponents": 122,
+      "badEdges": 0,
+      "minimumSignedVolume": -0.002964527098187047,
+      "eligible": false
+    },
+    {
+      "name": "APPROVED_CEILING_9",
+      "triangles": 22788,
+      "closedComponents": 215,
+      "badEdges": 0,
+      "minimumSignedVolume": -0.007003416322102597,
+      "eligible": false
+    },
+    {
+      "name": "APPROVED_CEILING_10",
+      "triangles": 192,
+      "closedComponents": 16,
+      "badEdges": 0,
+      "minimumSignedVolume": 0.015228844563049886,
+      "eligible": true
+    }
+  ]
+}

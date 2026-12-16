@@ -31,6 +31,9 @@ export const regressionSpecs = [
 
 /** Historical visual/asset reviews, timing captures and profiling, not gameplay regression. */
 export const auditSpecs = [
+  'ceiling-culling.spec.ts',
+  'table-room-performance.spec.ts',
+  'tactical-performance.spec.ts',
   'vertex-area-timing.spec.ts',
   'vertex-area-invalidation.spec.ts',
   'cabin-material-parity.spec.ts',

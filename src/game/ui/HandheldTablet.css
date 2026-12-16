@@ -2,17 +2,17 @@
   width: 842px;
   height: 500px;
   box-sizing: border-box;
-  padding: 18px 22px;
-  color: #d6e8ee;
+  padding: 12px 19px 9px;
+  color: #efffff;
   overflow: hidden;
-  border: 2px solid #354f5e;
+  border: 2px solid #327a7a;
   border-radius: 12px;
   background:
-    radial-gradient(ellipse at 90% 0%, #17435788, transparent 62%),
-    linear-gradient(130deg, #102a39, #071b28 55%, #06131e);
+    radial-gradient(ellipse at 90% 0%, #09676155, transparent 62%),
+    linear-gradient(130deg, #04191c, #001116 55%, #020c10);
   box-shadow:
-    inset 0 0 0 4px #08131b,
-    inset 0 1px 25px #14445b44;
+    inset 0 0 0 4px #020a0b,
+    inset 0 1px 25px #0bd7ce22;
   font:
     16px 'Rajdhani',
     sans-serif;
@@ -22,17 +22,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #3c697b;
-  color: #e1edf0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1c8888;
+  color: #ffffff;
 }
 .held-tablet-display header > strong {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 23px;
   letter-spacing: 1px;
 }
 .held-tablet-display header strong span {
-  color: #8eb9c9;
-  margin-left: 13px;
+  color: #ceeeee;
+  padding-left: 16px;
+  border-left: 1px solid #398481;
+  margin-left: 8px;
   font-size: 14px;
   letter-spacing: 2px;
 }
@@ -40,41 +45,52 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #b4e2e7;
+  color: #65f9e9;
 }
 .held-tablet-summary {
   display: flex;
   justify-content: space-between;
   padding: 10px 2px 5px;
-  color: #7199ad;
+  color: #9ac8c7;
   letter-spacing: 2px;
   font:
     12px 'Share Tech Mono',
     monospace;
 }
 .held-tablet-summary strong {
-  color: #8fd7df;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cbfbf6;
 }
 .held-tablet-display > p {
-  margin: 0 0 12px;
-  padding: 8px 11px;
-  border-left: 3px solid #42e8f5;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #244054aa, #102b3a66);
-  color: #b5f4f6;
-  font-size: 17px;
+  margin: 0 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border: 1px solid #ec9a3c;
+  border-left: 4px solid #ffad40;
+  border-radius: 10px 3px;
+  background:
+    linear-gradient(95deg, #311f13 1%, #261f19 43%, #10182042 90%),
+    url('/images/cruz-orbit.jpg') right 45% / 48% auto no-repeat;
+  color: #fff8ec;
+  font-size: 19px;
+  line-height: 1.1;
+  text-shadow: 0 1px 3px black;
 }
 .held-tablet-layout {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
   gap: 14px;
-  height: 326px;
+  height: 328px;
 }
 .held-tablet-tasks,
 .held-tablet-map {
-  border: 1px solid #305065;
+  border: 1px solid #237d7e;
   border-radius: 7px;
-  background: linear-gradient(130deg, #12314477, #081a28bb);
+  background: linear-gradient(130deg, #08404477, #020c0fbb);
   overflow: hidden;
 }
 .held-tablet-section-label {
@@ -82,15 +98,15 @@
   align-items: center;
   gap: 8px;
   padding: 9px 11px;
-  border-bottom: 1px solid #284e63;
-  color: #b2d6e5;
+  border-bottom: 1px solid #225b60;
+  color: #f1ffff;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 2px;
 }
 .held-tablet-section-label > span {
   margin-left: auto;
-  color: #547f96;
+  color: #8cc8c7;
   letter-spacing: 1px;
   font-size: 10px;
 }
@@ -111,14 +127,17 @@
   min-height: 0;
   margin: 0;
   padding: 5px 8px;
-  border: 1px solid #2b4f63;
+  border: 1px solid #1c5155;
   border-radius: 5px;
-  background: linear-gradient(110deg, #133448aa, #0c2534aa);
+  background: linear-gradient(110deg, #063035aa, #021418aa);
 }
 .held-tablet-display li[data-current='true'] {
-  border-color: #5190a6;
-  background: linear-gradient(110deg, #17475a, #113143);
-  box-shadow: inset 2px 0 #81d1df;
+  border-color: #23f9ef;
+  background: linear-gradient(110deg, #075456, #02272e);
+  box-shadow:
+    inset 2px 0 #22fff3,
+    inset 0 0 14px #11efe522,
+    0 0 7px #00e7e333;
 }
 .held-task-check {
   display: grid;
@@ -126,15 +145,15 @@
   flex-shrink: 0;
   width: 22px;
   height: 25px;
-  border: 1px solid #528295;
+  border: 1px solid #367c80;
   border-radius: 3px;
-  color: #a4d8e4;
+  color: #cbfafa;
   font-size: 13px;
 }
 .held-tablet-display li strong {
   display: block;
-  color: #d4e3eb;
-  font-size: 17px;
+  color: #f2ffff;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -142,27 +161,27 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 4px;
-  color: #76a0b4;
-  font-size: 12px;
+  margin-top: 2px;
+  color: #a0c9ca;
+  font-size: 13px;
   letter-spacing: 0.1px;
 }
 .held-tablet-display li[data-complete='true'] strong {
-  color: #7196a3;
+  color: #91acaa;
   text-decoration: line-through;
 }
 .held-tablet-display li[data-complete='true'] .held-task-check {
-  border-color: #4b8c80;
-  color: #89d2b4;
+  border-color: #159789;
+  color: #35fadd;
 }
 .held-tablet-map {
   position: relative;
   background-image:
-    linear-gradient(#25495d33 1px, transparent 1px),
-    linear-gradient(90deg, #25495d33 1px, transparent 1px);
+    linear-gradient(#29777833 1px, transparent 1px),
+    linear-gradient(90deg, #29777833 1px, transparent 1px);
   background-size: 18px 18px;
 }
-.held-tablet-map svg {
+.held-tablet-map > svg {
   display: block;
   width: 100%;
   height: 270px;
@@ -171,7 +190,7 @@
   position: absolute;
   bottom: 7px;
   left: 10px;
-  color: #85b9ca;
+  color: #b8dfdc;
   font-size: 9px;
   letter-spacing: 1px;
 }
@@ -180,19 +199,48 @@
   width: 6px;
   height: 6px;
   margin-right: 4px;
-  border: 1px solid #a4e6ef;
-  border-radius: 50%;
+  border: 1px solid #ffae43;
+  transform: rotate(45deg);
 }
 .held-tablet-display footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
-  color: #7595a7;
+  padding-top: 8px;
+  color: #9ebfc1;
   font-size: 12px;
   letter-spacing: 0.4px;
 }
 .held-tablet-display footer strong {
-  color: #b2d0d7;
+  color: #62f9eb;
   font-weight: 500;
+}
+.held-progress {
+  display: flex;
+  gap: 3px;
+  transform: skew(-18deg);
+}
+.held-progress i {
+  width: 16px;
+  height: 9px;
+  border: 1px solid #34777a;
+}
+.held-progress i[data-filled='true'] {
+  background: #30fbe1;
+  border-color: #30fbe1;
+  box-shadow: 0 0 6px #3dffe768;
+}
+.held-tablet-display > p svg {
+  color: #ffb44a;
+}
+.held-tablet-display li[data-current='true'] .held-task-check {
+  color: white;
+  border-color: #38e9df;
+}
+.held-tablet-map > svg text {
+  font-weight: 700;
+  font-size: 21px;
+  paint-order: stroke;
+  stroke: #001416;
+  stroke-width: 3px;
 }

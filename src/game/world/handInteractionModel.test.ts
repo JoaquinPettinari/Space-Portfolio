@@ -79,6 +79,19 @@ it('plays the exported rigs independently, preserves grips and reaches contact b
         if (object instanceof SkinnedMesh) skins.push(object)
       })
       expect(skins.length).toBeGreaterThan(0)
+      // The locking ring shares the wrist instrument's material. A missing
+      // ring leaves only the small instrument case in this primitive.
+      const cuffs = skins.filter(
+        (skin) =>
+          !Array.isArray(skin.material) &&
+          skin.material.name.startsWith('HAND / Brushed wrist alloy'),
+      )
+      expect(cuffs).toHaveLength(instance === tablet ? 2 : 1)
+      for (const cuff of cuffs) {
+        cuff.geometry.computeBoundingBox()
+        const size = cuff.geometry.boundingBox!.getSize(new Vector3())
+        expect(Math.max(size.x, size.y, size.z)).toBeGreaterThan(0.095)
+      }
       for (const skin of skins) {
         const original = source.scene.getObjectByName(skin.name)
         expect(original).toBeInstanceOf(SkinnedMesh)

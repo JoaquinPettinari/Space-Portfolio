@@ -61,6 +61,9 @@ async function moveMouseAndObserve(page: Page, x: number, y: number) {
     return { delivered, dispose: () => dispose() }
   })
   try {
+    // The cursor can already be at (x, y), especially after a terminal closes.
+    // Two distinct native positions guarantee an event without synthetic input.
+    await page.mouse.move(x + 1, y)
     await page.mouse.move(x, y)
     const delta = await observer.evaluate(async (value) => value.delivered)
     if (!delta)

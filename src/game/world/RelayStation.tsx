@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import {
@@ -23,6 +23,7 @@ import {
   relayPlugPosition,
   updateRelayCable,
   writeRelaySeatPosition,
+  writeRelayDragPosition,
 } from './relayCableGeometry'
 
 const colors = { power: '#e5ad39', signal: '#24cfdf', sync: '#46d38b' }
@@ -60,13 +61,24 @@ function PatchLead({
   const hit = useRef<Mesh>(null)
   const indicator = useRef<MeshBasicMaterial>(null)
   const socketHalo = useRef<Mesh>(null)
+  const plugHalo = useRef<Mesh>(null)
+  const plugIndicator = useRef<MeshBasicMaterial>(null)
   const reducedMotion = useReducedMotionRef()
   const interaction = useRef<{
     drag: { pointer: number; capture: CaptureTarget } | null
     pulse: number
     seating: number | null
     awaitingConnection: boolean
-  }>({ drag: null, pulse: 0, seating: null, awaitingConnection: false })
+    hovered: boolean
+    rejected: number
+  }>({
+    drag: null,
+    pulse: 0,
+    seating: null,
+    awaitingConnection: false,
+    hovered: false,
+    rejected: 0,
+  })
   const motion = useMemo(() => {
     const socket = relayPlugPosition(channel)
     const parked = relayPlugPosition(channel, true)
@@ -89,11 +101,13 @@ function PatchLead({
       plane: new Plane(new Vector3(0, 0, 1), -RELAY_DRAG_Z),
     }
   }, [channel])
-  const cancel = () => {
+  const cancel = useCallback(() => {
     const drag = interaction.current.drag
     interaction.current.drag = null
     interaction.current.seating = null
     interaction.current.awaitingConnection = false
+    interaction.current.hovered = false
+    interaction.current.rejected = 0
     if (drag) {
       try {
         drag.capture.releasePointerCapture(drag.pointer)
@@ -102,7 +116,7 @@ function PatchLead({
       }
     }
     motion.target.copy(connected ? motion.socket : motion.parked)
-  }
+  }, [connected, motion])
   useLayoutEffect(() => {
     motion.target.copy(connected ? motion.socket : motion.parked)
     if (connected) {
@@ -115,31 +129,17 @@ function PatchLead({
     // A previous connection effect's capture cleanup may have restored its old
     // parked target; reapply the current protocol state after that cleanup.
     motion.target.copy(connected ? motion.socket : motion.parked)
-    const cancelCapture = () => {
-      const drag = interaction.current.drag
-      interaction.current.drag = null
-      interaction.current.seating = null
-      interaction.current.awaitingConnection = false
-      if (drag) {
-        try {
-          drag.capture.releasePointerCapture(drag.pointer)
-        } catch {
-          /* Browser released it already. */
-        }
-      }
-      motion.target.copy(connected ? motion.socket : motion.parked)
-    }
     const onVisibility = () => {
-      if (document.hidden) cancelCapture()
+      if (document.hidden) cancel()
     }
-    window.addEventListener('blur', cancelCapture)
+    window.addEventListener('blur', cancel)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      cancelCapture()
-      window.removeEventListener('blur', cancelCapture)
+      cancel()
+      window.removeEventListener('blur', cancel)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [active, available, connected, motion])
+  }, [active, available, connected, motion, cancel])
   useEffect(() => () => motion.geometry.dispose(), [motion])
   useFrame((_, delta) => {
     if (interaction.current.seating !== null && active && available) {
@@ -175,16 +175,47 @@ function PatchLead({
       !!interaction.current.drag &&
       matchesRelaySocket(motion.target, motion.socket)
     const aligning = nearSocket || interaction.current.seating !== null
-    socketHalo.current?.scale.setScalar(aligning ? 1.18 : 1)
+    const guiding = interaction.current.drag !== null
+    const feedbackBlend = reducedMotion.current ? 1 : 1 - Math.exp(-delta * 18)
+    if (socketHalo.current) {
+      const currentScale = socketHalo.current.scale.x
+      socketHalo.current.scale.setScalar(
+        currentScale +
+          ((aligning ? 1.18 : guiding ? 1.08 : 1) - currentScale) *
+            feedbackBlend,
+      )
+    }
+    interaction.current.rejected = Math.max(
+      0,
+      interaction.current.rejected - delta,
+    )
+    if (plugHalo.current) {
+      plugHalo.current.position.copy(motion.position)
+      plugHalo.current.position.z -= 0.043
+      plugHalo.current.visible = active && available && !connected
+    }
+    if (plugIndicator.current) {
+      const rejected = interaction.current.rejected > 0
+      const highlighted =
+        interaction.current.hovered || interaction.current.drag !== null
+      plugIndicator.current.color.set(rejected ? '#ff786b' : '#c2fff0')
+      const opacity = rejected ? 0.95 : highlighted ? 0.75 : 0
+      plugIndicator.current.opacity +=
+        (opacity - plugIndicator.current.opacity) * feedbackBlend
+    }
     if (indicator.current) {
       indicator.current.color.set(
         connected ? '#67ffc1' : aligning ? '#c2fff0' : colors[channel],
       )
-      indicator.current.opacity = connected
+      const opacity = connected
         ? 0.8 + (reducedMotion.current ? 0 : interaction.current.pulse * 0.3)
         : aligning
           ? 0.9
-          : 0.3
+          : guiding
+            ? 0.65
+            : 0.3
+      indicator.current.opacity +=
+        (opacity - indicator.current.opacity) * feedbackBlend
     }
   })
   const intersectPanel = (event: ThreeEvent<PointerEvent>) => {
@@ -199,10 +230,11 @@ function PatchLead({
     if (interaction.current.drag?.pointer !== event.pointerId) return
     event.stopPropagation()
     if (intersectPanel(event)) {
-      motion.target.set(
-        Math.max(-2.95, Math.min(-2.49, motion.point.x + motion.gripOffset.x)),
-        Math.max(1.33, Math.min(1.79, motion.point.y + motion.gripOffset.y)),
-        RELAY_DRAG_Z - 0.025,
+      writeRelayDragPosition(
+        motion.target,
+        motion.point,
+        motion.gripOffset,
+        motion.anchor,
       )
     }
   }
@@ -234,6 +266,12 @@ function PatchLead({
         <mesh
           ref={hit}
           position={motion.position}
+          onPointerOver={() => {
+            interaction.current.hovered = true
+          }}
+          onPointerOut={() => {
+            interaction.current.hovered = false
+          }}
           onPointerDown={(event) => {
             if (
               event.button !== 0 ||
@@ -248,6 +286,7 @@ function PatchLead({
             motion.gripOffset.subVectors(motion.position, motion.point)
             capture.setPointerCapture(event.pointerId)
             interaction.current.drag = { pointer: event.pointerId, capture }
+            interaction.current.rejected = 0
             motion.target.copy(motion.position)
             motion.target.setZ(RELAY_DRAG_Z - 0.025)
           }}
@@ -260,6 +299,8 @@ function PatchLead({
             if (matches) {
               motion.seatStart.copy(motion.position)
               interaction.current.seating = 0
+            } else {
+              interaction.current.rejected = 0.5
             }
           }}
           onPointerCancel={cancel}
@@ -276,6 +317,17 @@ function PatchLead({
           />
         </mesh>
       )}
+      <mesh ref={plugHalo} visible={false} raycast={() => null}>
+        <ringGeometry args={[0.029, 0.033, 24]} />
+        <meshBasicMaterial
+          ref={plugIndicator}
+          transparent
+          opacity={0}
+          toneMapped={false}
+          depthWrite={false}
+          side={2}
+        />
+      </mesh>
     </>
   )
 }
@@ -283,19 +335,38 @@ function PatchLead({
 function RelayStatus({ connected }: { connected: readonly RelayChannel[] }) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 512
-    canvas.height = 64
+    canvas.width = 1024
+    canvas.height = 128
     const context = canvas.getContext('2d')
     if (context) {
       context.fillStyle = '#061218'
-      context.fillRect(0, 0, 512, 64)
-      context.font = 'bold 25px sans-serif'
+      context.fillRect(0, 0, 1024, 128)
+      context.font = 'bold 38px sans-serif'
       context.fillStyle = relayOnline(connected) ? '#6ceab2' : '#f48577'
       context.fillText(
         `${relayOnline(connected) ? 'ONLINE' : 'OFFLINE'}   ·   ${connected.length} / 3 CONNECTED`,
-        16,
-        42,
+        28,
+        49,
       )
+      context.fillStyle = '#294148'
+      context.fillRect(28, 65, 968, 1)
+      context.font = 'bold 24px sans-serif'
+      RELAY_CHANNELS.forEach((channel, index) => {
+        const x = 28 + index * 328
+        const complete = connected.includes(channel)
+        context.strokeStyle = complete ? '#6ceab2' : colors[channel]
+        context.lineWidth = 3
+        context.strokeRect(x, 83, 22, 22)
+        if (complete) {
+          context.beginPath()
+          context.moveTo(x + 4, 94)
+          context.lineTo(x + 9, 100)
+          context.lineTo(x + 18, 87)
+          context.stroke()
+        }
+        context.fillStyle = complete ? '#6ceab2' : '#a6bfc7'
+        context.fillText(channel.toUpperCase(), x + 34, 103)
+      })
     }
     const texture = new CanvasTexture(canvas)
     texture.colorSpace = SRGBColorSpace

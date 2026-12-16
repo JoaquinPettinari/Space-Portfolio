@@ -26,9 +26,9 @@ export function TransitionShelves() {
       </Bvh>
       <pointLight
         name="transition-ceiling-fill"
-        position={[0, 2.7, TRANSITION_CENTER]}
-        color="#ffdbac"
-        intensity={14 * power}
+        position={[0, 2.46, TRANSITION_CENTER]}
+        color="#ffc489"
+        intensity={15 * power}
         distance={4}
         decay={2}
       />

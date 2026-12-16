@@ -5,6 +5,7 @@ import { Canvas } from '@react-three/fiber'
 import { GameWorld } from './GameWorld'
 import { opaqueDepthOrder } from './rendering/opaqueDepthOrder'
 import { GameHud } from './ui/GameHud'
+import type { Preparation } from './ui/Loading'
 import { useStationControls } from './useStationControls'
 import { useProtocol } from './useProtocol'
 import { useCoffee } from './useCoffee'
@@ -34,6 +35,7 @@ export function Game({
   introRevealing = false,
   prepareInterior = true,
   onInteriorReady,
+  onPreparation,
 }: {
   suspended?: boolean
   onAccessiblePortfolio?: () => void
@@ -42,6 +44,7 @@ export function Game({
   introRevealing?: boolean
   prepareInterior?: boolean
   onInteriorReady?: (ready: boolean) => void
+  onPreparation?: (stage: Preparation) => void
 }) {
   const gameplaySuspended = suspended || !introComplete
   const protocolModel = useProtocol()
@@ -160,6 +163,7 @@ export function Game({
         onCreated={({ camera, gl }) => {
           camera.rotation.set(0, 0, 0)
           gl.setOpaqueSort(opaqueDepthOrder)
+          onPreparation?.('Cabin interior')
         }}
         camera={{
           position: [
@@ -195,6 +199,7 @@ export function Game({
         />
 
         <GameWorld
+          onPreparation={onPreparation}
           prepareInterior={prepareInterior}
           subtitle={null}
           controls={controls}

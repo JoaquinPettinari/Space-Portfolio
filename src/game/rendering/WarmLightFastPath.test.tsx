@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { StrictMode, useEffect, useLayoutEffect } from 'react'
 import { render } from '@testing-library/react'
 import { Group, Mesh, MeshStandardMaterial } from 'three'
 import { expect, it, vi } from 'vitest'
@@ -13,6 +13,7 @@ it('installs final shader hooks at world commit before passive readiness, and re
   const material = new MeshStandardMaterial()
   const original = material.onBeforeCompile
   const mesh = new Mesh(undefined, material)
+  mesh.name = 'REFINED_bridge_tactical_BRIDGE_V15_Metal001'
   const ready = vi.fn()
   function WorldMaterial() {
     useLayoutEffect(() => {
@@ -30,17 +31,19 @@ it('installs final shader hooks at world commit before passive readiness, and re
     return null
   }
   const view = render(
-    <>
+    <StrictMode>
       <WorldMaterial />
       <ZeroContributionLights />
       <ReadyProbe />
-    </>,
+    </StrictMode>,
   )
   expect(ready).toHaveBeenCalledWith(
     expect.stringContaining('zero-contribution-lights-v3'),
   )
   expect(material.onBeforeCompile).not.toBe(original)
+  expect(mesh.children).toHaveLength(1)
   view.unmount()
+  expect(mesh.children).toHaveLength(0)
   expect(material.onBeforeCompile).toBe(original)
   mesh.geometry.dispose()
   material.dispose()

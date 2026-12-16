@@ -7,8 +7,13 @@ import { GALLEY_ASSET, GALLEY_COLLIDERS } from './galleyLayout'
 /** Static galley only; radio keys and their contact animation remain live. */
 export function Galley() {
   const { model, power } = useInteriorFixture(GALLEY_ASSET)
+  const { model: panels } = useInteriorFixture(
+    '/models/cruz-del-sur-furniture-light.glb',
+  )
   return (
     <group name="bridge-galley">
+      {/* One world-space batch covers the galley and the adjacent display cases. */}
+      <primitive object={panels.root} dispose={null} />
       <Bvh indirect>
         <primitive object={model.root} dispose={null} />
       </Bvh>

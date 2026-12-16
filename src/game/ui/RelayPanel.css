@@ -3,10 +3,11 @@
   top: 2vh;
   left: 50%;
   transform: translateX(-50%);
-  width: min(90vw, 780px);
+  width: min(64vw, 780px);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.5rem, 1vw, 1rem);
   padding: 0.8rem 1rem;
   border: 1px solid #39858d;
   border-radius: 0.5rem;
@@ -36,6 +37,18 @@
   padding: 0.5rem;
   border-radius: 0.3rem;
 }
+.relay-assistance > button {
+  flex-shrink: 0;
+}
+.relay-assistance button:focus-visible,
+.relay-keyboard summary:focus-visible {
+  outline: 2px solid #65efff;
+  outline-offset: 3px;
+}
+.relay-assistance button:not(:disabled):hover {
+  background: #164754;
+  border-color: #65efff;
+}
 .relay-keyboard {
   flex-shrink: 0;
 }
@@ -45,6 +58,9 @@
   right: 0;
   padding: 0.8rem;
   background: #051820;
+  border: 1px solid #39858d;
+  border-radius: 0.3rem;
+  max-width: 100%;
 }
 .relay-keyboard button {
   margin: 0.5rem 0.3rem 0 0;
@@ -52,4 +68,23 @@
 .relay-keyboard button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+@media (max-width: 1200px) {
+  .relay-assistance {
+    top: auto;
+    bottom: 2vh;
+    width: 94vw;
+    flex-wrap: wrap;
+    padding: 0.6rem;
+  }
+  .relay-assistance > [role='status'] {
+    flex: 1 1 100%;
+  }
+  .relay-assistance > button {
+    margin-left: auto;
+  }
+  .relay-keyboard[open] {
+    top: auto;
+    bottom: 100%;
+  }
 }

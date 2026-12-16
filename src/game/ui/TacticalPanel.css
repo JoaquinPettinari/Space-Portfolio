@@ -10,13 +10,13 @@
 .tactical-terminal .desktop .desktop-bar {
   flex: 0 0 66px;
   height: 66px;
-  background: linear-gradient(110deg, #04151fef, #07323bbd);
-  border: 1px solid #61e5edb0;
+  background: linear-gradient(110deg, #011114f2, #052d2ebd);
+  border: 1px solid #3ff6f3c2;
   border-radius: 16px 3px;
   box-shadow: inset 0 -1px 14px #32dce014;
 }
 .tactical-terminal .desktop .desktop-bar h1 {
-  color: #77f3f5;
+  color: var(--terminal-accent);
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
@@ -37,10 +37,10 @@
   max-height: 100%;
   overflow: auto;
   padding: 18px 14px;
-  border: 1px solid #61d9e799;
+  border: 1px solid #39e7e6a6;
   position: relative;
   border-radius: 16px 3px;
-  background: linear-gradient(135deg, #082732ed, #04131be6);
+  background: linear-gradient(135deg, #042527ed, #010f12ee);
   box-shadow:
     inset 0 1px 18px #32dce00a,
     0 8px 24px #0005;
@@ -64,7 +64,7 @@
   padding: 12px 8px;
   border: 1px solid #43838f77;
   border-radius: 9px;
-  background: linear-gradient(110deg, #17424f8c, #0a202b91);
+  background: linear-gradient(110deg, #0a40418c, #051e2091);
   box-shadow:
     inset 0 1px 0 #a4eef511,
     0 3px 9px #0002;

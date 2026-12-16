@@ -1,6 +1,14 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs'
+import { Group, Raycaster, Vector3 } from 'three'
 import { expect, it } from 'vitest'
+import { loadTacticalSource } from '../../../scripts/assets/tacticalSources'
+import { BULKHEAD_DEPTH, BULKHEAD_LEAF_TRAVEL } from './bulkhead'
+import {
+  assembleCurrentShip,
+  CABIN_MASTER_ASSET,
+  CABIN_MASTER_LEAVES_ASSET,
+} from './cabinMaster'
 
 type Asset = {
   nodes: {
@@ -97,4 +105,51 @@ it('exports independent door pivots with unscaled axes and unchanged opening tra
   }
   expect(asset.nodes.filter((node) => node.mesh === undefined)).toHaveLength(2)
   expect(asset.extensions?.KHR_lights_punctual).toBeUndefined()
+})
+
+it('seals the moving joint and track while leaving the open access clear', async () => {
+  const [cabin, doors] = await Promise.all(
+    [CABIN_MASTER_ASSET, CABIN_MASTER_LEAVES_ASSET].map((path) =>
+      loadTacticalSource(new URL('../../../public' + path, import.meta.url)),
+    ),
+  )
+  const root = assembleCurrentShip(new Group(), cabin.scene, doors.scene)
+  root.updateMatrixWorld(true)
+  const ray = new Raycaster()
+  const blocked = (from: Vector3, to: Vector3) => {
+    ray.set(from, to.clone().sub(from).normalize())
+    ray.far = from.distanceTo(to)
+    return ray.intersectObject(root).length > 0
+  }
+  const across = (x: number, y: number) =>
+    blocked(
+      new Vector3(x, y, BULKHEAD_DEPTH + 0.85),
+      new Vector3(x, y, BULKHEAD_DEPTH - 0.85),
+    )
+  for (const y of [0.1, 1.7, 2.45]) expect(across(0, y)).toBe(true)
+
+  for (const halfway of [true, false]) {
+    for (const side of [-1, 1]) {
+      const name = side < 0 ? 'LEAF_LEFT_SLIDE' : 'LEAF_RIGHT_SLIDE'
+      root.getObjectByName(name)!.position.x +=
+        (side * BULKHEAD_LEAF_TRAVEL) / 2
+    }
+    root.updateMatrixWorld(true)
+    expect(across(0, 1.7)).toBe(false)
+    for (const x of [-1.2, 1.2]) expect(across(x, 1.7)).toBe(halfway)
+  }
+  for (const x of [-1.28, 0, 1.28]) {
+    for (const y of [0.1, 1.7, 2.35]) expect(across(x, y)).toBe(false)
+    expect(across(x, 2.54)).toBe(true)
+  }
+  // A visitor standing inside the reveal can look directly into both pockets.
+  for (const z of [11.5, BULKHEAD_DEPTH, 11.79]) {
+    const eye = new Vector3(0, 1.7, z)
+    for (const x of [-3, 0, 3]) {
+      expect(blocked(eye, new Vector3(x, 3.34, z))).toBe(true)
+    }
+    for (const x of [-3, 3]) {
+      expect(blocked(eye, new Vector3(x, 1.7, z))).toBe(true)
+    }
+  }
 })

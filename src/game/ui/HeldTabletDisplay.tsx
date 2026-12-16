@@ -1,5 +1,13 @@
 import { useEffect } from 'react'
-import { BatteryFull, Wifi, MapPin, ClipboardList } from 'lucide-react'
+import {
+  BatteryFull,
+  Wifi,
+  MapPin,
+  ClipboardList,
+  Compass,
+  Crosshair,
+  PanelsTopLeft,
+} from 'lucide-react'
 import {
   completedObjectiveCount,
   missions,
@@ -27,11 +35,13 @@ export function HeldTabletDisplay({
   onDisplayReady?: () => void
 }) {
   useEffect(() => onDisplayReady?.(), [onDisplayReady])
+  const completed = completedObjectiveCount(state.completed)
   return (
     <section className="held-tablet-display" aria-label="Held mission tablet">
       <header>
         <strong>
-          CDS-01 <span>MISSION ASSISTANT</span>
+          <Compass size={24} aria-hidden="true" /> CDS-01{' '}
+          <span>MISSION ASSISTANT</span>
         </strong>
         <div aria-label="Local link online">
           <Wifi size={21} aria-hidden="true" />
@@ -41,10 +51,16 @@ export function HeldTabletDisplay({
       <div className="held-tablet-summary">
         <span>EXPEDITION / PAMPA-07</span>
         <strong>
-          {completedObjectiveCount(state.completed)} / {missions.length}
+          <span className="held-progress" aria-hidden="true">
+            {missions.map((mission, index) => (
+              <i key={mission.id} data-filled={index < completed} />
+            ))}
+          </span>
+          {completed} / {missions.length}
         </strong>
       </div>
       <p>
+        <Crosshair size={20} aria-hidden="true" />
         {state.guidance === 'skipped'
           ? 'Free exploration · Guidance paused'
           : currentObjective
@@ -82,7 +98,8 @@ export function HeldTabletDisplay({
         </div>
         <div className="held-tablet-map">
           <div className="held-tablet-section-label">
-            DECK MAP <span>UPPER DECK</span>
+            <PanelsTopLeft size={18} aria-hidden="true" /> DECK MAP{' '}
+            <span>UPPER DECK</span>
           </div>
           <DeckMap selected={currentObjective?.id ?? 'crew'} />
           <span className="held-map-legend">

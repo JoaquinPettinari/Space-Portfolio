@@ -7,6 +7,7 @@ import { encodeTacticalGlb } from './tacticalGlb.ts'
 import { loadTacticalSource } from './tacticalSources.ts'
 import type * as CabinModule from '../../src/game/world/cabinMaster.ts'
 import { createTacticalShipModel } from './tacticalShipGeometry.ts'
+import { optimizeTacticalSurface } from './optimizeTacticalSurface.ts'
 import { UNIFIED_ENVELOPE_ASSET } from '../../src/game/world/unifiedShipAssets.ts'
 
 // Use the project's TS resolver so the exporter shares runtime assembly rules.
@@ -38,13 +39,18 @@ try {
       inputs[2].scene,
     ),
   )
+  const surface = await optimizeTacticalSurface(model.surface)
   try {
-    const bytes = encodeTacticalGlb(model.surface, model.edges, {
+    const bytes = encodeTacticalGlb(surface, model.edges, {
       sourceHashes: Object.fromEntries(
         paths.map((path, i) => [path, inputs[i].sha256]),
       ),
       sourceMeshCount: model.sourceMeshCount,
-      triangleCount: model.triangleCount,
+      sourceTriangleCount: model.triangleCount,
+      triangleCount: surface.index!.count / 3,
+      sourceVertexCount: model.surface.getAttribute('position').count,
+      vertexCount: surface.getAttribute('position').count,
+      simplificationError: 0,
       edgeSegments: model.edgeSegments,
       size: model.size.toArray(),
     })
@@ -65,11 +71,14 @@ try {
         bytes: bytes.length,
         gzipBytes: compressed.length,
         sha256: createHash('sha256').update(bytes).digest('hex'),
-        triangles: model.triangleCount,
+        sourceTriangles: model.triangleCount,
+        triangles: surface.index!.count / 3,
+        vertices: surface.getAttribute('position').count,
         edgeSegments: model.edgeSegments,
       }),
     )
   } finally {
+    surface.dispose()
     model.dispose()
   }
 } finally {
