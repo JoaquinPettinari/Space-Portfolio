@@ -212,7 +212,8 @@ it('selects four distinct screen panels without duplicating texture data', () =>
     ['computer', 0, 0.5],
     ['communications', 0.5, 0.5],
   ] as const) {
-    const geometry = createConsoleScreenGeometry(kind, 1.1, 0.8)
+    const [width, height] = TERMINAL_SCREENS[kind].display
+    const geometry = createConsoleScreenGeometry(kind, width, height)
     try {
       const uv = geometry.attributes.uv
       expect(
@@ -221,7 +222,20 @@ it('selects four distinct screen panels without duplicating texture data', () =>
       expect(
         Math.min(...Array.from({ length: uv.count }, (_, i) => uv.getY(i))),
       ).toBe(y)
-      expect(geometry.index!.count).toBe(6)
+      expect(geometry.index!.count).toBe(150)
+      const { position } = geometry.attributes
+      for (const [i, signX, signY] of [
+        [14, -1, 1],
+        [15, 1, 1],
+        [20, -1, -1],
+        [21, 1, -1],
+      ]) {
+        expect(position.getX(i)).toBeCloseTo((signX * width) / 2)
+        expect(position.getY(i)).toBeCloseTo((signY * height) / 2)
+        expect(position.getZ(i)).toBe(0)
+      }
+      expect(uv.getX(14)).toBeCloseTo(x + 32 / 1536)
+      expect(uv.getY(21)).toBeCloseTo(y + 32 / 1024)
     } finally {
       geometry.dispose()
     }

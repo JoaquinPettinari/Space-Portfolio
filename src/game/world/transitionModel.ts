@@ -103,7 +103,8 @@ export function prepareTransitionModel(source: Object3D) {
         node.material instanceof MeshStandardMaterial &&
         (node.material.name === 'Deck / Brushed blue steel' ||
           node.material.name === 'Furniture / Baked graphite' ||
-          node.material.name === 'Bridge / Instrument lighting') &&
+          node.material.name === 'Bridge / Instrument lighting' ||
+          node.material.name.startsWith('CEILING_RUNTIME BAKED / ')) &&
         node.material.emissiveMap
       ) {
         let finish = baked.get(node.material)
@@ -114,7 +115,11 @@ export function prepareTransitionModel(source: Object3D) {
           })
           baked.set(node.material, finish)
         }
-        if (finish.name !== 'Deck / Brushed blue steel') node.raycast = () => {}
+        if (
+          finish.name === 'Furniture / Baked graphite' ||
+          finish.name === 'Bridge / Instrument lighting'
+        )
+          node.raycast = () => {}
         node.material = finish
         node.renderOrder = -9
         return
@@ -133,7 +138,9 @@ export function prepareTransitionModel(source: Object3D) {
       })
     },
     setPower(power: number) {
-      baked.forEach((material) => material.color.setScalar(power))
+      baked.forEach((material, source) =>
+        material.color.setScalar(source.emissiveIntensity * power),
+      )
       emission.forEach((intensity, material) => {
         material.emissiveIntensity = intensity * power
         material.envMapIntensity = 0.45 * power

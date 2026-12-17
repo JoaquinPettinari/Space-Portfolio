@@ -1,15 +1,14 @@
 import { useReducedMotionRef } from '../useReducedMotionRef'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type RefObject } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import type { Group } from 'three'
+import { createCardReach, READER_Y } from './cardReach'
 import { CrewStandbyScreen } from './CrewStandbyScreen'
 import { useHandInteraction } from './useHandInteraction'
 import {
   advanceIdentification,
-  cardClipTime,
-  identificationReach,
   IDENTIFICATION_DURATION,
   IDENTIFICATION_SCAN_TIME,
   CARD_READER_SURFACE_Z,
@@ -20,10 +19,10 @@ import {
   CREW_ACCESS_ROTATION,
 } from '../interaction/station'
 
-const READER_Y = -0.48
-
 /** Reader and animation share this terminal's local coordinate system. */
 export function CrewAccess({
+  touch,
+  approach,
   scanning,
   presenting,
   paused,
@@ -33,6 +32,8 @@ export function CrewAccess({
 }: {
   scanning: boolean
   presenting: boolean
+  approach: RefObject<number>
+  touch: boolean
   paused: boolean
   verified: boolean
   onComplete: () => void
@@ -50,7 +51,11 @@ export function CrewAccess({
         <CuboidCollider args={[0.25, 0.25, 0.09]} position={[0, 0, -0.21]} />
         <group userData={{ interaction: 'crew' }}>
           <primitive object={model} dispose={null} />
-          <CrewStandbyScreen verified={verified} scanning={scanning} />
+          <CrewStandbyScreen
+            touch={touch}
+            verified={verified}
+            scanning={scanning}
+          />
           <mesh
             name="crew-reader-contact-surface"
             position={[0, READER_Y, CARD_READER_SURFACE_Z]}
@@ -64,6 +69,7 @@ export function CrewAccess({
       </RigidBody>
       {(presenting || scanning) && (
         <ReaderGesture
+          approach={approach}
           paused={paused}
           onComplete={onComplete}
           onContact={onContact}
@@ -73,22 +79,31 @@ export function CrewAccess({
   )
 }
 
+// Use the actual shared materials, geometry and textures, without starting a scan.
+export function PrepareCredential() {
+  const { scene } = useHandInteraction('card')
+  return <primitive object={scene} dispose={null} />
+}
+
 function ReaderGesture({
+  approach,
   paused,
   onComplete,
   onContact,
 }: {
+  approach: RefObject<number>
   paused: boolean
   onComplete: () => void
   onContact: () => void
 }) {
   const hand = useRef<Group>(null)
   const model = useHandInteraction('card')
+  const sampleReach = useMemo(() => createCardReach(model), [model])
   const elapsed = useRef(0)
   const complete = useRef(false)
   const contacted = useRef(false)
   const reduced = useReducedMotionRef()
-  useFrame((_, delta) => {
+  useFrame(({ camera }, delta) => {
     if (
       !hand.current ||
       complete.current ||
@@ -98,18 +113,13 @@ function ReaderGesture({
     )
       return
     elapsed.current = advanceIdentification(elapsed.current, delta, false)
-    const reach = reduced.current ? 1 : identificationReach(elapsed.current)
-    // Rotate the glove and card together around the contact point. The extra
-    // drop keeps the wrist outside the frame when the gesture mounts/unmounts.
-    const away = 1 - reach
-    hand.current.position.set(
-      0.085 * away,
-      READER_Y - 0.22 * away,
-      CARD_READER_SURFACE_Z,
+    const reach = sampleReach(
+      hand.current,
+      camera,
+      approach.current,
+      elapsed.current,
+      reduced.current,
     )
-    hand.current.rotation.z = -0.24 * away
-    // Reapply the contact pose even if the mixer was reset between frames.
-    model.sample('card_present', cardClipTime(elapsed.current, reduced.current))
     if (import.meta.env.DEV) {
       hand.current.userData.identificationElapsed = elapsed.current
       hand.current.userData.identificationReach = reach

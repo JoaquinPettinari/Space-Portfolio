@@ -85,10 +85,8 @@ transfiere automáticamente. El script `export-approved-ceiling.py` exporta
 piezas visibles y restaura la escena abierta, sin guardar cambios en el maestro.
 También completa los retornos junto al arco y las guías cálidas del piso.
 
-El foco de los terminales utiliza el acento cian. El borde de interacción tiene
-5,5 cm de grosor y un halo de 12 cm; el objetivo pulsa entre 60% y 100%, con
-hover y movimiento reducido estables. La entrada muestra una instrucción
-explícita de Crew Access y E.
+La entrada muestra una instrucción explícita de Crew Access y E. El color y el
+ritmo de la guía se describen en «Resaltado de estaciones».
 
 ## Orientación de la mesa táctica
 
@@ -175,6 +173,13 @@ Además del video opaco, el contenedor de `Game` conserva `visibility: hidden`
 hasta la apertura: ningún render de preparación puede filtrar el interior.
 Cuando está listo, se detiene su frameloop hasta la apertura para liberar GPU.
 
+El [lector de credenciales](audits/credential-reach/README.md#primera-lectura)
+participa en ese mismo dibujo de preparación. `PrepareCredential` comparte
+los materiales y la geometría del gesto sin iniciar la identificación.
+`InteriorReady` hace visible su grupo solo durante el dibujo oculto y lo
+vuelve a ocultar antes del siguiente render. Al quedar lista la estación se
+desmonta esa copia. La animación real conserva su propio esqueleto y reloj.
+
 `Game` suspende controles/diálogos hasta finalizar y encola bienvenida una vez.
 Movimiento reducido usa el poster estático; ocultar la pestaña pausa reproducción
 y transiciones. Los errores de video permiten reintentar o continuar; los del
@@ -213,13 +218,88 @@ compartidos de la cabina iluminan los objetos. Contrato y reproducción en
 `StationHighlights` comparte las posiciones y dimensiones de `TERMINAL_SCREENS`.
 La mesa usa `TACTICAL_TABLE_SURFACE`, compartida con su superficie física:
 su borde es horizontal y no sigue la interfaz táctica vertical flotante.
-El siguiente objetivo del protocolo activa un contorno cian con pulso suave de
-dos segundos; el destino apuntado usa un contorno fijo. Se oculta fuera del modo
-de caminar activo y con la tablet levantada. Movimiento reducido elimina el pulso.
-El borde mide 3 cm, con halo de 7,5 cm, y crece hacia afuera para no tapar el
+El objetivo de misión tiene un borde dorado que pasa del 14 % al 100 % de
+opacidad cada 1,6 segundos. El halo sigue el cuadrado de esa intensidad. Al
+apuntar, el borde queda fijo en cian. Movimiento reducido elimina el pulso.
+La guía se oculta fuera del modo de caminar activo y con la tablet levantada.
+El borde mide 2,3 cm, con halo de 9,5 cm, y crece hacia afuera para no tapar el
 contenido de la pantalla. La geometría decorativa no participa del raycast, conserva la oclusión por paredes
 y no incorpora luces, sombras ni posprocesado. `stationHighlight.ts` concentra la
 correspondencia entre objetivos y estaciones, comprobada con el reducer real.
+
+## Monitores del puente
+
+`MonitorBar` identifica el archivo, las comunicaciones y el puesto personal.
+Los cuatro sistemas, incluido Recreación, llevan su número en el
+marco y la pantalla de espera. Para reproducir la textura de los cuatro puestos,
+ejecutar `node scripts/assets/build-monitor-atlas.mjs` con Chromium de Playwright.
+El dibujo se genera fuera del juego. Cada panel de 768 × 512 reserva los 32 px
+exteriores para el bisel. `createConsoleScreenGeometry` adapta ese margen a
+cada carcasa y deja el centro plano y alineado con el contenido HTML.
+
+El Archivo Central abre en Proyectos dentro del puente. El menú conserva
+la trayectoria, la formación y la descarga del CV. El resumen sigue la
+[referencia de perfil y proyectos](referencias/interfaz/perfil-y-proyectos.png)
+con un marco SVG sobre la vista orbital existente. Ambas capas son estáticas
+y solo aparecen en el resumen. El archivo
+y comunicaciones usan 960 × 540 píxeles CSS. El escritorio personal y recreación
+usan 770 × 560. El estado de enlace de comunicaciones deriva de `protocol.relay`
+y permanece separado de la respuesta del servicio de correo. Las portadas de
+`ProjectCover` son decorativas y solo se usan dentro del archivo 3D. Los
+detalles y la galería conservan las imágenes originales. Los atajos de la
+terminal escriben en el campo de entrada y esperan confirmación del usuario.
+
+El puesto personal reúne el perfil, el CV, la galería, las preferencias y la
+terminal. Recreación tiene su propia barra de tareas y ventanas DOM. Un doble
+clic o Enter abre una aplicación. Escape cierra Inicio si está abierto.
+En los demás casos devuelve el control al jugador y deja las ventanas abiertas.
+El botón × cierra una aplicación. El fondo del puesto personal dura hasta salir de él.
+
+`RecreationSession` vive en `Game`. Cuando se monta la pantalla física, un
+portal de React conecta el escritorio al nuevo contenedor de Drei. Al salir,
+`Activity` desconecta los efectos y el portal se separa del documento. Las
+ventanas, las notas, los tableros, los comandos y el dibujo quedan en memoria.
+Al entrar por primera vez se abre IndexedDB (`cruz-del-sur.recreation`) y se
+restaura el escritorio antes de montar las aplicaciones. `usePcState` valida
+cada valor guardado. `PcDisk` agrupa las claves modificadas en una transacción.
+Si el navegador bloquea el almacenamiento, se muestra un aviso y los cambios
+duran hasta recargar. Esta base es local e independiente de las misiones de la nave.
+
+Paint usa un lienzo 2D de 576 × 312. El borrador conserva hasta doce pasos de
+historial en un búfer circular. Cada trazo guarda un solo mapa de píxeles.
+Al cerrar con × se descartan la partida o el borrador de esa ventana. Las
+notas y los archivos de My Documents se conservan. Ctrl+S guarda una copia
+PNG con nombre y numera duplicados. Desde la carpeta se puede volver a abrir
+en Paint, descargar, borrar o elegir como fondo. Al borrar el fondo activo
+vuelve el paisaje original. Save PNG también permite descargar una copia
+directamente desde Paint.
+`pcPrograms.ts` define los programas disponibles y los nombres que acepta
+Run. Solo abre aplicaciones internas. Los accesos directos, el menú Inicio
+y las ventanas comparten los gráficos vectoriales de `desktop-icons.svg`.
+El Solitario reparte una baraja de 52 cartas y permite deshacer movimientos.
+Buscaminas reserva la primera casilla y sus vecinas al colocar las diez minas.
+Sus reglas se prueban en `klondike.ts` y `minefield.ts` sin WebGL.
+Photon Trail usa pasos de 150 ms y el cronómetro de Buscaminas avanza cada
+segundo de juego activo. El reloj del escritorio se actualiza al cambiar
+el minuto. Ninguna ventana necesita un ciclo de renderizado 3D propio.
+
+### Comunicaciones
+
+El [diseño de referencia](referencias/interfaz/comunicaciones.png) se adapta
+a los campos reales de contacto. El destinatario está fijado en el servidor.
+`RelayStatus` muestra el estado de cada circuito hasta que se restaura el enlace.
+`ContactForm` usa el campo que identifica `validateContact` para enfocar el
+primer dato incorrecto y asociarlo al aviso. Los mensajes de estado ocupan
+espacio del área de escritura para que las acciones permanezcan en su lugar.
+Los biseles son CSS y los iconos son SVG estáticos.
+
+En Chromium local a 1280 × 720 y DPR 1, con el monitor enfocado tras reparar
+el relé, se alternaron dos muestras en reposo y dos de escritura de 3,3 s
+cada una por versión. Antes y después, la mediana de los intervalos de
+`requestAnimationFrame` fue 6,9 ms y el percentil 95 fue 7,1 ms. La escena
+renderizó dos cuadros WebGL en total por versión, con 109 llamadas de dibujo
+en el último cuadro. La cadencia del navegador con la terminal abierta
+no mide los FPS durante la exploración.
 
 ## Integración del maestro de cabina — 2026-11-18
 
@@ -651,7 +731,7 @@ La computadora libera Pointer Lock y muestra aplicaciones DOM alimentadas por `s
 
 ## Perfil y presentación del usuario
 
-Contenido basado en Resume.pdf, Tesis.pdf y la memoria DOCX facilitados por Joaquín. Se distinguen trabajos académicos de experiencia laboral. RouteWise conserva la limitación de precios/horarios simulados y validación manual; AccesiWeb no se presenta como certificación automática de cumplimiento. La fecha de Advanced React se omite por inconsistencia entre CV y enlace. El CV descargable es una copia sin cambios del original; los textos extraídos y documentos académicos no se publican como archivos completos.
+Contenido basado en Resume.pdf, Tesis.pdf y la memoria DOCX facilitados por Joaquín. Se distinguen trabajos académicos de experiencia laboral. RouteWise conserva la limitación de precios/horarios simulados y validación manual; AccesiWeb no se presenta como certificación automática de cumplimiento. La fecha de Advanced React se omite por inconsistencia entre CV y enlace. El CV descargable conserva el texto y los enlaces del original con la foto de perfil actualizada. Los textos extraídos y documentos académicos no se publican como archivos completos.
 
 El brazo original de astronauta sigue la cámara después de Player (prioridad -0.5); no participa en raycasts ni colisiones. El techo tiene bóveda elíptica y lucernarios curvos.
 
@@ -673,7 +753,7 @@ The scene uses a continuous floor, a broad blue light spill, a slow emergency pu
 
 The procedural planet uses lightweight smooth analytic patterns per fragment to avoid the visible triangle interpolation of the previous vertex-colour version. Asteroids rotate individually and drift; a distant maintenance shuttle moves slowly. The scene renders on demand while the tablet or settled terminal is open; camera transitions resume continuous rendering. Browser validation uses an extended timeout on slower hosts; passing functional checks alone does not establish frame-rate performance.
 
-The mouse-capture hint is shown after Escape or a capture error, not automatically after closing the tablet or a terminal screen. The rear-wall dossier uses a rendered copy of the supplied English CV (`public/images/crew-dossier.webp`); E requests the original PDF download and marks that objective. The map points to the rear panel when that mission is selected.
+The mouse-capture hint is shown after Escape or a capture error, not automatically after closing the tablet or a terminal screen. The rear-wall dossier uses a rendered copy of the supplied English CV (`public/images/crew-dossier.webp`); E requests the updated PDF download and marks that objective. The map points to the rear panel when that mission is selected.
 
 ## View height, jumping and orbital scenery
 
@@ -685,7 +765,7 @@ The crew dossier is lower and closer to the rear doorway. The exterior's `orbita
 
 `StationMode` includes walking, computer and hologram. The central table is identified through its ancestor group when raycasting the nearest surface, up to 4.5 m; terminal and dossier retain 2.8 m. Hologram mode pauses player physics and returns to the saved player position and orientation on exit. The camera frames the projection from [2.15, 1.8, 2.8], rather than moving against the table.
 
-The genuine CV portrait is projected by a lightweight transparent blue shader with scanlines. The adjacent accessible DOM panel exposes profile and training records; it is an archived still, not a live/video feed. Reduced motion freezes scanlines. A transparent input shield prevents canvas capture while the panel is open; explicit exit buttons can return pointer control. Opening the tablet and entering the hologram mark separate independent objectives. Optional future activities and the supplied design references are recorded in `docs/cabin-roadmap.md`.
+The current profile portrait is projected by a lightweight transparent blue shader with scanlines. The adjacent accessible DOM panel exposes profile and training records; it is an archived still, not a live/video feed. Reduced motion freezes scanlines. A transparent input shield prevents canvas capture while the panel is open; explicit exit buttons can return pointer control. Opening the tablet and entering the hologram mark separate independent objectives. Optional future activities and the supplied design references are recorded in `docs/cabin-roadmap.md`.
 
 ## Fase 2: llegada, acceso rápido y Central Archive
 
@@ -946,6 +1026,47 @@ carcasa; las estadísticas del renderer suman ambos pases. Sólo se renderiza es
 pase adicional cuando la tablet está visible. La escala en pantallas verticales
 no modifica su distancia a la cámara ni acerca la malla al plano de recorte.
 
+### Acabado de la tablet y guía de misiones
+
+`TabletTrim` se monta en `SCREEN_UI` junto a la interfaz de lectura. Los cuatro
+perfiles usan una malla y una textura SVG compartida. La copia local de la tablet
+oculta las dos inscripciones, cuatro marcas y doce ranuras sustituidas. El GLB
+conserva las guardas, la tornillería, el agarre y los clips de Blender.
+
+Los guantes de `hand-gestures-eva.blend` comparten cuatro materiales y una
+trama de 128 × 128 px. El exportador conserva las mallas `tailored_grip` con
+sus colores de vértice. En la [tablet](audits/tablet-grip-eva/README.md)
+los dedos acompañan a `TABLET_MOTION` con el agarre ya formado.
+
+En los [gestos de credencial y radio](audits/eva-actions/README.md),
+`eva_actions.py` adapta la palma y las falanges a cada apoyo. Ambas poses
+usan el mismo puño derecho de `eva_glove.py`. Los giros compensados del
+antebrazo y la muñeca permiten que la manga se acomode sin desplazar el
+contacto. `cardClipTime` estira solo el tramo entre la lectura y la retirada,
+manteniendo el apoyo de la tarjeta.
+
+Para la [lectura de costado](audits/credential-reach/README.md), `Player`
+entrega al terminar la transición la posición previa al centrado de cámara.
+`GameWorld` guarda el ángulo respecto del lector en una ref. Durante el gesto,
+`createCardReach` orienta el guante alrededor de la pinza del pulgar y el
+índice. La tarjeta pierde su desplazamiento lateral al llegar al lector y se
+mantiene plana durante el escaneo. El hueso `CARD_SLEEVE_END` permite extender
+la manga hasta fuera del encuadre sin mover la muñeca.
+
+En la [radio](audits/radio-reach/README.md), `createRadioReach` toma la pose
+del clip y orienta el guante hacia el hombro en el espacio local del botón.
+El centro móvil de la tecla es el punto de giro. La tecla sigue su propia
+trayectoria y el antebrazo absorbe el giro restante, compensado en la muñeca
+para mantener el contacto del índice. `RADIO_SLEEVE_END` lleva el extremo de
+la manga detrás de la cámara. Cada muestra parte de la pose de Blender para
+que el giro no se acumule al repetir un cuadro con movimiento reducido.
+
+`HeldTabletDisplay` lee el progreso y los circuitos del protocolo. El mapa
+comparte con el resaltado del puente la decisión de ir al relé o a Comunicaciones.
+El marcador desaparece al pausar la guía o completar el protocolo. Hasta 680 px
+de ancho se omite la columna de estado para ampliar la lista y el mapa.
+T permite seguir caminando y mirando alrededor con la tablet levantada.
+
 ## Exterior Asterion — 2026-11-23
 
 `AsterionExterior` sustituye el antiguo Sistema Solar. El cielo usa una única
@@ -1014,7 +1135,7 @@ satinada. Las fijaciones y los difusores cálidos se repiten en ambos lados;
 `StaticPanels` agrupa las piezas por acabado. Las tiras son emisivas y no añaden
 luces dinámicas ni sombras. Se retiró el antiguo montante duplicado en Z=1.2.
 
-La intro de acople se omite en desarrollo. En producción se recuerda una reproducción terminada mediante localStorage (cruz-del-sur:docking-intro-seen); si el almacenamiento está deshabilitado, la app sigue funcionando. Omitir la película no omite la preparación del interior. Escape → Replay docking intro permite repetirla sin reiniciar las misiones ni la posición.
+La animación de acople se reproduce al cargar o recargar la página tanto en desarrollo como en producción. El progreso se conserva al volver a montar React en el mismo documento. Con movimiento reducido o al omitir el video se mantiene la preparación del interior. Escape → Replay docking intro permite repetirla sin reiniciar las misiones ni la posición.
 
 ## Retiro de implementaciones sustituidas
 
@@ -1087,3 +1208,35 @@ aplica la energía de la cabina a la textura de los instrumentos y excluye esa
 malla de la selección con la mirada. Los objetos originales conservan los
 puntos de interacción y las colisiones. El [informe de instrumentos](audits/bridge-instruments/README.md)
 incluye el modelo editable, el proceso de exportación y las mediciones.
+
+## Luz dorada del puente
+
+Los acabados `CEILING_RUNTIME BAKED /` usan el mapa de emisión y su intensidad
+original para los paneles mate, las juntas y las lentes. `prepareTransitionModel`
+regula su luminosidad con la energía de la nave. Las vigas mantienen el material
+físico. El generador del piso lee `deck_light_tracks` de la escena del techo para
+situar los reflejos fijos. Ver [exportación, capturas y rendimiento](audits/bridge-gold/README.md).
+
+## Uso con pantalla táctil
+
+En dispositivos con puntero principal táctil, la nave usa los gestos de dos
+dedos para caminar y mirar a la vez. El joystick entrega ejes normalizados
+a la misma física de escritorio. Al girar la pantalla, pausar o abrir una
+aplicación se descartan los gestos anteriores. El botón contextual comparte
+la selección por distancia y mirada de la tecla E. No se solicita Pointer Lock.
+La cámara amplía la vista vertical al caminar en retrato. El límite de densidad
+de la escena es 1,25 en táctil y 1,5 en escritorio. La interfaz sigue siendo DOM.
+
+Tras preparar los materiales, la versión táctil omite del dibujo el holograma,
+el pasillo y los grupos del puente ocultos por la puerta cerrada. Se mantienen
+las luces, el exterior y las colisiones. Se restablece la escena completa al
+iniciar el desbloqueo o mover la cámara hacia una terminal remota, incluido el
+acceso rápido al Archivo. Esta mejora se limita a la sala de llegada.
+
+La tablet táctil mantiene la cabecera y el cierre a la vista al recorrer el mapa.
+El Archivo muestra juntas las cinco opciones de navegación. Las computadoras
+personal y de recreación ajustan las ventanas a la pantalla y permiten volver
+a la vista de 770 × 560 con desplazamiento. En Paint el lienzo sigue midiendo
+576 × 312. La entrada directa al portfolio está disponible desde la introducción
+y desde la pausa. Las pruebas de Playwright verifican los gestos con Chromium
+en modo móvil. El rendimiento de un teléfono físico se debe medir en el equipo.

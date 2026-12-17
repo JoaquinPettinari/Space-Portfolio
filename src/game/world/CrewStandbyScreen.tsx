@@ -4,9 +4,11 @@ import { profile } from '../../data/portfolio'
 
 /** Physical standby display; focused accessible identity UI remains unchanged. */
 export function CrewStandbyScreen({
+  touch,
   verified,
   scanning,
 }: {
+  touch: boolean
   verified: boolean
   scanning: boolean
 }) {
@@ -72,7 +74,9 @@ export function CrewStandbyScreen({
           ? 'Welcome aboard · Identity verified'
           : scanning
             ? 'Verification in progress…'
-            : 'Press E to verify your credentials',
+            : touch
+              ? 'Tap Crew Access to verify your ID'
+              : 'Press E to verify your credentials',
         352,
         405,
       )
@@ -80,7 +84,11 @@ export function CrewStandbyScreen({
       ctx.fillRect(48, 447, 608, 2)
       ctx.font = '15px monospace'
       ctx.fillText(
-        verified ? 'E · VIEW CREW RECORD' : 'READER ONLINE',
+        verified
+          ? touch
+            ? 'TAP CREW ACCESS · VIEW RECORD'
+            : 'E · VIEW CREW RECORD'
+          : 'READER ONLINE',
         352,
         477,
       )
@@ -88,7 +96,7 @@ export function CrewStandbyScreen({
     const result = new CanvasTexture(canvas)
     result.colorSpace = SRGBColorSpace
     return result
-  }, [verified, scanning])
+  }, [verified, scanning, touch])
   useEffect(() => () => texture.dispose(), [texture])
   return (
     <mesh position={[0, 0.03, 0.132]} name="crew-standby-display">

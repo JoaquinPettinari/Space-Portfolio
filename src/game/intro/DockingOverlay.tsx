@@ -102,6 +102,17 @@ export function DockingOverlay({ intro }: { intro: DockingIntroController }) {
           </div>
         )
       )}
+      {!reducedMotion &&
+        !playbackBlocked &&
+        (phase === 'loading-exterior' || phase === 'cinematic') && (
+          <button
+            className="docking-intro__skip"
+            type="button"
+            onClick={continueWithoutVideo}
+          >
+            Skip introduction
+          </button>
+        )}
       {phase === 'cinematic' && (
         <p className="docking-intro__caption">
           PAMPA-07 · CRUZ DEL SUR

@@ -10,7 +10,7 @@ OUT = ROOT / 'docs/assets/bridge-deck'
 CACHE = ROOT / 'node_modules/.cache'
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE.mkdir(parents=True, exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath=str(ROOT / 'docs/assets/ceiling-performance/bridge-luminaire.blend'))
+bpy.ops.wm.open_mainfile(filepath=str(ROOT / 'docs/assets/ceiling-performance/bridge-gold.blend'))
 bpy.context.preferences.filepaths.save_version = 0
 scene = bpy.context.scene
 deck = next(obj for obj in scene.objects if 'Graphite deck - restrained foot traffic' in obj.name)
@@ -59,7 +59,13 @@ for axis in (-1.24, .38, 1.95, 3.55, 5.14, 6.62):
 cool = .065*halo(x-.23, y-.15, .42, 1.18) + .085*halo(x-1.19, dy, .32, 1.21)
 cool += .066*halo(x-2.73, y-2.36, .63, 3.6) + .12*halo(x, y-5.1, 1.7, .61)
 tint = np.array([.015,.024,.038]) + cool[:,:,None]*[.26,.65,1]
-tint += warm[:,:,None]*[1,.47,.165]
+# Broad, interrupted reflections of the central lens and the swept side
+# tracks. Keep the window contribution visible between the pools.
+for center, track in scene['deck_light_tracks']:
+    warm += .18*halo(x, y-center, .21, .49)
+    warm += .126*halo(x-track, y-center, .16, .51)
+    warm += .042*halo(x-track, y-center, .51, .65)
+tint += warm[:,:,None]*[1,.535,.102]
 # Dark contact under the plinth and perimeter furniture.
 shade = (.12+.88*np.clip((foot+.04)/.24,0,1))*(1-.77*np.clip((x-2.9)/.73,0,1))
 panel_y = (y+.9) % 1.05
@@ -118,7 +124,7 @@ for loop in mesh.loops:
 
 trim = finish('Machined sill', (.21,.22,.225), .76, .35, (.035,.038,.043))
 rubber = finish('Recessed grille', (.019,.024,.032), .32, .61, (.004,.006,.009))
-opal = finish('Inset amber', (1,.55,.22), .03, .46, (2.1,.96,.32))
+opal = finish('Inset amber', (.76,.35,.04), .03, .46, (1.65,.79,.102))
 batches = {mat: ([], []) for mat in (trim, rubber, opal)}
 
 
@@ -211,7 +217,7 @@ bpy.ops.object.select_all(action='DESELECT')
 for obj in export:
     obj.select_set(True)
 bpy.context.view_layer.objects.active = deck
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'bridge-deck.blend'))
-bpy.ops.export_scene.gltf(filepath=str(CACHE/'bridge-deck.glb'), export_format='GLB',
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'bridge-deck-gold.blend'))
+bpy.ops.export_scene.gltf(filepath=str(CACHE/'bridge-deck-gold.glb'), export_format='GLB',
                           use_selection=True, use_active_scene=True, export_yup=True,
                           export_animations=False, export_cameras=False, export_lights=False)

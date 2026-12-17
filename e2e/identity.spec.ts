@@ -122,22 +122,18 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
   await expect(page.locator('.interaction-hint')).toContainText('Crew Access')
   await page.screenshot({ path: info.outputPath('crew-access-highlight.png') })
   const standing = await snapshot(page)
+  expect(standing.crewGesture).toBeNull()
+  type GestureSample = {
+    elapsed: number
+    gap: number | null
+    phase: string
+    committed: boolean
+    programs: number
+  }
   const gestureSamples = page.evaluate(
     () =>
-      new Promise<
-        {
-          elapsed: number
-          gap: number | null
-          phase: string
-          committed: boolean
-        }[]
-      >((resolve, reject) => {
-        const samples: {
-          elapsed: number
-          gap: number | null
-          phase: string
-          committed: boolean
-        }[] = []
+      new Promise<GestureSample[]>((resolve, reject) => {
+        const samples: GestureSample[] = []
         const timeout = window.setTimeout(
           () => reject(new Error('Crew gesture never completed')),
           15000,
@@ -150,6 +146,7 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
               gap: state.crewGesture.cardReaderGap,
               phase: state.session.identity,
               committed: state.crewGesture.actionCommitted,
+              programs: state.resources.programs,
             })
           if (state?.session.identity === 'verified') {
             clearTimeout(timeout)
@@ -187,6 +184,11 @@ test('tablet locates Crew Access and one scan reveals the compact identity recor
   await expect(status).toContainText('ACCESS GRANTED', { timeout: 3000 })
   const contactSamples = await gestureSamples
   await contactImage
+  // A new shader here blocked the first presentation for over a second.
+  // Check the program cache rather than a GPU-dependent frame-time limit.
+  expect(
+    Math.max(...contactSamples.map((s) => s.programs)),
+  ).toBeLessThanOrEqual(standing.resources.programs)
   expect(
     contactSamples.some(
       (s) =>

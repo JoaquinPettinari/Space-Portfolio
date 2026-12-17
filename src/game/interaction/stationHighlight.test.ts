@@ -35,9 +35,11 @@ describe('station guidance', () => {
     state = protocolReducer(state, { type: 'skip' })
     expect(objectiveStation(getCurrentObjective(state)?.id)).toBeNull()
   })
-  it('pulses softly but keeps aiming and reduced-motion feedback steady', () => {
-    expect(highlightOpacity(false, false, 0.5)).toBeCloseTo(1)
-    expect(highlightOpacity(false, false, 1.5)).toBeCloseTo(0.6)
+  it('pulses with strong contrast but keeps aiming and reduced-motion feedback steady', () => {
+    expect(highlightOpacity(false, false, 0)).toBeCloseTo(1)
+    expect(highlightOpacity(false, false, 0.4)).toBeCloseTo(0.57)
+    expect(highlightOpacity(false, false, 0.8)).toBeCloseTo(0.14)
+    expect(highlightOpacity(false, false, 1.6)).toBeCloseTo(1)
     for (const time of [0, 0.5, 1.5, 100]) {
       expect(highlightOpacity(true, false, time)).toBe(1)
       expect(highlightOpacity(false, true, time)).toBe(1)

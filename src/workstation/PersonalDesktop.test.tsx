@@ -116,6 +116,15 @@ it('keeps focus inside the window after Skip so Escape closes only that window',
   expect(dossier).toHaveFocus()
 })
 
+it('explains gestures and the pause button on touch devices', () => {
+  render(<PersonalDesktop touch onDossier={vi.fn()} />)
+  fireEvent.click(screen.getByRole('button', { name: 'Station Settings' }))
+  expect(screen.getByText('Left stick')).toBeVisible()
+  expect(screen.getByText('Tap station name')).toBeVisible()
+  expect(screen.getByText(/tap the pause button/)).toBeVisible()
+  expect(screen.queryByText(/WASD|press Escape/)).not.toBeInTheDocument()
+})
+
 it('presents real settings guidance without nonfunctional controls', () => {
   render(<PersonalDesktop onDossier={vi.fn()} />)
   fireEvent.click(screen.getByRole('button', { name: 'Station Settings' }))
@@ -124,4 +133,16 @@ it('presents real settings guidance without nonfunctional controls', () => {
   expect(screen.getByText(/Choose Read without 3D/)).toBeVisible()
   expect(screen.queryByText(/T, then R/)).not.toBeInTheDocument()
   expect(screen.queryByRole('switch')).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Deep space' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Expand window' }))
+  expect(screen.getByRole('button', { name: 'Restore window' })).toBeVisible()
+  fireEvent.click(
+    screen.getByRole('button', { name: 'Close Station Settings' }),
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Station Settings' }))
+  expect(screen.getByRole('button', { name: 'Deep space' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  expect(screen.getByRole('button', { name: 'Expand window' })).toBeVisible()
 })

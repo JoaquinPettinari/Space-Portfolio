@@ -95,6 +95,10 @@ export function PauseMenu({
             {error}
           </p>
         )}
+        <p className="phone-help">
+          Move with the left stick. Swipe to look around. Aim at a station and
+          tap its name to interact.
+        </p>
         <footer>
           <span>ESC to resume</span>
           <a href="/credits.html" target="_blank" rel="noreferrer">

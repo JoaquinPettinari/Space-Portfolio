@@ -1,0 +1,336 @@
+/* The handheld view fills the monitor. Actual size switches back to the
+   draggable 770 × 560 layout without remounting a game or Paint. */
+.touch-workstation[data-fluid='true'] {
+  & .touch-monitor-scroll > div,
+  & .personal-terminal,
+  & .personal-terminal .computer.physical-terminal {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  & .personal-terminal .desktop-footer,
+  & .pc-taskbar time,
+  & .pc-window > header button:nth-last-child(2) {
+    display: none;
+  }
+  & .pc-taskbar {
+    padding-right: 6px;
+    gap: 4px;
+  }
+  & .pc-taskbar .pc-start {
+    min-width: 90px;
+    font-size: 18px;
+  }
+  & .pc-tasks {
+    overflow: auto;
+  }
+  & .pc-tasks button {
+    min-width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  & .pc-tasks span {
+    display: none;
+  }
+  & .pc-shortcuts {
+    width: 100%;
+    height: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 3px;
+    grid-auto-flow: row;
+    max-height: 470px;
+  }
+  & .pc-shortcut {
+    font-size: 13px;
+    padding: 2px;
+    gap: 4px;
+  }
+  & .pc-window {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    grid-template-rows: 44px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 0;
+  }
+  & .pc-window > header {
+    cursor: default;
+  }
+  & .pc-window > header button {
+    width: 42px;
+    height: 40px;
+  }
+  & .pc-menu {
+    max-width: 100vw;
+    width: min(100vw, 410px);
+    max-height: calc(100dvh - 95px);
+    overflow: auto;
+    font-size: 13px;
+  }
+  & .pc-menu button {
+    padding: 4px;
+    gap: 5px;
+  }
+  & .pc-all-list {
+    left: auto;
+    right: 0;
+    bottom: 0;
+    max-height: 100%;
+    overflow: auto;
+  }
+  & .pc-game {
+    min-height: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 9px;
+  }
+  & .pc-game > div:last-child {
+    gap: 6px;
+    max-width: 280px;
+  }
+  & .pc-game :is(.trail-board, .pair-grid) {
+    width: min(274px, 80vw, 55vh);
+    height: min(274px, 80vw, 55vh);
+  }
+  & .pc-game .pair-grid button {
+    padding: 0;
+  }
+  & .pc-body :is(.pc-notes, .command-terminal input, .xp-save input) {
+    font-size: 16px;
+  }
+  & .pc-body .pc-notes {
+    width: 100%;
+  }
+  & .pc-docs.pc-explorer {
+    grid-template-columns: 1fr;
+    grid-template-rows: 35px auto minmax(0, 1fr);
+  }
+  & .pc-docs aside {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow: auto;
+    padding: 6px;
+  }
+  & .pc-docs aside :is(button, a) {
+    flex: none;
+    width: auto;
+    height: 40px;
+    border-radius: 3px;
+  }
+  & .pc-docs aside :is(strong, p) {
+    display: none;
+  }
+  & .pc-gallery {
+    padding: 6px 10px;
+  }
+  & .pc-docs h2 {
+    margin-bottom: 6px;
+  }
+  & .xp-save {
+    max-width: 94%;
+  }
+  & .xp-save input {
+    min-width: 0;
+    width: 100%;
+  }
+  & .xp-paint-actions {
+    overflow: auto;
+    gap: 0;
+  }
+  & .xp-paint-actions button[type='button'] {
+    min-height: 35px;
+  }
+  & .xp-paint-colors > span,
+  & .xp-paint-status {
+    display: none;
+  }
+  & .xp-paint-swatches {
+    flex: 1;
+    grid-template-columns: repeat(14, minmax(19px, 1fr));
+    grid-template-rows: repeat(2, 25px);
+  }
+  & .xp-paint-colors {
+    overflow: auto;
+  }
+  & .xp-paint-swap {
+    flex: none;
+  }
+  & .xp-paint {
+    grid-template-rows: 38px minmax(145px, 1fr) 60px;
+    min-height: 243px;
+  }
+  & .xp-paint-tools {
+    overflow: auto;
+    gap: 6px;
+    padding: 4px;
+  }
+  & .mine-game {
+    min-height: 422px;
+    grid-template-rows: 52px 312px 42px;
+  }
+  & .klondike {
+    grid-template-rows: 40px minmax(0, 1fr) 40px;
+    min-height: 395px;
+  }
+}
+@media (orientation: portrait) {
+  .touch-workstation[data-fluid='true'] {
+    & .xp-paint {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 52px auto minmax(146px, 1fr) 118px;
+      min-height: 419px;
+    }
+    & .xp-paint-tools {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5px 12px;
+    }
+    & .xp-paint-tools [aria-label='Drawing tools'] {
+      grid-column: 1/-1;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-auto-rows: 39px;
+    }
+    & .xp-paint-width {
+      display: flex;
+      width: auto;
+    }
+    & .xp-paint-width button[type='button'] {
+      height: 32px;
+    }
+    & .xp-paint-tools input {
+      width: 21px;
+      height: 21px;
+    }
+    & .xp-paint-actions button[type='button'] {
+      flex: 1;
+      flex-direction: column;
+      font-size: 11px;
+      white-space: nowrap;
+      padding: 2px;
+      gap: 3px;
+    }
+    & .xp-paint-actions > span {
+      display: none;
+    }
+    & .xp-paint-swatches {
+      grid-template-columns: repeat(7, minmax(23px, 1fr));
+      grid-template-rows: repeat(4, 26px);
+    }
+    & .pc-explorer:not(.pc-docs) {
+      display: block;
+      overflow: auto;
+    }
+    & .pc-explorer:not(.pc-docs) aside :is(strong, p) {
+      display: none;
+    }
+    & .pc-explorer:not(.pc-docs) aside {
+      display: flex;
+      padding: 5px;
+    }
+    & .pc-explorer:not(.pc-docs) aside button {
+      font-size: 12px;
+      padding: 4px;
+    }
+    & .kl-table {
+      padding: 8px 2px;
+      grid-template-rows: 73px 1fr;
+    }
+    & .kl-pile,
+    & .klondike .kl-card {
+      width: min(13vw, 64px);
+    }
+    & .klondike .kl-card {
+      height: 72px;
+    }
+    & .klondike .kl-face b {
+      font-size: 13px;
+    }
+    & .kl-pips {
+      font-size: 10px;
+      inset: 17px 2px;
+    }
+    & .kl-court,
+    & .kl-ace {
+      font-size: 24px;
+      inset: 18px 5px;
+    }
+    & .kl-status span:last-child,
+    & .kl-toolbar > span {
+      display: none;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .touch-workstation[data-fluid='true'] {
+    & .pc-shortcuts {
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+    & .pc-menu header {
+      display: none;
+    }
+    & .pc-menu button {
+      min-height: 34px;
+    }
+    & .pc-menu .pc-art {
+      height: 25px;
+      width: 25px;
+    }
+    & .xp-paint {
+      grid-template-columns: 80px 1fr 86px;
+      grid-template-rows: 36px minmax(0, 1fr);
+      min-height: 0;
+    }
+    & .xp-paint-colors {
+      grid-column: 3;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 4px;
+    }
+    & .xp-paint-swatches {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(10, 24px);
+      overflow: auto;
+    }
+    & .xp-paint-tools [aria-label='Drawing tools'] {
+      grid-auto-rows: 30px;
+    }
+    & .pc-docs.pc-explorer {
+      grid-template-columns: 165px 1fr;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    & .pc-docs aside {
+      display: block;
+    }
+    & .pc-docs aside :is(button, a) {
+      width: 100%;
+      height: 36px;
+    }
+    & .pc-docs .pc-address {
+      display: none;
+    }
+    & .pc-game > div:last-child {
+      max-width: 230px;
+    }
+  }
+}
+@media (pointer: coarse) {
+  .trail-board {
+    touch-action: none;
+  }
+  .mine-game .mine-message button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .mine-game .mine-message button[aria-pressed='true'] {
+    background: #ffc761;
+  }
+}

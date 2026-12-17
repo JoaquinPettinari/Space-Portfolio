@@ -6,11 +6,13 @@ import { TERMINAL_SCREENS, terminalHtmlScale } from '../interaction/station'
 /** Current 1.1 × .8 m wall displays; future console assets can replace the shell. */
 export function PhysicalTerminal({
   kind,
+  relayOnline,
   onClose,
   children,
   subtitle,
 }: {
   kind: 'communications' | 'personal' | 'arcade' | 'crew'
+  relayOnline?: boolean
   onClose: () => void
   children: ReactNode
   subtitle?: ReactNode
@@ -18,6 +20,7 @@ export function PhysicalTerminal({
   const pose = TERMINAL_SCREENS[kind]
   return (
     <PhysicalScreen
+      touch={kind === 'crew' ? undefined : { kind, onClose }}
       position={pose.position}
       rotation={pose.rotation}
       distanceFactor={terminalHtmlScale(kind)}
@@ -33,7 +36,8 @@ export function PhysicalTerminal({
       >
         <TerminalPanel
           physical
-          communications={kind === 'communications'}
+          relayOnline={relayOnline}
+          monitor={kind === 'crew' ? undefined : kind}
           title={
             kind === 'communications'
               ? 'Earth Communications'

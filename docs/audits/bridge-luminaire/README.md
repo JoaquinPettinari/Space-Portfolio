@@ -17,16 +17,10 @@ techo. Una imagen de 384 × 384 compartida por seis acabados representa la luz
 reflejada sobre la chapa. Su intensidad responde a la energía de la nave.
 No se incorporan luces dinámicas ni sombras adicionales.
 
-Para regenerar la copia desde la raíz del proyecto con Blender 5.3 en PATH,
-guardar primero cualquier edición manual en otro archivo. El script parte de
-`bridge-swept-ribs.blend` y vuelve a escribir `bridge-luminaire.blend`.
+Esta revisión es histórica. Los scripts actuales generan la
+[versión dorada del techo y el piso](../bridge-gold/README.md).
 
-```powershell
-blender -b --factory-startup --python-exit-code 1 -P scripts/assets/finish-swept-ceiling.py
-```
-
-El resultado se guarda en `node_modules/.cache/luminaire.glb`. Su destino en
-la app es `public/models/cruz-del-sur-sculpted-ceiling.glb`. Se reconstruyeron
+Se reconstruyeron
 las uniones y las normales antes de eliminar segmentos de bisel por error
 cuadrático. Los 771 componentes del GLB exportado tienen volumen positivo.
 Esto permite descartar caras posteriores en sólidos cerrados.

@@ -1,0 +1,483 @@
+/* The HUD lives in CSS pixels, independently of the 3D drawing buffer. */
+.game[data-touch='true'] {
+  --phone-top: max(12px, env(safe-area-inset-top));
+  --phone-end: max(14px, env(safe-area-inset-right));
+  --phone-start: max(14px, env(safe-area-inset-left));
+  --phone-bottom: max(22px, env(safe-area-inset-bottom));
+  --stick: clamp(104px, 30vmin, 138px);
+  -webkit-tap-highlight-color: transparent;
+}
+.phone-actions,
+.phone-close {
+  position: fixed;
+  top: var(--phone-top);
+  right: var(--phone-end);
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+}
+.phone-key,
+.touch-jump,
+.touch-interact {
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  color: #efffff;
+  background: linear-gradient(145deg, #06383fef, #02161cec);
+  border: 1px solid #66e4e19e;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 #b0fffd22,
+    0 3px 14px #0005;
+  touch-action: manipulation;
+}
+.phone-key:active,
+.touch-jump:active,
+button.touch-interact:active {
+  background: #178486;
+}
+.mission-hud[data-touch='true'] {
+  top: var(--phone-top);
+  left: var(--phone-start);
+  width: min(266px, calc(100% - var(--phone-start) - var(--phone-end) - 114px));
+  max-height: none;
+  overflow: visible;
+  border-radius: 12px 4px;
+  padding: 8px 11px 9px;
+  border-color: #3fc3c887;
+  pointer-events: none;
+}
+.mission-hud[data-touch='true']::before {
+  display: none;
+}
+.mission-hud[data-touch='true'] .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+.mission-hud[data-touch='true'] .mission-heading {
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 4px;
+}
+.mission-hud[data-touch='true'] .mission-heading span {
+  font:
+    12px 'Share Tech Mono',
+    monospace;
+}
+.mission-hud[data-touch='true'] .mission-current-title {
+  font:
+    600 17px/1.08 Rajdhani,
+    sans-serif;
+  color: #f5ffff;
+  margin: 0;
+}
+.mission-hud[data-touch='true'] .mission-summary-footer {
+  margin-top: 7px;
+}
+.mission-hud[data-touch='true'] progress {
+  width: 100%;
+  height: 4px;
+  mask-image: linear-gradient(to right, black calc(100% - 3px), transparent 0);
+}
+.game[data-touch='true'] .crosshair {
+  overflow: visible;
+  color: white;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.game[data-touch='true'] .crosshair[data-action='true'] {
+  width: 16px;
+  height: 16px;
+  color: #ffd078;
+}
+.touch-controls,
+.touch-controls * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.touch-controls,
+.touch-look {
+  position: fixed;
+  inset: 0;
+}
+.touch-controls {
+  z-index: 15;
+}
+.touch-stick,
+.touch-jump,
+.touch-interact {
+  position: absolute;
+  bottom: var(--phone-bottom);
+}
+.touch-stick,
+.touch-jump {
+  background: linear-gradient(145deg, #01252fb3, #00111887);
+  border: 1.5px solid #bafcfd9c;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 18px #56d8df21,
+    0 3px 18px #0005;
+}
+.touch-stick {
+  width: var(--stick);
+  height: var(--stick);
+  left: calc(var(--phone-start) + 8px);
+}
+/* Extend the hit area beyond the visible rim without changing stick travel. */
+.touch-stick-ring {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+}
+.touch-stick:active {
+  border-color: #78fff1;
+  background: #00363fbb;
+}
+.touch-stick:active .touch-stick-knob {
+  background: radial-gradient(circle at 45% 30%, #b0fff9, #169c9d 75%);
+}
+.touch-stick::before,
+.touch-stick::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  background: linear-gradient(#ceffff, #a8e4e4);
+  opacity: 0.75;
+  clip-path: polygon(
+    50% 0,
+    56% 7%,
+    44% 7%,
+    50% 0,
+    50% 100%,
+    56% 93%,
+    44% 93%,
+    50% 100%
+  );
+}
+.touch-stick::after {
+  transform: rotate(90deg);
+}
+.touch-stick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #b8ffff80, #31babc7d 72%);
+  border: 1px solid #aaffff;
+  box-shadow:
+    0 0 18px #31dcd633,
+    inset 0 1px 4px #eaffff55;
+}
+.touch-jump {
+  width: 60px;
+  height: 60px;
+  right: calc(var(--phone-end) + 8px);
+  bottom: calc(var(--phone-bottom) + 2px);
+}
+.touch-jump svg {
+  width: 28px;
+  height: 28px;
+}
+.touch-interact {
+  right: var(--phone-end);
+  bottom: calc(var(--phone-bottom) + 74px);
+  max-width: min(
+    208px,
+    calc(100vw - var(--stick) - var(--phone-start) - var(--phone-end) - 20px)
+  );
+  padding: 8px 13px;
+  font:
+    600 17px/1.08 Rajdhani,
+    sans-serif;
+  text-align: left;
+}
+button.touch-interact {
+  border-color: #ffd08a;
+  box-shadow:
+    inset 3px 0 #ffb54e,
+    0 3px 12px #0006;
+  background: linear-gradient(140deg, #5a3715ee, #1f1c15fa);
+  color: #fff3de;
+}
+.touch-interact svg {
+  flex: none;
+  color: #ffc271;
+  width: 21px;
+}
+.game[data-touch='true'] .subtitle-overlay[data-mode='walking'] {
+  bottom: calc(var(--phone-bottom) + max(154px, var(--stick) + 18px));
+  left: var(--phone-start);
+  right: var(--phone-end);
+}
+.game[data-touch='true'] .subtitle-overlay .station-assistant {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: 3px 8px;
+  padding: 9px 10px 10px 14px;
+  width: min(460px, 100%);
+  min-height: 0;
+}
+.game[data-touch='true'] .subtitle-speaker {
+  display: block;
+  border: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+.game[data-touch='true'] .subtitle-message {
+  grid-column: 1;
+  min-height: 0;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.game[data-touch='true'] .subtitle-waveform {
+  display: none;
+}
+.game[data-touch='true'] .subtitle-dismiss {
+  grid-row: 1/-1;
+  grid-column: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #8fccc9;
+}
+.game[data-touch='true'] .subtitle-dismiss svg {
+  width: 20px;
+  height: 20px;
+}
+.game[data-touch='true'] .subtitle-overlay--terminal {
+  inset: auto calc(var(--phone-end) + 55px) var(--phone-bottom)
+    var(--phone-start);
+}
+.game[data-touch='true'] .subtitle-overlay[data-mode='crew'] {
+  bottom: auto;
+  top: var(--phone-top);
+}
+.game[data-touch='true'] .pause-menu footer span {
+  display: none;
+}
+.game[data-touch='true'] .pause-menu footer {
+  justify-content: center;
+  margin-top: 10px;
+  padding-top: 14px;
+}
+.game[data-touch='true'] .pause-menu__shortcut {
+  min-height: 44px;
+}
+.phone-tablet {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #020b0ffd;
+  padding: 0 var(--phone-end) var(--phone-bottom) var(--phone-start);
+}
+.phone-tablet .phone-close {
+  border-radius: 9px;
+  top: var(--phone-top);
+}
+.phone-tablet .held-tablet-display {
+  width: min(100%, 900px);
+  height: auto;
+  margin: auto;
+  overflow: visible;
+  grid-template-rows: calc(48px + var(--phone-top)) 40px auto auto;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.phone-tablet .held-tablet-display header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: var(--phone-top) 58px 0 9px;
+  box-shadow: 0 4px 10px #0007;
+  white-space: nowrap;
+  gap: 9px;
+  font-size: 14px;
+}
+.phone-tablet .held-tablet-display header strong {
+  font-size: 20px;
+}
+.phone-tablet header small,
+.phone-tablet .held-keys,
+.phone-tablet .held-tablet-display footer > .held-keys,
+.phone-tablet .held-tablet-summary > span:first-child {
+  display: none;
+}
+.phone-tablet .held-tablet-summary {
+  padding: 0;
+  gap: 7px;
+  justify-content: space-between;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.phone-tablet .held-progress i {
+  width: clamp(12px, 4vw, 21px);
+}
+.phone-tablet .held-tablet-layout {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto auto;
+}
+.phone-tablet .held-objective {
+  grid-column: 1/-1;
+  min-height: 72px;
+  padding: 8px 12px;
+  gap: 10px;
+}
+.phone-tablet .held-objective strong {
+  font-size: 20px;
+}
+.phone-tablet .held-tablet-tasks ul {
+  grid-auto-rows: minmax(54px, 1fr);
+}
+.phone-tablet .held-tablet-display li {
+  padding: 5px 7px;
+}
+.phone-tablet li strong {
+  font-size: 17px;
+}
+.phone-tablet li small {
+  font-size: 14px;
+}
+.phone-tablet .held-task-check {
+  flex: none;
+}
+.phone-tablet .held-tablet-map {
+  height: 350px;
+}
+.phone-tablet .held-systems {
+  display: grid;
+  grid-area: auto;
+  grid-template-rows: auto auto;
+  grid-template-columns: repeat(auto-fit, minmax(172px, 1fr));
+}
+.phone-tablet .held-systems .held-pane {
+  padding-bottom: 8px;
+}
+.phone-tablet .held-orbit {
+  display: none;
+}
+.phone-tablet .held-tablet-display footer {
+  grid-template-columns: 1fr;
+  min-height: 54px;
+}
+@media (max-width: 535px) {
+  .phone-tablet .held-tablet-display header {
+    font-size: clamp(12px, 3.6vw, 14px);
+    letter-spacing: 0.035em;
+    gap: 7px;
+  }
+  .phone-tablet .held-tablet-display header strong {
+    font-size: clamp(17px, 5vw, 20px);
+  }
+  .phone-tablet .held-tablet-display header div {
+    display: none;
+  }
+}
+@media (min-width: 670px) {
+  .phone-tablet .held-tablet-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .phone-tablet .held-systems {
+    grid-column: 1/-1;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .game[data-touch='true'] {
+    --phone-bottom: max(14px, env(safe-area-inset-bottom));
+    --stick: clamp(92px, 28vh, 120px);
+  }
+  .game[data-touch='true'] .subtitle-overlay[data-mode='walking'] {
+    left: calc(var(--phone-start) + var(--stick) + 16px);
+    right: calc(var(--phone-end) + 92px);
+    bottom: var(--phone-bottom);
+  }
+  /* Reserve the whole action row, even for a multiline subtitle. */
+  .game[data-touch='true']:has(.touch-interact)
+    .subtitle-overlay[data-mode='walking'] {
+    right: calc(var(--phone-end) + min(208px, 36vw) + 10px);
+  }
+  .touch-interact {
+    max-width: min(208px, 36vw);
+  }
+  .game[data-touch='true'] .subtitle-overlay .station-assistant {
+    padding: 7px 8px 7px 12px;
+  }
+  .game[data-touch='true'] .subtitle-message {
+    font-size: 12px;
+  }
+  .game[data-touch='true'] .pause-menu {
+    width: min(570px, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 12px;
+    padding: 12px 18px;
+  }
+  .game[data-touch='true'] .pause-menu header {
+    grid-column: 1/-1;
+    padding-bottom: 8px;
+  }
+  .game[data-touch='true'] .pause-menu__settings {
+    grid-column: 2;
+    grid-row: 2/5;
+    align-content: start;
+  }
+  .game[data-touch='true'] .pause-menu footer {
+    grid-column: 2;
+    grid-row: 5;
+    padding: 0;
+    margin: 0;
+  }
+  .game[data-touch='true']
+    .pause-menu
+    :is(.pause-menu__resume, .pause-menu__shortcut) {
+    margin: 0;
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+@media (pointer: coarse) {
+  .performance-overlay {
+    display: none;
+  }
+  .relay-assistance button,
+  .relay-keyboard summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (pointer: fine) and (max-width: 700px) {
+  .game .hud-brand,
+  .game .hud-audio-status,
+  .game .hud-controls {
+    display: none;
+  }
+  .game .mission-hud {
+    top: 12px;
+    max-height: 30dvh;
+  }
+}
+.game[data-touch='true']
+  .subtitle-overlay--terminal:not([data-mode='crew']):not(
+    [data-mode='tactical']
+  ) {
+  display: none;
+}
+.game[data-touch='true'] .pause-menu footer a {
+  color: #97eeed;
+}

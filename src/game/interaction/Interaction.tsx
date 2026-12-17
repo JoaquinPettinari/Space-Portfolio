@@ -1,5 +1,12 @@
 import { isRadioAction, type RadioAction } from '../radioControls'
-import { useEffect, useEffectEvent, useRef } from 'react'
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useLayoutEffect,
+  type RefObject,
+} from 'react'
+import type { TouchInput } from '../player/touchInput'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Raycaster, Vector2, type Intersection } from 'three'
 import {
@@ -11,6 +18,7 @@ import {
 } from './station'
 
 export function Interaction({
+  touchInput,
   active,
   relayEnabled,
   mode,
@@ -23,6 +31,7 @@ export function Interaction({
   onDocking,
   onRadio,
 }: {
+  touchInput?: RefObject<TouchInput>
   active: boolean
   relayEnabled: boolean
   mode: StationMode
@@ -70,48 +79,40 @@ export function Interaction({
     }
   })
 
-  const key = useEffectEvent((event: KeyboardEvent) => {
-    if (!active || event.repeat) return
-    if (event.code === 'KeyE') {
-      // Availability may change between the last raycast and this key event.
-      if (mode === 'walking' && target.current === 'relay' && !relayEnabled)
-        return
-      if (isRadioAction(target.current)) {
-        event.preventDefault()
-        onRadio(target.current)
-        return
-      }
-      if (target.current === 'docking') {
-        event.preventDefault()
-        onDocking?.()
-        return
-      }
-      if (target.current === 'bulkhead') {
-        event.preventDefault()
-        onBulkhead()
-        return
-      }
-      if (target.current === 'coffee') {
-        event.preventDefault()
-        onCoffee()
-        return
-      }
-      if (target.current === 'lighting') {
-        event.preventDefault()
-        onLighting?.()
-        return
-      }
-      if (target.current === 'dossier') {
-        event.preventDefault()
-        onDossier()
-        return
-      }
-      const next = interactionMode(mode, target.current)
-      if (next !== mode) {
-        event.preventDefault()
-        onMode(next)
-      }
+  function interact() {
+    const hit = target.current
+    // Availability can change between a raycast and the next tap or key press.
+    if (
+      !active ||
+      mode !== 'walking' ||
+      !hit ||
+      (hit === 'relay' && !relayEnabled)
+    )
+      return false
+    if (isRadioAction(hit)) onRadio(hit)
+    else if (hit === 'docking') onDocking?.()
+    else if (hit === 'bulkhead') onBulkhead()
+    else if (hit === 'coffee') onCoffee()
+    else if (hit === 'lighting') onLighting?.()
+    else if (hit === 'dossier') onDossier()
+    else {
+      const next = interactionMode(mode, hit)
+      if (next === mode) return false
+      onMode(next)
     }
+    return true
+  }
+  useLayoutEffect(() => {
+    const input = touchInput?.current
+    if (!input) return
+    input.bindInteraction(interact)
+    return () => {
+      input.bindInteraction(null)
+    }
+  })
+  const key = useEffectEvent((event: KeyboardEvent) => {
+    if (event.code === 'KeyE' && !event.repeat && interact())
+      event.preventDefault()
   })
   useEffect(() => {
     const listener = (event: KeyboardEvent) => key(event)

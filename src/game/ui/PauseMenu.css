@@ -174,3 +174,24 @@
   border: 1px solid #267187;
   border-radius: 5px;
 }
+.phone-help {
+  display: none;
+}
+.game[data-touch='true'] .phone-help {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b3dbdd;
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .game[data-touch='true'] .pause-menu .phone-help {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    font-size: 12px;
+  }
+  .game[data-touch='true'] .pause-menu .pause-menu__settings {
+    grid-row: 2/4;
+  }
+}

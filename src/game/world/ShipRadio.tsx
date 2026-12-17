@@ -7,13 +7,13 @@ import {
 } from 'react'
 import { RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { Bone, CanvasTexture, SRGBColorSpace, Vector3, type Group } from 'three'
+import { CanvasTexture, SRGBColorSpace, Vector3, type Group } from 'three'
 import { RADIO_TRACKS } from '../radioTracks'
 import { RADIO_BUTTONS, type RadioAction } from '../radioControls'
 import { RADIO_POSITION, type StationTarget } from '../interaction/station'
 import { useShipRadio } from '../useShipRadio'
 import { useHandInteraction } from './useHandInteraction'
-import { positionRadioSleeveEnd } from './handSleeve'
+import { createRadioReach } from './handSleeve'
 import { StaticPanels, type StaticPanel } from './StaticPanels'
 import {
   RADIO_ACTUATION_TIME,
@@ -84,13 +84,7 @@ export function ShipRadio({
   const hand = useRef<Group>(null)
   const handModel = useHandInteraction('radio')
   const buttonContact = useRef(new Vector3())
-  const sleeveTarget = useRef(new Vector3())
-  const sleeveEnd = useMemo(() => {
-    const bone = handModel.scene.getObjectByName('RADIO_SLEEVE_END')
-    if (!(bone instanceof Bone))
-      throw new Error('Missing radio sleeve end bone')
-    return bone
-  }, [handModel])
+  const aimReach = useMemo(() => createRadioReach(handModel), [handModel])
   const keys = useRef(new Map<RadioAction, Group>())
   const gesture = useRef({
     elapsed: 1,
@@ -250,8 +244,8 @@ export function ShipRadio({
         button.position[2] + RADIO_BUTTON_DEPTH / 2,
       )
     }
-    handModel.sample(
-      'radio_press',
+    aimReach(
+      camera,
       reduced.current
         ? Math.max(
             PHYSICAL_CONTACT_DELAY,
@@ -259,7 +253,6 @@ export function ShipRadio({
           )
         : pose.elapsed,
     )
-    positionRadioSleeveEnd(sleeveEnd, camera, sleeveTarget.current)
     // The key follows the exported button track, so skin and key share a curve.
     const key = keys.current.get(pose.action)
     const anchor = handModel.anchors.button

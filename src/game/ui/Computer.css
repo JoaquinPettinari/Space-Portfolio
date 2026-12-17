@@ -90,9 +90,82 @@
 }
 
 .relay-locked {
-  padding: 28px;
-  border: 1px solid #3eb5c0;
-  background: #051820;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 27px 34px;
+  border: 1px solid #208497;
+  border-radius: 12px 3px;
+  color: #c4e8ef;
+  background:
+    linear-gradient(106deg, #01151c 45%, #01161b50),
+    url('/textures/cruz-del-sur/orbital-vista.webp') center 66% / cover;
+}
+.relay-locked h2,
+.relay-locked strong {
+  color: var(--terminal-amber);
+}
+.forward-terminal .relay-locked h2,
+.relay-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.forward-terminal .relay-locked h2 {
+  font:
+    700 25px/1.2 'Rajdhani',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+.forward-terminal .relay-locked p {
+  max-width: 60ch;
+  color: var(--terminal-muted);
+  margin: 13px 0 0;
+}
+.forward-terminal .relay-locked .relay-location {
+  margin-top: auto;
+  max-width: none;
+  padding-top: 16px;
+  border-top: 1px solid var(--terminal-border);
+  font-size: 14px;
+}
+.relay-location svg {
+  color: var(--terminal-accent);
+}
+.relay-circuits {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+.relay-circuits span {
+  display: grid;
+  gap: 6px 12px;
+  grid-template-columns: auto 1fr;
+  width: 166px;
+  padding: 16px;
+  border: 1px solid #8c5a3f;
+  border-radius: 6px 2px;
+  color: #ffbf77;
+  background: #201b19e8;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.relay-circuits [data-connected='true'] {
+  color: #61ffcf;
+  background: #032721e8;
+  border-color: #299d86;
+}
+.relay-circuits svg {
+  grid-row: span 2;
+  align-self: center;
+}
+.relay-circuits b {
+  font-size: 11px;
+  letter-spacing: 0.1em;
 }
 .physical-terminal .desktop-bar {
   flex-wrap: wrap;
@@ -166,4 +239,292 @@
   letter-spacing: 0.08em;
   font-size: 19px;
   text-transform: uppercase;
+}
+
+/* Shared screen furniture. The physical bezel and the DOM share the slot number. */
+.physical-archive .desktop:has(> .monitor-bar) {
+  --terminal-bg: #020e14;
+  --terminal-surface: #06242e;
+  --terminal-text: #eef9ff;
+  --terminal-muted: #b2d7e5;
+  --terminal-accent: #39f4ff;
+  --terminal-secondary: #8edbea;
+  --terminal-border: #205462;
+  --monitor-glass: linear-gradient(122deg, #092632a8, #031720ed 65%, #072633ba);
+  --monitor-selection: linear-gradient(105deg, #003541, #075265 65%, #05333f);
+  --monitor-highlight:
+    inset 4px 0 #36faff, inset -3px 0 #36faff, inset 0 0 15px #00e4ff65,
+    0 0 11px #00ebff25;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--terminal-bg);
+  color: var(--terminal-text);
+  box-shadow: inset 0 0 0 1px #408493;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.physical-archive .desktop .monitor-bar {
+  position: relative;
+  flex: 0 0 72px;
+  padding: 0 22px;
+  gap: 22px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  border-top: 0;
+  border-bottom: 1px solid #1a5968;
+  background: linear-gradient(
+    135deg,
+    #041219 17%,
+    #05222d 56%,
+    #07323b 65%,
+    #03151def 65.2%,
+    #010e14
+  );
+  box-shadow: none;
+  text-transform: uppercase;
+  color: var(--terminal-text);
+}
+.monitor-bar::before,
+.desktop:has(> .monitor-bar) .desktop-footer::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #368597,
+    #2f6878 22%,
+    #a8faff 51%,
+    #285e6d 80%,
+    #438da0
+  );
+  box-shadow: 0 0 8px #39def670;
+  pointer-events: none;
+}
+.desktop:has(> .monitor-bar) .desktop-footer::after {
+  inset: auto 0 0;
+}
+.monitor-title > svg,
+.monitor-link svg {
+  filter: drop-shadow(0 0 4px #14e9f67a);
+}
+.monitor-bar .monitor-brand,
+.monitor-title,
+.monitor-link,
+.monitor-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.physical-archive .monitor-bar .monitor-brand {
+  color: #edfdff;
+  padding: 0;
+  text-align: left;
+  font:
+    700 20px/1.05 'Rajdhani',
+    sans-serif;
+  letter-spacing: 0.065em;
+}
+.monitor-bar small {
+  display: block;
+  margin-top: 2px;
+  font:
+    500 12px/1.4 'Inter',
+    sans-serif;
+  color: #8fcfdf;
+  letter-spacing: 0.095em;
+}
+.monitor-title {
+  padding-left: 22px;
+  border-left: 1px solid #31c7d8;
+  color: var(--terminal-accent);
+}
+.physical-archive .desktop .monitor-bar h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font:
+    700 23px/1.1 'Rajdhani',
+    sans-serif;
+  color: inherit;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #0ad8ff38;
+}
+.monitor-slot {
+  margin-left: auto;
+  margin-right: 14px;
+  font:
+    600 13px ui-monospace,
+    monospace;
+  color: #a1d3db;
+  letter-spacing: 0.08em;
+}
+.monitor-slot::before {
+  content: '';
+  width: 4px;
+  height: 11px;
+  transform: skewX(-28deg);
+  background: var(--terminal-accent);
+  box-shadow:
+    -7px 0 #30aebd,
+    -14px 0 #235d70;
+}
+.physical-archive .desktop-bar > .monitor-link {
+  display: flex;
+  margin-left: auto;
+  padding: 7px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--terminal-amber);
+  border: 1px solid currentColor;
+  background: #00141b;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.physical-archive .desktop-bar > .monitor-link[data-online='true'] {
+  color: #47ffdc;
+  border-color: #167567;
+  background: linear-gradient(90deg, #02312e, #011516);
+}
+.forward-terminal .physical-archive .desktop:has(> .monitor-bar) {
+  background: #010e13;
+}
+.forward-terminal .desktop .monitor-bar {
+  min-height: 0;
+  flex-basis: 60px;
+  margin: 9px 15px 0;
+  padding: 0 21px;
+  gap: 39px;
+  border: 0;
+  isolation: isolate;
+  background: linear-gradient(135deg, #043545, #1caabc 40%, #06313b 70%);
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
+}
+.forward-terminal .monitor-bar::before {
+  inset: 1px;
+  height: auto;
+  z-index: -1;
+  clip-path: inherit;
+  background: linear-gradient(
+    135deg,
+    #011016 19%,
+    #03242d 55%,
+    #021a22 66%,
+    #010e13 66.2%
+  );
+  box-shadow: none;
+}
+.forward-terminal .monitor-brand > div,
+.forward-terminal .monitor-title {
+  border-left: 1px solid #1b8999;
+  padding-left: 15px;
+}
+.forward-terminal .monitor-brand svg {
+  width: 41px;
+}
+.forward-terminal .monitor-title {
+  padding-left: 31px;
+  gap: 21px;
+}
+.forward-terminal .desktop .monitor-bar h1 {
+  font-weight: 600;
+  font-size: 24px;
+  color: #21f6ff;
+  text-shadow: 0 0 12px #08f4ff65;
+}
+.forward-terminal .monitor-title > svg {
+  color: #1dffff;
+}
+.forward-terminal .desktop-bar > .monitor-link {
+  font:
+    600 16px/1 'Rajdhani',
+    sans-serif;
+  letter-spacing: 0.055em;
+  min-width: 182px;
+  justify-content: space-between;
+}
+.forward-terminal .monitor-link::before {
+  width: 10px;
+  height: 10px;
+}
+.monitor-link::before,
+.archive-online i {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.physical-archive .desktop:has(> .monitor-bar) .desktop-footer {
+  position: relative;
+  flex: 0 0 42px;
+  border-top: 1px solid #194a58;
+  padding: 0 20px;
+  color: var(--terminal-muted);
+  background: linear-gradient(105deg, #031821, #020e14 65%, #031a23);
+}
+.physical-archive .desktop-footer > .return-keys {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.return-keys kbd {
+  padding: 2px 6px;
+  border: 1px solid #428697;
+  border-radius: 4px;
+  font:
+    600 13px ui-monospace,
+    monospace;
+  color: #dbffff;
+  background: #06232e;
+}
+.physical-archive .desktop:has(> .monitor-bar) .desktop-footer button {
+  border: 1px solid #337584;
+  border-radius: 3px;
+  background: var(--monitor-glass);
+  color: #d2faff;
+  font-size: 14px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.physical-archive .desktop:has(> .monitor-bar) .desktop-footer button:hover {
+  background: #075266;
+  border-color: var(--terminal-accent);
+}
+.physical-archive .desktop:has(> .monitor-bar) :focus-visible {
+  outline: 2px solid #8bfbff;
+  outline-offset: 2px;
+}
+/* Keep the circular portrait inside the instrument frame. */
+.archive-portrait,
+.personal-home-profile .personal-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 158px;
+  background: radial-gradient(ellipse at 40% 85%, #106579, #062630 80%);
+  border: 1px solid #48bdcb;
+  box-shadow: inset 0 0 19px #1bdff826;
+  border-radius: 10px 3px;
+  overflow: hidden;
+}
+.archive-portrait img,
+.personal-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  clip-path: circle(47% at 49.5% 50.5%);
 }

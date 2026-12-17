@@ -20,14 +20,16 @@ it('shows real objectives, completed state and current room map without stealing
   expect(
     document.querySelectorAll('.held-progress i[data-filled="true"]'),
   ).toHaveLength(0)
-  expect(screen.getByText(/Objective: Verify crew identity/)).toBeVisible()
+  expect(screen.getByText('Current objective').parentElement).toHaveTextContent(
+    'Verify crew identity',
+  )
   expect(
     screen.getByRole('img', { name: /CRUZ DEL SUR current deck map/ }),
   ).toBeVisible()
   expect(screen.queryByRole('button')).not.toBeInTheDocument()
   expect(screen.getByText('T · Lower tablet')).toBeVisible()
   expect(screen.queryByText(/R ·/)).not.toBeInTheDocument()
-  expect(screen.getByText('Arrival deck · Crew Access')).toBeVisible()
+  expect(screen.getAllByText('Arrival deck · Crew Access')).toHaveLength(2)
   expect(screen.getByText('Bridge · Port archive console')).toBeVisible()
   expect(screen.getByText('Bridge · Starboard communications')).toBeVisible()
   expect(screen.getByText('Bridge · Personal workstation')).toBeVisible()
@@ -67,7 +69,68 @@ it('keeps completed objectives visible when guidance is skipped', () => {
     />,
   )
   expect(screen.getByText('Free exploration · Guidance paused')).toBeVisible()
+  expect(document.querySelector('.held-map-target')).toBeNull()
+  expect(document.querySelector('[aria-current="step"]')).toBeNull()
   expect(
     screen.getByRole('list', { name: 'Mission progress' }).children,
   ).toHaveLength(5)
+})
+
+it('points at the relay until all three channels are online, then at communications', () => {
+  const state: ProtocolState = {
+    version: 1,
+    completed: ['lighting', 'crew', 'tactical', 'archives'],
+    guidance: 'active',
+    relay: ['power', 'signal'],
+  }
+  const { rerender } = render(
+    <HeldTabletDisplay
+      state={state}
+      currentObjective={getCurrentObjective(state)}
+    />,
+  )
+  expect(screen.getByText('RELAY')).toHaveAttribute('fill', '#ffbd56')
+  expect(screen.getByText('Next waypoint').parentElement).toHaveTextContent(
+    'Relay Patch Panel',
+  )
+  expect(screen.getByText('2 / 3')).toBeVisible()
+  const connected: ProtocolState = { ...state, relay: [...state.relay, 'sync'] }
+  rerender(
+    <HeldTabletDisplay
+      state={connected}
+      currentObjective={getCurrentObjective(connected)}
+    />,
+  )
+  expect(screen.getByText('COMMS')).toHaveAttribute('fill', '#ffbd56')
+  expect(screen.getByText('Next waypoint').parentElement).toHaveTextContent(
+    'Starboard communications',
+  )
+  expect(screen.getByText('3 / 3')).toBeVisible()
+})
+
+it('keeps the deck visible without a false destination when all five tasks are done', () => {
+  const state: ProtocolState = {
+    version: 1,
+    completed: [
+      'lighting',
+      'crew',
+      'tactical',
+      'archives',
+      'uplink',
+      'dossier',
+    ],
+    relay: ['power', 'signal', 'sync'],
+    guidance: 'active',
+  }
+  const { container } = render(
+    <HeldTabletDisplay
+      state={state}
+      currentObjective={getCurrentObjective(state)}
+    />,
+  )
+  expect(screen.getByText('Protocol complete')).toBeVisible()
+  expect(screen.getByText('100%')).toBeVisible()
+  expect(screen.getByRole('img', { name: /current deck map/ })).toBeVisible()
+  expect(container.querySelector('.held-map-target')).toBeNull()
+  expect(screen.queryByText('Next waypoint')).toBeNull()
 })

@@ -3,7 +3,7 @@ import { snapshot } from './helpers/game'
 
 test.setTimeout(180_000)
 
-test('development skips downloads and Escape can replay without resetting the mission', async ({
+test('development shows the approach and Escape can replay without resetting the mission', async ({
   page,
 }) => {
   const errors: string[] = []
@@ -14,10 +14,21 @@ test('development skips downloads and Escape can replay without resetting the mi
       movies.push(request.url())
   })
   await page.goto('/')
+  const video = page.locator('video.docking-intro__video')
+  await expect(video).toBeVisible({ timeout: 30_000 })
+  await expect
+    .poll(() =>
+      video.evaluate((element: HTMLVideoElement) => element.currentTime),
+    )
+    .toBeGreaterThan(0.2)
+  expect(movies.length).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Skip introduction' }).click()
+  await expect(page.locator('.arrival-load:visible')).toContainText(
+    'INITIALIZING SYSTEMS',
+  )
   await expect(page.getByLabel('Game controls')).toBeVisible({
     timeout: 90_000,
   })
-  expect(movies).toEqual([])
   await expect(page.locator('video.docking-intro__video')).toHaveCount(0)
   await page.locator('canvas').click({ position: { x: 500, y: 500 } })
   await expect
@@ -35,7 +46,6 @@ test('development skips downloads and Escape can replay without resetting the mi
   await expect(page.locator('[data-intro-phase]')).toHaveCount(0, {
     timeout: 60_000,
   })
-  expect(movies.length).toBeGreaterThan(0)
   expect((await snapshot(page)).session.protocol.completed).toEqual(
     before.session.protocol.completed,
   )

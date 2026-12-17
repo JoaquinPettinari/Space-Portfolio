@@ -8,6 +8,7 @@ import {
   Scene,
 } from 'three'
 import { Interaction } from './Interaction'
+import { TouchInput } from '../player/touchInput'
 
 const runtime = vi.hoisted(() => ({ frame: () => {} }))
 const scene = new Scene()
@@ -30,6 +31,7 @@ beforeEach(() => {
 
 it('hides the relay hint and ignores E until archive availability, including a stale frame target', () => {
   const props = {
+    touchInput: { current: new TouchInput() },
     active: true,
     mode: 'walking' as const,
     onTarget: vi.fn(),
@@ -50,10 +52,14 @@ it('hides the relay hint and ignores E until archive availability, including a s
   expect(props.onTarget).toHaveBeenLastCalledWith('relay')
   fireEvent.keyDown(window, { code: 'KeyE' })
   expect(props.onMode).toHaveBeenCalledExactlyOnceWith('relay')
+  props.onMode.mockClear()
+  act(() => props.touchInput.current.interact())
+  expect(props.onMode).toHaveBeenCalledExactlyOnceWith('relay')
 
   props.onMode.mockClear()
   rerender(<Interaction {...props} relayEnabled={false} />)
   // No new raycast yet: the target ref still holds the previous relay hit.
+  act(() => props.touchInput.current.interact())
   fireEvent.keyDown(window, { code: 'KeyE' })
   expect(props.onMode).not.toHaveBeenCalled()
   act(() => runtime.frame())

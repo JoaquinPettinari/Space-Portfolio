@@ -5,7 +5,7 @@ import { TRANSITION_CENTER } from './bridgePlacement'
 import { prepareTransitionModel, TRANSITION_ASSET } from './transitionModel'
 
 /** World-space master: preview lights stay in Blender; collision stays structural. */
-export function TransitionShelves() {
+export function TransitionShelves({ visible }: { visible: boolean }) {
   const { scene } = useGLTF(TRANSITION_ASSET)
   const environment = useContext(ArrivalEnvironmentContext)
   const model = useMemo(() => prepareTransitionModel(scene), [scene])
@@ -22,7 +22,7 @@ export function TransitionShelves() {
   return (
     <group name="transition-shelves-master">
       <Bvh indirect>
-        <primitive object={model.root} dispose={null} />
+        <primitive object={model.root} visible={visible} dispose={null} />
       </Bvh>
       <pointLight
         name="transition-ceiling-fill"

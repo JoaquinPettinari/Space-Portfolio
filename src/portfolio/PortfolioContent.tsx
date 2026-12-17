@@ -4,6 +4,8 @@ import { education, experience, profile, projects } from '../data/portfolio'
 import { projectImages } from '../data/projectImages'
 import {
   House,
+  FileDown,
+  ChevronRight,
   Layers,
   BriefcaseBusiness,
   GraduationCap,
@@ -12,6 +14,7 @@ import {
 import { EducationRecords } from './EducationRecords'
 import { ServiceRecord } from './ServiceRecord'
 import { ProjectDetail } from './ProjectDetail'
+import { ProjectCover } from './ProjectCover'
 import { ArchiveOverview } from './ArchiveOverview'
 import { ContactForm } from '../contact/ContactForm'
 
@@ -23,6 +26,12 @@ const sections: Section[] = [
   'Service Record',
   'Training',
   'Contact',
+]
+const archiveSections: Section[] = [
+  'Projects',
+  'Profile',
+  'Service Record',
+  'Training',
 ]
 const sectionIcons = {
   Profile: House,
@@ -54,7 +63,9 @@ export function PortfolioContent({
   const titleId = headingId ?? generatedId
   const heading = useRef<HTMLHeadingElement>(null)
   const mounted = useRef(false)
-  const [section, setSection] = useState<Section>('Profile')
+  const [section, setSection] = useState<Section>(
+    physical ? 'Projects' : 'Profile',
+  )
   const [projectId, setProjectId] = useState<string | null>(null)
   const project = projects.find((item) => item.id === projectId)
   const openSection = (next: Section) => {
@@ -74,26 +85,37 @@ export function PortfolioContent({
   return (
     <div className="portfolio-browser">
       <nav className="desktop-nav" aria-label="Portfolio sections">
-        {sections
-          .filter((item) => !physical || item !== 'Contact')
-          .map((item) => {
-            const Icon = sectionIcons[item]
-            return (
-              <button
-                key={item}
-                aria-pressed={section === item}
-                onClick={() => openSection(item)}
-              >
-                {physical && <Icon size={21} aria-hidden="true" />}
-                {physical ? screenLabels[item] : item}
-              </button>
-            )
-          })}
+        {(physical ? archiveSections : sections).map((item) => {
+          const Icon = sectionIcons[item]
+          return (
+            <button
+              key={item}
+              aria-pressed={section === item}
+              onClick={() => openSection(item)}
+            >
+              {physical && (
+                <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              )}
+              {physical ? screenLabels[item] : item}
+            </button>
+          )
+        })}
         {physical && (
-          <span className="archive-online">
-            <i />
-            Archive online
-          </span>
+          <>
+            <a
+              aria-label="Download CV (PDF)"
+              href={crewDossier.href}
+              download
+              onClick={() => onActivity?.('dossier')}
+            >
+              <FileDown size={24} strokeWidth={1.6} aria-hidden="true" />
+              Download CV
+            </a>
+            <span className="archive-online">
+              <i />
+              Archive online
+            </span>
+          </>
         )}
       </nav>
       <section
@@ -117,7 +139,6 @@ export function PortfolioContent({
         </h2>
         {section === 'Profile' && physical && (
           <ArchiveOverview
-            onDownload={() => onActivity?.('dossier')}
             onProject={(id) => {
               setSection('Projects')
               setProjectId(id)
@@ -153,9 +174,7 @@ export function PortfolioContent({
             <p>{profile.languages}</p>
           </>
         )}
-        {section === 'Service Record' && physical && (
-          <ServiceRecord onDownload={() => onActivity?.('dossier')} />
-        )}
+        {section === 'Service Record' && physical && <ServiceRecord />}
         {section === 'Service Record' && !physical && (
           <>
             <p className="desktop-description">
@@ -217,14 +236,18 @@ export function PortfolioContent({
                   onActivity?.('archives')
                 }}
               >
-                <img
-                  className="project-thumbnail"
-                  src={projectImages[item.id][0].src}
-                  alt=""
-                  width={projectImages[item.id][0].width}
-                  height={projectImages[item.id][0].height}
-                  loading="lazy"
-                />
+                {physical ? (
+                  <ProjectCover id={item.id} />
+                ) : (
+                  <img
+                    className="project-thumbnail"
+                    src={projectImages[item.id][0].src}
+                    alt=""
+                    width={projectImages[item.id][0].width}
+                    height={projectImages[item.id][0].height}
+                    loading="lazy"
+                  />
+                )}
                 <small>{item.category}</small>
                 <strong>{item.title}</strong>
                 <span>{item.summary}</span>
@@ -236,7 +259,13 @@ export function PortfolioContent({
                   </div>
                 )}
                 <span className="project-open">
-                  {physical ? 'Open record →' : 'View project →'}
+                  {physical ? (
+                    <>
+                      Open record <ChevronRight size={17} aria-hidden="true" />
+                    </>
+                  ) : (
+                    'View project →'
+                  )}
                 </span>
               </button>
             ))}

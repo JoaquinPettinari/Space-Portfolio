@@ -10,13 +10,9 @@
 .crew-identity-record {
   border: 1px solid #438fa0;
   border-radius: 20px 3px 20px 3px;
-  background:
-    linear-gradient(135deg, #2a627529, transparent 50%),
-    radial-gradient(ellipse at 80% 0, #12556a80, transparent 65%),
-    linear-gradient(145deg, #04202ce8, #02131cef);
-  box-shadow:
-    inset 0 1px 0 #9ff3ff25,
-    inset 0 -2px 0 #00d9e622;
+  border-top-color: #5fa6b6;
+  /* The three glass gradients are baked once, away from the first scan. */
+  background: #05212b url('./crew-glass.webp') center / 100% 100%;
 }
 .crew-reader-display {
   display: flex;
@@ -45,10 +41,8 @@
   height: 155px;
   border: 1px solid #3bb9cf;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #139cb430, transparent 70%);
-  box-shadow:
-    0 0 0 10px #42e8f50d,
-    0 0 0 20px #42e8f507;
+  background: #08303c;
+  outline: 10px solid #42e8f50d;
   color: #6ae9ff;
 }
 .crew-reader-display[data-verified='true'] .crew-card-symbol,
@@ -62,7 +56,7 @@
   width: 110px;
   height: 3px;
   background: #dcffff;
-  box-shadow: 0 0 9px 2px #4edfff;
+  outline: 3px solid #4edfff66;
   animation: crew-card-read ease-in-out both;
 }
 @keyframes crew-card-read {
@@ -116,12 +110,9 @@
 .crew-identity-person img {
   box-sizing: border-box;
   width: 96px;
-  height: 110px;
-  object-fit: cover;
-  border: 1px solid #65ddf0;
-  border-radius: 14px 2px 14px 2px;
-  padding: 3px;
-  background: #083043;
+  height: 96px;
+  object-fit: contain;
+  clip-path: circle(47% at 49.5% 50.5%);
 }
 .crew-identity h2 {
   font-size: 24px;
@@ -178,8 +169,7 @@
   margin: 0;
   border: 1px solid #45d9e3;
   border-radius: 10px 2px;
-  background: linear-gradient(115deg, #063038, #06313b70);
-  box-shadow: inset 0 0 18px #00eddd16;
+  background: #08303a;
   color: #55f2e2;
   font-size: 18px;
   font-weight: 600;
@@ -218,11 +208,14 @@
     animation: none;
   }
 }
+/* Avoid first-use blur passes while Chromium rasterizes this 3D panel. */
 .crew-terminal .desktop {
-  background:
-    radial-gradient(ellipse at top right, #0d3d4b, transparent 65%), #03111b;
+  box-shadow: none;
+  background: #04161f;
 }
 .crew-terminal .desktop .desktop-bar {
+  box-shadow: none;
+  background: #041d22;
   height: 72px;
   color: #b7dfeb;
   border-color: #2c7586;

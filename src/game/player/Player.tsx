@@ -1,5 +1,6 @@
 import { useReducedMotionRef } from '../useReducedMotionRef'
-import { useEffect, useEffectEvent, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
+import { touchWalkingFov, type TouchInput } from './touchInput'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   CapsuleCollider,
@@ -25,15 +26,17 @@ import {
 } from '../interaction/station'
 
 export function Player({
+  touchInput,
   active,
   mode,
   transitioning,
   onRest,
 }: {
+  touchInput?: RefObject<TouchInput>
   active: boolean
   mode: StationMode
   transitioning: boolean
-  onRest: () => void
+  onRest: (from: Vector3) => void
 }) {
   const body = useRef<RapierRigidBody>(null)
   const anchor = useRef<Group>(null)
@@ -50,6 +53,7 @@ export function Player({
     previousMode: 'walking' as StationMode,
     returnRotation: new Quaternion(),
     startPosition: new Vector3(),
+    startFov: 65,
     startRotation: new Quaternion(),
     endRotation: new Quaternion(),
     destination: new Vector3(),
@@ -123,14 +127,16 @@ export function Player({
     camera.getWorldDirection(forward)
     forward.y = 0
     forward.normalize()
+    const stick = touchInput?.current
     calculateMovement(
       move,
       forward,
       keys.current,
       active && mode === 'walking' && !transitioning,
+      stick,
     )
     let verticalSpeed = body.current.linvel().y
-    const requested = jump.current.takeRequest()
+    const requested = jump.current.takeRequest() || stick?.takeJump()
     if (
       requested &&
       active &&
@@ -158,16 +164,24 @@ export function Player({
     body.current.setLinvel({ x: move.x, y: verticalSpeed, z: move.z }, true)
   })
 
-  useFrame((_, delta) => {
+  const walkingFov = touchInput
+    ? touchWalkingFov(size.width / Math.max(1, size.height))
+    : 65
+  useFrame(({ camera }, delta) => {
     if (!anchor.current) return
     const state = pose.current
     const aspect = size.width / Math.max(1, size.height)
-    const fov =
-      camera instanceof PerspectiveCamera ? camera.getEffectiveFOV() : 65
+    const perspective = camera instanceof PerspectiveCamera ? camera : null
+    const fov = touchInput
+      ? mode === 'walking'
+        ? walkingFov
+        : 65
+      : (perspective?.getEffectiveFOV() ?? 65)
     if (mode !== state.previousMode) {
       if (state.previousMode === 'walking')
         state.returnRotation.copy(camera.quaternion)
       state.startPosition.copy(camera.position)
+      state.startFov = perspective?.fov ?? 65
       state.startRotation.copy(camera.quaternion)
       if (mode === 'walking') {
         state.endRotation.copy(state.returnRotation)
@@ -185,17 +199,28 @@ export function Player({
     }
     if (mode === 'walking') anchor.current.getWorldPosition(state.destination)
     else setStationFocus(state.destination, mode, aspect, fov)
+    if (transitioning) state.elapsed += delta
+    const t =
+      !transitioning || reducedMotion.current
+        ? 1
+        : Math.min(state.elapsed / 0.65, 1)
+    const eased = t * t * (3 - 2 * t)
+    if (touchInput && perspective) {
+      const lens =
+        t === 1 ? fov : state.startFov + (fov - state.startFov) * eased
+      if (perspective.fov !== lens) {
+        perspective.fov = lens
+        perspective.updateProjectionMatrix()
+      }
+    }
     if (transitioning) {
-      state.elapsed += delta
-      const t = reducedMotion.current ? 1 : Math.min(state.elapsed / 0.65, 1)
-      const eased = t * t * (3 - 2 * t)
       camera.position.lerpVectors(state.startPosition, state.destination, eased)
       camera.quaternion.slerpQuaternions(
         state.startRotation,
         state.endRotation,
         eased,
       )
-      if (t === 1) onRest()
+      if (t === 1) onRest(state.startPosition)
       return
     }
     // Rapier interpolates the rendered transform before this callback.

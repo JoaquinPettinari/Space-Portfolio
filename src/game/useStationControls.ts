@@ -2,6 +2,7 @@ import { developmentCaptureMode } from '../config/development'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { StationMode, StationTarget } from './interaction/station'
 import { tabletTransition, type TabletMode } from './tablet'
+import { TouchInput } from './player/touchInput'
 
 type StationControlOptions = {
   suspended: boolean
@@ -19,7 +20,11 @@ export function useStationControls({
   onModeChange,
 }: StationControlOptions) {
   const captureMode = developmentCaptureMode()
-  const [active, setActive] = useState(false)
+  const [touch] = useState(
+    () => window.matchMedia?.('(pointer: coarse)').matches ?? false,
+  )
+  const touchInput = useRef(new TouchInput())
+  const [captured, setActive] = useState(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
   const [mode, setMode] = useState<StationMode>('walking')
@@ -31,10 +36,13 @@ export function useStationControls({
   const expectedUnlock = useRef(false)
   const escapeAction = useRef<'exit' | 'pause' | 'resume' | null>(null)
   const captureRef = useRef<(() => void) | null>(null)
-  const playing = active && !suspended
-  // The held tablet never takes ownership of the mouse.
-  const tabletOpen = false
   const tabletRaised = tabletMode !== 'lowered'
+  const tabletOpen = touch && tabletRaised
+  // Touch has no Pointer Lock lifecycle. A visible walking HUD owns input.
+  const active = touch
+    ? ready && mode === 'walking' && !showMouseHint
+    : captured
+  const playing = active && !suspended && !tabletOpen
 
   useEffect(() => {
     if (suspended && document.pointerLockElement) {
@@ -52,7 +60,7 @@ export function useStationControls({
     setTarget(null)
     setTransitioning(true)
     setMode(next)
-    if (next !== 'walking') {
+    if (!touch && next !== 'walking') {
       setActive(false)
       expectedUnlock.current = true
       document.exitPointerLock()
@@ -63,7 +71,7 @@ export function useStationControls({
     explicitPause.current = false
     setShowMouseHint(false)
     setTabletMode('held')
-    if (!active) captureRef.current?.()
+    if (!touch && !active) captureRef.current?.()
   }
   const resumeWalking = () => {
     setTabletMode('lowered')
@@ -71,20 +79,19 @@ export function useStationControls({
     setShowMouseHint(false)
     setError('')
     if (mode !== 'walking') changeMode('walking')
-    captureRef.current?.()
+    if (!touch) captureRef.current?.()
   }
   const openArchive = () => changeMode('computer')
   const toggleTablet = useEffectEvent(() => {
     if (suspended || !ready || transitioning || mode !== 'walking') return
     if (tabletMode === 'lowered') onTabletOpened()
     setTabletMode(tabletTransition(tabletMode, 'toggle'))
-    if (tabletOpen) captureRef.current?.()
   })
   const walkWithTablet = () => {
     setTabletMode(tabletTransition(tabletMode, 'resume'))
     explicitPause.current = false
     setShowMouseHint(false)
-    captureRef.current?.()
+    if (!touch) captureRef.current?.()
   }
   const pauseStation = () => {
     setTabletMode('lowered')
@@ -182,8 +189,8 @@ export function useStationControls({
     expectedUnlock.current = true
     escapeAction.current = null
     if (mode === 'walking' && !tabletOpen)
-      setShowMouseHint(!captureMode || explicitPause.current)
-    document.exitPointerLock()
+      setShowMouseHint(touch || !captureMode || explicitPause.current)
+    if (!touch) document.exitPointerLock()
   })
 
   useEffect(() => {
@@ -210,6 +217,8 @@ export function useStationControls({
   }, [])
 
   return {
+    touch,
+    touchInput,
     active,
     ready,
     error,

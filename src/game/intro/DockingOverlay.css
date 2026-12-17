@@ -123,6 +123,32 @@
   color: #fff;
   cursor: pointer;
 }
+.docking-intro__skip {
+  position: absolute;
+  z-index: 11;
+  right: 6vw;
+  top: max(20px, 5vh);
+  padding: 9px 15px;
+  color: #dcffff;
+  background: #02161ed9;
+  border: 1px solid #4299a4;
+  border-radius: 5px;
+  font:
+    600 15px/1.2 Rajdhani,
+    sans-serif;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.docking-intro__skip:is(:hover, :focus-visible) {
+  border-color: var(--terminal-accent);
+  background: #08353d;
+}
+@media (max-width: 480px) {
+  .docking-intro__skip {
+    top: 68px;
+  }
+}
 @keyframes docking-fade {
   from {
     opacity: 0;
@@ -153,5 +179,105 @@
   }
   to {
     opacity: 1;
+  }
+}
+.phone-read {
+  display: none;
+}
+@media (pointer: coarse) {
+  .phone-read {
+    display: block;
+    position: fixed;
+    z-index: 10001;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    font:
+      600 16px Rajdhani,
+      sans-serif;
+    letter-spacing: 0.035em;
+    color: #affff9;
+    background: #021015d6;
+    border: 1px solid #388486;
+    border-radius: 7px;
+    padding: 10px 16px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .docking-intro__skip {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    min-height: 44px;
+  }
+  .docking-intro__caption {
+    bottom: max(12%, 52px);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .docking-intro {
+    background:
+      radial-gradient(ellipse at 50% 51%, #112338, transparent 68%), #02090d;
+  }
+  .docking-intro__video,
+  .docking-intro__poster {
+    height: 65vw;
+    top: 48%;
+    transform: translateY(-50%);
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 16% 84%, transparent);
+  }
+  .docking-intro__caption {
+    bottom: 16%;
+    margin: 0;
+    color: #eafdff;
+    font:
+      700 19px/1.6 Rajdhani,
+      sans-serif;
+    letter-spacing: 0.1em;
+  }
+  .docking-intro__caption span {
+    font:
+      13px 'Share Tech Mono',
+      monospace;
+    letter-spacing: 0.18em;
+    color: #6bfff8;
+  }
+  .docking-intro .arrival-load {
+    background:
+      radial-gradient(ellipse 90% 48% at 60% 40%, #172b43, transparent), #020a0f;
+    padding-bottom: max(12vh, 88px);
+  }
+  .docking-intro .arrival-load::before {
+    content: '';
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 100%;
+    height: 58vw;
+    background: url('/images/cruz-orbit.jpg') center/cover no-repeat;
+    mask-image: linear-gradient(transparent, black 23% 77%, transparent);
+  }
+  .arrival-load__footer,
+  .arrival-load__identity {
+    position: relative;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .phone-read {
+    left: 4vw;
+    transform: none;
+    bottom: auto;
+    top: max(12px, env(safe-area-inset-top));
+  }
+  .docking-intro .arrival-load__identity {
+    align-self: flex-end;
+  }
+  .docking-intro[data-intro-phase='loading-exterior'] .arrival-load__identity {
+    visibility: hidden;
+  }
+  .docking-intro__caption {
+    bottom: 4%;
+    margin: 0;
   }
 }

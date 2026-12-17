@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="192" viewBox="0 0 384 64">
+  <defs>
+    <linearGradient id="titanium" x2=".98" y2=".18">
+      <stop stop-color="#1a191b"/><stop offset=".22" stop-color="#554b43"/>
+      <stop offset=".48" stop-color="#292a2c"/><stop offset=".82" stop-color="#49413e"/>
+      <stop offset="1" stop-color="#151518"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#d8ab7a"/><stop offset=".08" stop-color="#655b53"/>
+      <stop offset=".2" stop-color="#302e2d"/><stop offset=".8" stop-color="#1a1a1b"/>
+      <stop offset="1" stop-color="#080b0c"/>
+    </linearGradient>
+    <pattern id="grain" width="39" height="3.5" patternUnits="userSpaceOnUse">
+      <path d="M2 .4h13M17 2h18M8 3h10" stroke="#d2c5ad" opacity=".14" stroke-width=".28"/>
+      <path d="M15 1h19M1 2h9" stroke="#120f0e" opacity=".45" stroke-width=".3"/>
+    </pattern>
+    <path id="ribs" d="M0 0l-2 4M4 0L2 4M8 0L6 4M12 0l-2 4" stroke-width="2.3"/>
+    <g id="bolt">
+      <circle r="2.38" fill="#141316" stroke="#85715b" stroke-width=".42"/>
+      <circle r="1.4" fill="#4a4441"/><path d="M-1 1l2-2" stroke="#0a0b0b" stroke-width=".8"/>
+    </g>
+    <g id="rail">
+      <rect width="384" height="20" fill="url(#edge)"/>
+      <path d="M1 4h52l6-3h81l7 4h90l7-4h81l6 3h52v12h-55l-3 2h-87l-5-4h-82l-5 4H59l-3-2H1Z" fill="url(#titanium)" stroke="#191718" stroke-width=".85"/>
+      <path d="M4 4h49l6-3h81l7 4h90l7-4h81l6 3h49" fill="none" stroke="#c6ac92" stroke-width=".65"/>
+      <path d="M28 16h29l3 2h87l4-4h82l5 4h87l3-2h29" fill="none" stroke="#796353" stroke-width=".6"/>
+      <rect width="384" height="20" fill="url(#grain)"/>
+      <use xlink:href="#bolt" x="39" y="10"/><use xlink:href="#bolt" x="345" y="10"/>
+    </g>
+    <g id="vent">
+      <path d="M0 3h38l3 3v4H-3V6Z" fill="#141416" stroke="#776552" stroke-width=".5"/>
+      <path d="M1 5v4M5 5v4M9 5v4M13 5v4M17 5v4M21 5v4M25 5v4M29 5v4M33 5v4M37 5v4" stroke="#46413d" stroke-width="2"/>
+    </g>
+  </defs>
+  <use xlink:href="#rail"/>
+  <use xlink:href="#ribs" x="58" y="8" stroke="#ff9938"/>
+  <text x="78" y="12.3" fill="#f2dfc8" font-family="sans-serif" font-size="5.8" font-weight="bold" letter-spacing="2">CRUZ DEL SUR</text>
+  <path d="M173 17l6-14h26l6 14" stroke="#766354" fill="#111316" stroke-width=".6"/>
+  <use xlink:href="#ribs" x="271" y="8" stroke="#0b0c0e"/>
+  <path d="M298 10h25" stroke="#1b1c1d" stroke-width="4.2"/>
+  <path d="M300 10h6m2 0h6m2 0h5" stroke="#66fdf0" stroke-width="1.8"/>
+  <use xlink:href="#rail" transform="translate(0 42) scale(1 -1)"/>
+  <use xlink:href="#ribs" x="80" y="30" stroke="#f89c42"/>
+  <path d="M98 32h22M264 32h15" stroke="#927155" stroke-width=".8"/>
+  <text x="286" y="34.2" fill="#e7d2b8" font-family="monospace" font-size="5.6" letter-spacing="1.1">CDS-01</text>
+  <g transform="translate(88 45)">
+    <rect width="208" height="14" fill="url(#edge)"/>
+    <path d="M0 2h208v9H0Z" fill="url(#titanium)"/>
+    <rect width="208" height="14" fill="url(#grain)"/>
+    <use xlink:href="#vent" x="31"/><use xlink:href="#vent" x="139"/>
+    <use xlink:href="#bolt" x="17" y="7"/><use xlink:href="#bolt" x="191" y="7"/>
+    <path d="M80 3h48l3 4-3 4H80l-3-4Z" fill="#121518"/>
+    <path d="M90 7h28" stroke="#c18c59" stroke-width="1.3"/>
+  </g>
+</svg>

@@ -6,12 +6,16 @@ import { Object3D } from 'three'
 import { restorationIntensity } from './lighting'
 import { roofHeight } from './bridgeLayout'
 
+const overheadIntensity = 78
+const bowIntensity = 10
+const standbyPower = 0.28
+
 export function CabinLighting({ emergency }: { emergency: boolean }) {
   const spillTarget = useMemo(() => new Object3D(), [])
   const light = useRef<PointLight>(null)
   const lens = useRef<MeshStandardMaterial>(null)
-  const windowSpill = useRef<SpotLight>(null)
-  const sideSpill = useRef<PointLight>(null)
+  const overhead = useRef<SpotLight>(null)
+  const bowBounce = useRef<PointLight>(null)
   const reducedMotion = useRef(false)
   const elapsed = useRef(0)
   const restorationElapsed = useRef(1)
@@ -34,10 +38,10 @@ export function CabinLighting({ emergency }: { emergency: boolean }) {
     elapsed.current += Math.min(delta, 0.05)
     restorationElapsed.current = Math.min(1, restorationElapsed.current + delta)
     const power = emergency
-      ? 0.28
+      ? standbyPower
       : restorationIntensity(restorationElapsed.current, reducedMotion.current)
-    if (windowSpill.current) windowSpill.current.intensity = 65 * power
-    if (sideSpill.current) sideSpill.current.intensity = 18 * power
+    if (overhead.current) overhead.current.intensity = overheadIntensity * power
+    if (bowBounce.current) bowBounce.current.intensity = bowIntensity * power
     // A soft four-second pulse, never a rapid strobe.
     const pulse = reducedMotion.current
       ? 0.5
@@ -52,23 +56,23 @@ export function CabinLighting({ emergency }: { emergency: boolean }) {
       {/* Reuse the auxiliary spill for warm overhead light; no shadow maps. */}
       <spotLight
         name="cabin-window-spill"
-        ref={windowSpill}
+        ref={overhead}
         target={spillTarget}
         position={[0, 3.15, 0.5]}
         color={WARM_PRACTICAL_COLOR}
-        intensity={emergency ? 65 * 0.28 : 65}
-        angle={1.05}
-        penumbra={0.7}
+        intensity={overheadIntensity * (emergency ? standbyPower : 1)}
+        angle={1.14}
+        penumbra={0.78}
         distance={14}
         decay={2}
       />
-      {/* Spread the window reflection across both banks of consoles. */}
+      {/* Return the gold of the forward lamps onto the consoles and bevels. */}
       <pointLight
         name="bridge-window-bounce"
-        ref={sideSpill}
+        ref={bowBounce}
         position={[0, 2.05, -3.65]}
-        color="#9bc9e5"
-        intensity={emergency ? 5.04 : 18}
+        color="#ffdfb2"
+        intensity={bowIntensity * (emergency ? standbyPower : 1)}
         distance={9}
         decay={2}
       />

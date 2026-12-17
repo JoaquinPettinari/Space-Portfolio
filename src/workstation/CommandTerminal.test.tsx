@@ -94,3 +94,17 @@ it('bounds gallery zoom and resets zoom when selecting another screenshot', () =
   fireEvent.click(zoomOut)
   expect(screen.getByRole('img')).toHaveStyle({ width: '100%' })
 })
+
+it('prepares an editable command and only runs it on submit', () => {
+  render(<CommandTerminal />)
+  const input = screen.getByLabelText('Command')
+  fireEvent.click(screen.getByRole('button', { name: 'whoami' }))
+  expect(input).toHaveValue('whoami')
+  expect(input).toHaveFocus()
+  expect(screen.getByRole('log')).toBeEmptyDOMElement()
+  fireEvent.click(screen.getByRole('button', { name: 'Run command' }))
+  expect(screen.getByRole('log')).toHaveTextContent('Joaquín Pettinari')
+  fireEvent.click(screen.getByRole('button', { name: 'clear' }))
+  expect(screen.getByRole('log')).toHaveTextContent('Joaquín Pettinari')
+  expect(input).toHaveValue('clear')
+})

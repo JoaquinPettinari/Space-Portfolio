@@ -60,6 +60,10 @@ test('starts directly in the production station and keeps portfolio access secon
   await expect(quick).toBeVisible()
   await quick.click()
   await expect(
+    page.getByRole('heading', { name: 'Projects', exact: true }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Overview', exact: true }).click()
+  await expect(
     page.getByRole('heading', { name: 'Joaquín Pettinari', exact: true }),
   ).toBeVisible()
   await expect(
@@ -121,7 +125,9 @@ test('starts directly in the production station and keeps portfolio access secon
   expect(errors[0]).toMatch(/Content Security Policy|script-src/)
 })
 
-test('remembers a watched docking movie after reload', async ({ page }) => {
+test('starts a new docking approach on reload even after watching it through', async ({
+  page,
+}) => {
   test.setTimeout(180_000)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -134,16 +140,16 @@ test('remembers a watched docking movie after reload', async ({ page }) => {
   await expect(page.getByLabel('Game controls')).toBeVisible({
     timeout: 90_000,
   })
-  const movies: string[] = []
-  page.on('request', (request) => {
-    if (request.url().endsWith('circular-arrival-intro.mp4'))
-      movies.push(request.url())
-  })
   await page.reload()
+  await expect(page.locator('[data-intro-phase]')).toHaveAttribute(
+    'data-intro-phase',
+    'cinematic',
+    { timeout: 30_000 },
+  )
+  await page.getByRole('button', { name: 'Skip introduction' }).click()
   await expect(page.getByLabel('Game controls')).toBeVisible({
     timeout: 90_000,
   })
-  expect(movies).toEqual([])
   await expect(page.locator('video.docking-intro__video')).toHaveCount(0)
   expect(errors).toEqual([])
 })

@@ -6,26 +6,11 @@ import {
   type IntroPhase,
 } from './introSequence'
 
-const INTRO_SEEN_KEY = 'cruz-del-sur:docking-intro-seen'
-function hasSeenIntro() {
-  try {
-    return localStorage.getItem(INTRO_SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-function rememberIntro() {
-  try {
-    localStorage.setItem(INTRO_SEEN_KEY, '1')
-  } catch {
-    // Storage may be disabled; playback and the current session still work.
-  }
-}
-const skipInitialMovie = import.meta.env.DEV || hasSeenIntro()
+// Keep progress across React remounts, but start a fresh arrival on every page load.
 const session: { phase: IntroPhase; time: number; loadGame: boolean } = {
-  phase: skipInitialMovie ? 'waiting-interior' : 'loading-exterior',
+  phase: 'loading-exterior',
   time: 0,
-  loadGame: skipInitialMovie,
+  loadGame: false,
 }
 let welcomeDelivered = false
 export function claimArrivalWelcome() {
@@ -122,7 +107,6 @@ export function useDockingIntro(suspended = false) {
     [send],
   )
   const onVideoEnded = useCallback(() => {
-    rememberIntro()
     loadGame()
     send('ended')
   }, [loadGame, send])

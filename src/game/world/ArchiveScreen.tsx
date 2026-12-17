@@ -17,6 +17,7 @@ export function ArchiveScreen({
 }) {
   return (
     <PhysicalScreen
+      touch={{ kind: 'computer', onClose }}
       position={TERMINAL_SCREENS.computer.position}
       rotation={TERMINAL_SCREENS.computer.rotation}
       distanceFactor={terminalHtmlScale('computer')}

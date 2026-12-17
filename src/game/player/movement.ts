@@ -9,10 +9,16 @@ export function calculateMovement(
   forward: Vector3,
   keys: ReadonlySet<string>,
   active: boolean,
+  stick?: { right: number; forward: number },
 ) {
   if (!active) return target.set(0, 0, 0)
-  const longitudinal = Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
-  const lateral = Number(keys.has('KeyD')) - Number(keys.has('KeyA'))
+  const longitudinal =
+    stick?.forward ?? Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
+  const lateral =
+    stick?.right ?? Number(keys.has('KeyD')) - Number(keys.has('KeyA'))
+  const speed = stick
+    ? Math.min(1, Math.hypot(longitudinal, lateral)) * WALK_SPEED
+    : WALK_SPEED
   return target
     .set(
       forward.x * longitudinal - forward.z * lateral,
@@ -20,5 +26,5 @@ export function calculateMovement(
       forward.z * longitudinal + forward.x * lateral,
     )
     .normalize()
-    .multiplyScalar(WALK_SPEED)
+    .multiplyScalar(speed)
 }

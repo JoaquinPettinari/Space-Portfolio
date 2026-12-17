@@ -21,7 +21,7 @@ it('keeps keyboard focus inside the archive and provides an explicit exit', () =
   const exit = vi.fn()
   render(<Computer onClose={exit} />)
   const close = screen.getByRole('button', { name: 'Exit computer' })
-  const first = screen.getByRole('button', { name: 'Overview' })
+  const first = screen.getByRole('button', { name: 'Projects', pressed: true })
   fireEvent.keyDown(close, { key: 'Tab' })
   expect(first).toHaveFocus()
   fireEvent.keyDown(first, { key: 'Tab', shiftKey: true })
@@ -47,9 +47,13 @@ it('keeps subtitles and their dismissal inside the modal and restores focus on e
   expect(dialog.getByRole('button', { name: 'Exit computer' })).toHaveFocus()
 })
 
-it('opens a featured real record and keeps CV available from Overview', () => {
+it('opens on project records and keeps the complete profile available from Overview', () => {
   const complete = vi.fn()
   render(<Computer onClose={() => {}} onMissionComplete={complete} />)
+  expect(screen.getByRole('heading', { name: 'Projects' })).toBeVisible()
+  expect(
+    screen.queryByRole('heading', { name: 'Joaquín Pettinari' }),
+  ).not.toBeInTheDocument()
   expect(complete).not.toHaveBeenCalled()
   expect(
     screen.getByRole('link', { name: 'Download CV (PDF)' }),

@@ -3,6 +3,7 @@ import { crewDossier } from '../data/documents'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { GameWorld } from './GameWorld'
+import { RecreationSession } from '../workstation/RecreationSession'
 import { opaqueDepthOrder } from './rendering/opaqueDepthOrder'
 import { GameHud } from './ui/GameHud'
 import type { Preparation } from './ui/Loading'
@@ -54,6 +55,8 @@ export function Game({
   const [bulkheadPhase, setBulkheadPhase] = useState<BulkheadPhase>('closed')
   const bulkheadOpen = bulkheadPhase === 'open'
   const coffee = useCoffee(gameplaySuspended)
+  const [recreationScreen, setRecreationScreen] =
+    useState<HTMLDivElement | null>(null)
   const [identity, setIdentity] = useState<IdentityPhase>('idle')
   const [scanSignal, setScanSignal] = useState(0)
   const [subtitlesEnabled, setSubtitlesEnabled] =
@@ -142,7 +145,11 @@ export function Game({
       <StationAssistant
         event={dialogue.message}
         speaking={dialogue.speaking}
-        caption={dialogue.caption}
+        caption={
+          controls.touch && dialogue.message === 'tabletPrompt'
+            ? 'Tap the tablet icon to see your missions.'
+            : dialogue.caption
+        }
         onDismiss={dismissMessage}
         dismissible={mode === 'walking' && !tabletOpen}
       />
@@ -157,7 +164,11 @@ export function Game({
     finishMission('dossier')
   }
   return (
-    <div className="game" aria-label="Explorable 3D room">
+    <div
+      className="game"
+      data-touch={controls.touch}
+      aria-label="Explorable 3D room"
+    >
       <Canvas
         frameloop={frameLoop}
         onCreated={({ camera, gl }) => {
@@ -175,7 +186,7 @@ export function Game({
           near: 0.1,
           far: EXTERIOR_CAMERA_FAR,
         }}
-        dpr={[1, 1.5]}
+        dpr={[1, controls.touch ? 1.25 : 1.5]}
         fallback={<p className="fallback">This experience requires WebGL.</p>}
       >
         <color attach="background" args={['#030815']} />
@@ -199,6 +210,7 @@ export function Game({
         />
 
         <GameWorld
+          onRecreationScreen={setRecreationScreen}
           onPreparation={onPreparation}
           prepareInterior={prepareInterior}
           subtitle={null}
@@ -265,6 +277,11 @@ export function Game({
           </Suspense>
         )}
       </Canvas>
+      <RecreationSession
+        screen={recreationScreen}
+        onExit={controls.resumeWalking}
+        onBrewCoffee={() => coffee.dispatch('brew')}
+      />
       <div hidden={!introComplete} inert={!introComplete}>
         <GameHud
           soundEnabled={soundEnabled}

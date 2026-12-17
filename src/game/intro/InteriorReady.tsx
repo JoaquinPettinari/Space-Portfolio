@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Group } from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRapier } from '@react-three/rapier'
 import type { Preparation } from '../ui/Loading'
@@ -7,15 +8,18 @@ import type { Preparation } from '../ui/Loading'
  * App keeps the entire game invisible while the independent video covers it. */
 export function InteriorReady({
   active,
+  children,
   onReady,
   onPreparation,
 }: {
   active: boolean
+  children?: ReactNode
   onReady: (ready: boolean) => void
   onPreparation?: (stage: Preparation) => void
 }) {
   const { gl, scene, camera } = useThree()
   const { world } = useRapier()
+  const warmup = useRef<Group>(null)
   const compiled = useRef(false)
   const drawn = useRef(false)
   const notified = useRef(false)
@@ -53,7 +57,21 @@ export function InteriorReady({
     )
       return
     if (!drawn.current) {
-      gl.render(scene, camera)
+      // compileAsync visits hidden materials, but first use also initializes
+      // vertex buffers, textures and the driver's draw pipeline.
+      const group = warmup.current
+      if (group) {
+        // Keep the meshes in front of the camera so the draw shades pixels.
+        group.position.copy(camera.position)
+        group.quaternion.copy(camera.quaternion)
+        group.translateZ(-1)
+        group.visible = true
+      }
+      try {
+        gl.render(scene, camera)
+      } finally {
+        if (group) group.visible = false
+      }
       drawn.current = true
       return
     }
@@ -61,5 +79,9 @@ export function InteriorReady({
     onReady(true)
   })
   if (error) throw error
-  return null
+  return children ? (
+    <group ref={warmup} visible={false}>
+      {children}
+    </group>
+  ) : null
 }

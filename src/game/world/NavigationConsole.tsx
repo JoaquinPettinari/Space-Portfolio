@@ -90,6 +90,7 @@ export function NavigationConsole({ onClose }: { onClose: () => void }) {
   }
   return (
     <PhysicalScreen
+      touch={{ kind: 'navigation', onClose }}
       position={screen.position}
       distanceFactor={terminalHtmlScale('navigation')}
     >
@@ -108,7 +109,7 @@ export function NavigationConsole({ onClose }: { onClose: () => void }) {
             data-capture-pointer
             onClick={onClose}
           >
-            Return · E / Esc
+            Return<span> · E / Esc</span>
           </button>
         </header>
         <div className="navigation-body">

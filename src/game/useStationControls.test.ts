@@ -14,6 +14,39 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+it('walks on touch without capture and suspends movement for menus, tablet and terminal', () => {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(pointer: coarse)',
+  }))
+  const opened = vi.fn()
+  const { result } = renderHook(() =>
+    useStationControls({ suspended: false, onTabletOpened: opened }),
+  )
+  const capture = vi.fn()
+  result.current.captureRef.current = capture
+  expect(result.current.playing).toBe(false)
+  act(() => result.current.setReady(true))
+  expect(result.current.playing).toBe(true)
+  act(() => result.current.openTablet())
+  expect(opened).toHaveBeenCalledOnce()
+  expect(result.current.tabletOpen).toBe(true)
+  expect(result.current.playing).toBe(false)
+  act(() => result.current.resumeWalking())
+  expect(result.current.playing).toBe(true)
+  act(() => result.current.pauseStation())
+  expect(result.current.active).toBe(false)
+  act(() => result.current.openArchive())
+  expect(result.current.playing).toBe(false)
+  act(() => result.current.resumeWalking())
+  act(() => result.current.setTransitioning(false))
+  expect(result.current.playing).toBe(true)
+  fireEvent.blur(window)
+  expect(result.current.playing).toBe(false)
+  expect(result.current.showMouseHint).toBe(true)
+  expect(capture).not.toHaveBeenCalled()
+  expect(document.exitPointerLock).not.toHaveBeenCalled()
+})
+
 it('keeps T held movement and ignores R without releasing native capture', () => {
   const opened = vi.fn()
   const capture = vi.fn()

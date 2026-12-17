@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { scrollPhysicalScreen } from './physicalScroll'
+import { TouchScreen, type TouchScreenProps } from '../ui/TouchScreen'
 
 function DisplayReady({
   children,
@@ -33,13 +34,31 @@ export function PhysicalScreen({
   rotation = 0,
   distanceFactor,
   children,
+  touch,
 }: {
   position: readonly [number, number, number]
   rotation?: number
   distanceFactor: number
   children: ReactNode
+  touch?: Omit<TouchScreenProps, 'children'>
 }) {
   const invalidate = useThree((state) => state.invalidate)
+  // The monitor pose is still reached in 3D. Phones get a readable native
+  // document in the same Html portal, independent of camera field of view.
+  if (touch && window.matchMedia?.('(pointer: coarse)').matches)
+    return (
+      <Html
+        position={[...position]}
+        fullscreen
+        calculatePosition={(_object, _camera, size) => [
+          size.width / 2,
+          size.height / 2,
+        ]}
+        zIndexRange={[8, 7]}
+      >
+        <TouchScreen {...touch}>{children}</TouchScreen>
+      </Html>
+    )
   return (
     <Html
       transform

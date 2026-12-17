@@ -36,7 +36,12 @@ const arrivalOutline: [number, number][] = [
   }),
 ]
 
-const locations: Record<ObjectiveId, readonly [number, number]> = {
+type Destination = ObjectiveId | 'relay'
+const locations: Record<Destination, readonly [number, number]> = {
+  relay: [
+    TERMINAL_SCREENS.relay.position[0],
+    TERMINAL_SCREENS.relay.position[2],
+  ],
   lighting: [0, 14.2],
   tablet: [PLAYER_SPAWN_POSITION[0], PLAYER_SPAWN_POSITION[2]],
   crew: [CREW_ACCESS_POSITION[0], CREW_ACCESS_POSITION[2]],
@@ -51,6 +56,7 @@ const labels = [
   ['COMMS', locations.uplink, 'right', 58],
   ['TABLE', locations.tactical, 'left', 126],
   ['PERSONAL', locations.dossier, 'right', 142],
+  ['RELAY', locations.relay, 'left', 202],
   ['COFFEE', [COFFEE_POSITION[0], COFFEE_POSITION[2]], 'right', 212],
   ['PASSAGE', [0, 8.2], 'left', 310],
   ['CREW', locations.crew, 'right', 390],
@@ -64,17 +70,17 @@ const path = (points: readonly (readonly [number, number])[]) =>
 const bridgePath = (points: readonly (readonly [number, number])[]) =>
   path(points.map(([x, z]) => [x, z + BRIDGE_OFFSET_Z]))
 /** Geometric map follows the same metre coordinates as the physical deck. */
-export function DeckMap({ selected }: { selected: ObjectiveId }) {
-  const point = locations[selected]
+export function DeckMap({ selected }: { selected?: Destination }) {
+  const point = selected && locations[selected]
   return (
     <svg
-      viewBox="-140 0 680 550"
+      viewBox="-95 -21 590 558"
       role="img"
       aria-label="CRUZ DEL SUR current deck map: faceted bridge, glass passage, Crew Access in the docking arrival room, docking hatch and PAMPA-07 arrival."
     >
       <path
         d={bridgePath(BRIDGE_OUTLINE) + ' Z'}
-        fill="#063337"
+        fill="#084348"
         stroke="#81d5cf"
         strokeWidth="3"
       />
@@ -132,7 +138,7 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         y={z(PERSONAL_POSITION[2] - 0.9)}
         width={0.8 * scale}
         height={1.8 * scale}
-        fill="#21b7bb"
+        fill="#42ebde"
       />
       <rect
         x={x(COFFEE_POSITION[0] - 0.6)}
@@ -164,26 +170,10 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         stroke="#b4e9f4"
         strokeWidth="5"
       />
-      <path
-        transform={`translate(${x(point[0])} ${z(point[1])})`}
-        d="M0 -11 10 0 0 11 -10 0 Z"
-        fill="#ffb347"
-        stroke="#39200b"
-        strokeWidth="3"
-      />
-      <circle
-        cx={x(point[0])}
-        cy={z(point[1])}
-        r="18"
-        fill="none"
-        stroke="#ffb347"
-        strokeWidth="3"
-        strokeDasharray="4 5"
-      />
       <g fill="#d8eff6" fontSize="21" textAnchor="middle">
         {labels.map(([name, location, side, top]) => {
           const left = side === 'left'
-          const end = left ? 43 : 357
+          const end = left ? 65 : 335
           const active = location === point
           return (
             <g key={name}>
@@ -207,10 +197,30 @@ export function DeckMap({ selected }: { selected: ObjectiveId }) {
         <text x="200" y={z(ENTRY_DOCKING_DEPTH + 1.2)}>
           PAMPA-07
         </text>
-        <text x="200" y="18">
+        <text x="200" y="5">
           BOW
         </text>
       </g>
+      {point && (
+        <g className="held-map-target">
+          <path
+            transform={`translate(${x(point[0])} ${z(point[1])})`}
+            d="M0 -16 16 0 0 16 -16 0 Z"
+            fill="#ffb347"
+            stroke="#39200b"
+            strokeWidth="3"
+          />
+          <circle
+            cx={x(point[0])}
+            cy={z(point[1])}
+            r="23"
+            fill="none"
+            stroke="#ffb347"
+            strokeWidth="3"
+            strokeDasharray="5 4"
+          />
+        </g>
+      )}
     </svg>
   )
 }

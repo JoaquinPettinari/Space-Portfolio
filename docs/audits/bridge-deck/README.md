@@ -12,14 +12,8 @@ hay que regenerar el mapa.
 
 ## Reproducción
 
-Desde la raíz, ejecutar con Blender 5.3 en segundo plano y con el proyecto
-instalado. El script abre la escena guardada del techo y reemplaza la copia
-de trabajo del piso. Guardar aparte cualquier retoque manual antes de repetirlo.
-
-```powershell
-blender -b --factory-startup --python-exit-code 1 -P scripts/assets/build-bridge-deck.py
-Copy-Item node_modules/.cache/bridge-deck.glb public/models/cruz-del-sur-bridge-deck.glb
-```
+Esta revisión es histórica. El generador actual usa la
+[escena de iluminación dorada](../bridge-gold/README.md) para situar los reflejos.
 
 [Escena editable](../../assets/bridge-deck/bridge-deck.blend). El GLB pesa
 1,31 MiB y contiene cuatro mallas con 9558 triángulos en total, incluidas

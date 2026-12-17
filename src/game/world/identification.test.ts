@@ -61,8 +61,17 @@ it('keeps the card flush while reading and uses the original withdrawal speed', 
     time += 0.01
   ) {
     expect(identificationReach(time)).toBe(1)
-    expect(cardClipTime(time, false)).toBe(IDENTIFICATION_CONTACT_TIME)
+    const clipTime = cardClipTime(time, false)
+    expect(clipTime).toBeGreaterThanOrEqual(IDENTIFICATION_CONTACT_TIME)
+    expect(clipTime).toBeLessThanOrEqual(gestureTiming.card.holdUntil)
+    expect(clipTime).toBeGreaterThan(cardClipTime(time - 0.01, false))
   }
+  expect(cardClipTime(IDENTIFICATION_SCAN_TIME, false)).toBe(
+    IDENTIFICATION_SCAN_TIME,
+  )
+  expect(cardClipTime(WITHDRAWAL_START, false)).toBeCloseTo(
+    gestureTiming.card.holdUntil,
+  )
   expect(cardClipTime(WITHDRAWAL_START + 0.1, false)).toBeCloseTo(
     gestureTiming.card.holdUntil + 0.1,
   )

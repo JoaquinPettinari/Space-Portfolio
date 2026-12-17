@@ -14,7 +14,7 @@ it('explains archive prerequisite and exposes no connect action before it', () =
   expect(screen.getByRole('status')).toHaveTextContent(
     'Review the expedition archives first',
   )
-  expect(screen.queryByText('Keyboard controls')).not.toBeInTheDocument()
+  expect(screen.queryByText('Connect circuits')).not.toBeInTheDocument()
 })
 it('provides a keyboard equivalent and prevents reconnecting completed circuits', () => {
   const connect = vi.fn()
@@ -26,7 +26,7 @@ it('provides a keyboard equivalent and prevents reconnecting completed circuits'
       onClose={vi.fn()}
     />,
   )
-  fireEvent.click(screen.getByText('Keyboard controls'))
+  fireEvent.click(screen.getByText('Connect circuits'))
   expect(screen.getByRole('button', { name: 'Connect POWER' })).toBeDisabled()
   fireEvent.click(screen.getByRole('button', { name: 'Connect SIGNAL' }))
   expect(connect).toHaveBeenCalledWith('signal')

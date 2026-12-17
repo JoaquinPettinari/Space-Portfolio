@@ -1,7 +1,9 @@
 import { trapDialogFocus } from './dialogFocus'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import './Computer.css'
-import { Compass, Satellite } from 'lucide-react'
+import { Compass } from 'lucide-react'
+import { MonitorBar, ReturnKeys } from './MonitorBar'
+import type { ConsoleKind } from '../world/refinedArtAssets'
 
 /** Shared DOM shell for station terminals; game owns Escape and capture. */
 export function TerminalPanel({
@@ -10,7 +12,8 @@ export function TerminalPanel({
   children,
   physical = false,
   subtitle,
-  communications = false,
+  monitor,
+  relayOnline,
   headerAside,
 }: {
   title: string
@@ -18,7 +21,8 @@ export function TerminalPanel({
   children: ReactNode
   physical?: boolean
   subtitle?: ReactNode
-  communications?: boolean
+  monitor?: Exclude<ConsoleKind, 'computer'>
+  relayOnline?: boolean
   headerAside?: ReactNode
 }) {
   const id = useId()
@@ -38,16 +42,19 @@ export function TerminalPanel({
     >
       <div className="monitor-bezel">
         <div className="desktop">
-          <header className="desktop-bar">
-            {communications ? (
-              <span className="communications-brand">
-                <Compass size={34} aria-hidden="true" />
-                <span>
-                  <strong>CRUZ DEL SUR</strong>
-                  <small>CDS-01</small>
-                </span>
-              </span>
-            ) : (
+          {monitor === 'arcade' ? (
+            <h1 className="pc-sr-title" id={id}>
+              {title}
+            </h1>
+          ) : monitor ? (
+            <MonitorBar
+              kind={monitor}
+              id={id}
+              title={title}
+              relayOnline={relayOnline}
+            />
+          ) : (
+            <header className="desktop-bar">
               <span className="terminal-brand">
                 <Compass size={34} aria-hidden="true" />
                 <span>
@@ -55,19 +62,20 @@ export function TerminalPanel({
                   <small>CDS-01</small>
                 </span>
               </span>
-            )}
-            <h1 id={id}>
-              {communications && <Satellite size={27} aria-hidden="true" />}
-              {title}
-            </h1>
-            {headerAside}
-          </header>
+              <h1 id={id}>{title}</h1>
+              {headerAside}
+            </header>
+          )}
           <div className="desktop-content portfolio-content">{children}</div>
           {subtitle}
           <footer className="desktop-footer">
-            <span>E / ESC · Return to station</span>
+            {monitor === 'arcade' ? null : monitor ? (
+              <ReturnKeys kind={monitor} />
+            ) : (
+              <span>E / ESC · Return to station</span>
+            )}
             <button ref={close} data-capture-pointer onClick={onClose}>
-              Leave terminal
+              {monitor === 'arcade' ? 'Exit PC' : 'Leave terminal'}
             </button>
           </footer>
         </div>

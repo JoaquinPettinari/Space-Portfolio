@@ -1,0 +1,125 @@
+.pc-docs.pc-explorer {
+  grid-template-rows: 38px minmax(0, 1fr);
+  grid-template-columns: 184px minmax(0, 1fr);
+}
+.pc-docs aside {
+  overflow: auto;
+}
+.pc-docs aside a,
+.pc-docs aside button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #d8e6ff;
+  color: #1448ac;
+  padding: 6px 8px;
+  text-decoration: none;
+  font:
+    13px Tahoma,
+    sans-serif;
+}
+.pc-docs aside a:hover {
+  color: white;
+  background: #316ac5;
+}
+.pc-docs aside b,
+.pc-prints span {
+  display: block;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pc-docs aside em {
+  display: block;
+  color: #1a539e;
+  font-style: normal;
+  font-weight: bold;
+}
+.pc-gallery {
+  overflow: auto;
+  padding: 9px 13px;
+}
+.pc-gallery h2 {
+  justify-content: space-between;
+  border-image: linear-gradient(to right, #5791df, transparent) 1;
+  margin-bottom: 13px;
+}
+.pc-gallery small {
+  font:
+    12px Tahoma,
+    sans-serif;
+  color: #536786;
+}
+.pc-prints {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 12px 9px;
+}
+.pc-prints button {
+  position: relative;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+  padding: 2px;
+}
+.pc-prints button img {
+  width: 100%;
+  padding: 4px;
+  border: 1px solid #b2bcca;
+  box-shadow: 1px 2px 3px #00245130;
+  background: white;
+}
+.pc-prints span {
+  padding: 2px 5px;
+}
+.pc-prints svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 2px;
+  border-radius: 3px;
+  color: white;
+  background: #2a872c;
+}
+.pc-prints button[aria-pressed='true'] img {
+  outline: 3px solid #316ac5;
+  outline-offset: -2px;
+}
+.pc-prints button[aria-pressed='true'] span {
+  background: #316ac5;
+  color: white;
+}
+.pc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  font-size: 13px;
+}
+.pc-empty b {
+  font-size: 16px;
+  color: #134c9c;
+  margin-top: 10px;
+}
+.pc-empty button,
+.pc-delete button {
+  border: 1px solid #6790bf;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background: linear-gradient(#fff, #e7e7e2);
+}
+.pc-delete {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #ffffd8;
+  border: 1px solid #dbbd6d;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.pc-delete button:first-child {
+  margin-left: auto;
+}

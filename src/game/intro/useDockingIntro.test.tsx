@@ -232,27 +232,37 @@ it('clears autoplay recovery controls when continuing without the movie', async 
   expect(result.current.playbackBlocked).toBe(false)
 })
 
-it('skips the movie in development but still waits for the interior', async () => {
+it('starts the movie in development before the current interior loading screen', async () => {
   vi.stubEnv('DEV', true)
   vi.resetModules()
   const module = await import('./useDockingIntro')
   const { result } = renderHook(() => module.useDockingIntro())
+  expect(result.current.phase).toBe('loading-exterior')
+  expect(result.current.shouldLoadGame).toBe(false)
+  const movie = media()
+  act(() => {
+    result.current.videoRef(movie.video)
+    result.current.onVideoPlaying()
+  })
+  expect(result.current.phase).toBe('cinematic')
+  act(() => result.current.continueWithoutVideo())
   expect(result.current.phase).toBe('waiting-interior')
   expect(result.current.shouldLoadGame).toBe(true)
-  expect(result.current.complete).toBe(false)
-  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
   act(() => result.current.setInteriorReady(true))
   expect(result.current.phase).toBe('revealing')
 })
 
-it('remembers a finished movie across reloads and allows manual replay', async () => {
+it('plays on a fresh page even with the legacy seen marker and allows manual replay', async () => {
   const first = renderHook(() => introModule.useDockingIntro())
   act(() => first.result.current.onVideoEnded())
   first.unmount()
+  localStorage.setItem('cruz-del-sur:docking-intro-seen', '1')
   vi.resetModules()
   const module = await import('./useDockingIntro')
   const { result } = renderHook(() => module.useDockingIntro())
-  expect(result.current.phase).toBe('waiting-interior')
+  expect(result.current.phase).toBe('loading-exterior')
+  expect(result.current.shouldLoadGame).toBe(false)
+  act(() => result.current.continueWithoutVideo())
   act(() => result.current.setInteriorReady(true))
   act(() => result.current.onPresentationEnd('docking-open-left'))
   expect(result.current.complete).toBe(true)

@@ -110,6 +110,15 @@ export default function App() {
             </StationBoundary>
           </div>
           {!stationFailed && <DockingOverlay intro={intro} />}
+          {!stationFailed && !intro.complete && intro.phase !== 'revealing' && (
+            <button
+              className="phone-read"
+              ref={quickButton}
+              onClick={openPortfolio}
+            >
+              Read without 3D
+            </button>
+          )}
         </div>
       )}
       {view === 'station' && (!available || stationFailed) && (

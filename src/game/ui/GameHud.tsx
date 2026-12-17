@@ -11,7 +11,18 @@ import type { BulkheadPhase } from '../world/bulkhead'
 import type { IdentityPhase } from '../world/identification'
 import './GameHud.css'
 import { ControlKey, HudControls } from './HudControls'
-import { Compass, Volume2, VolumeX } from 'lucide-react'
+import {
+  Compass,
+  Volume2,
+  VolumeX,
+  Pause,
+  Tablet,
+  X,
+  ArrowLeft,
+} from 'lucide-react'
+import { TouchControls } from './TouchControls'
+import { HeldTabletDisplay } from './HeldTabletDisplay'
+import './Phone.css'
 
 type Props = {
   controls: StationControls
@@ -51,6 +62,7 @@ export function GameHud({
   const { completed } = protocol
   const {
     active,
+    touch,
     ready,
     error,
     mode,
@@ -71,14 +83,57 @@ export function GameHud({
   )
   return (
     <>
-      {ready && mode === 'walking' && !showMouseHint && !suspended && (
-        <button
-          className="touch-pause-button"
-          aria-label="Pause menu"
-          onClick={controls.pauseStation}
-        >
-          Menu
-        </button>
+      {ready && touch && !showMouseHint && !suspended && !transitioning && (
+        <>
+          <TouchControls controls={controls} hint={hint} />
+          {mode === 'walking' &&
+            (tabletRaised ? (
+              <div
+                className="phone-tablet"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mission tablet"
+              >
+                <button
+                  className="phone-key phone-close"
+                  aria-label="Lower tablet"
+                  onClick={resumeWalking}
+                >
+                  <X />
+                </button>
+                <HeldTabletDisplay
+                  state={protocol}
+                  currentObjective={currentObjective}
+                />
+              </div>
+            ) : (
+              <div className="phone-actions">
+                <button
+                  className="phone-key"
+                  aria-label="Mission tablet"
+                  onClick={openTablet}
+                >
+                  <Tablet />
+                </button>
+                <button
+                  className="phone-key"
+                  aria-label="Pause menu"
+                  onClick={controls.pauseStation}
+                >
+                  <Pause fill="currentColor" size={19} />
+                </button>
+              </div>
+            ))}
+          {(mode === 'crew' || mode === 'tactical') && (
+            <button
+              className="phone-key phone-close"
+              aria-label="Return to station"
+              onClick={resumeWalking}
+            >
+              <ArrowLeft />
+            </button>
+          )}
+        </>
       )}
       {ready &&
         active &&
@@ -88,12 +143,23 @@ export function GameHud({
         !tabletRaised && (
           <svg
             className="crosshair"
+            data-action={touch && hint.startsWith('E ')}
             width="12"
             height="12"
             viewBox="0 0 12 12"
             aria-hidden="true"
             focusable="false"
           >
+            {touch && hint.startsWith('E ') && (
+              <circle
+                cx="6"
+                cy="6"
+                r="7.3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="0.8"
+              />
+            )}
             <path
               d="M6 1v3m0 4v3M1 6h3m4 0h3"
               fill="none"
@@ -103,7 +169,7 @@ export function GameHud({
             />
           </svg>
         )}
-      {ready && (
+      {ready && !touch && (
         <aside className="hud-audio-status" aria-label="Audio status">
           {soundEnabled ? (
             <Volume2 aria-hidden="true" />
@@ -116,7 +182,7 @@ export function GameHud({
           </div>
         </aside>
       )}
-      {ready && mode === 'walking' && !tabletRaised && (
+      {ready && !touch && mode === 'walking' && !tabletRaised && (
         <div className="hud-brand">
           <div className="hud-brand__icon">
             <Compass size={44} strokeWidth={1.5} />
@@ -130,8 +196,10 @@ export function GameHud({
           </div>
         </div>
       )}
-      {ready && mode === 'walking' && !tabletRaised && <HudControls />}
-      {active && !transitioning && !tabletRaised && target && (
+      {ready && !touch && mode === 'walking' && !tabletRaised && (
+        <HudControls />
+      )}
+      {active && !touch && !transitioning && !tabletRaised && target && (
         <div className="interaction-hint" role="status">
           {hint.startsWith('E') ? (
             <>
@@ -171,9 +239,22 @@ export function GameHud({
         />
       </PauseMenu>
       {ready && mode === 'walking' && !tabletRaised && (
-        <aside className="mission-hud" aria-label="Recovery objectives">
+        <aside
+          className="mission-hud"
+          data-touch={touch}
+          aria-label="Recovery objectives"
+        >
           <div className="mission-heading">
-            <p className="eyebrow">CURRENT OBJECTIVE</p>
+            <p className="eyebrow">
+              {touch ? (
+                <>
+                  <Compass size={15} />
+                  CRUZ DEL SUR
+                </>
+              ) : (
+                'CURRENT OBJECTIVE'
+              )}
+            </p>
             <span>
               {completedObjectiveCount(completed)} / {missions.length}
             </span>
@@ -184,7 +265,7 @@ export function GameHud({
                 ? 'Free exploration'
                 : 'Exploration complete')}
           </strong>
-          {currentObjective && (
+          {!touch && currentObjective && (
             <p className="mission-next-action">
               {currentObjective.inspectionHint ??
                 currentObjective.action.split(' → ')[0] +
@@ -194,30 +275,32 @@ export function GameHud({
           <div className="mission-summary-footer">
             <progress
               aria-label="Mission progress"
+              style={
+                touch
+                  ? { maskSize: 100 / missions.length + '% 100%' }
+                  : undefined
+              }
               max={missions.length}
               value={completedObjectiveCount(completed)}
             />
-            <span>
-              <kbd>T</kbd> All missions
-            </span>
+            {!touch && (
+              <span>
+                <kbd>T</kbd> All missions
+              </span>
+            )}
           </div>
-          {protocol.guidance === 'skipped' && (
+          {!touch && protocol.guidance === 'skipped' && (
             <p>Free exploration · Guidance paused</p>
-          )}
-          {!suspended && !transitioning && !showMouseHint && (
-            <button className="touch-tablet-button" onClick={openTablet}>
-              Mission tablet
-            </button>
           )}
         </aside>
       )}
-      {tabletMode === 'held' && !active && mode === 'walking' && (
+      {!touch && tabletMode === 'held' && !active && mode === 'walking' && (
         <button className="quick-access-button" onClick={openTablet}>
           Resume exploration
         </button>
       )}
       {!ready && <Loading />}
-      {!showMouseHint && (
+      {!showMouseHint && !tabletOpen && (
         <div
           data-mode={mode}
           className={

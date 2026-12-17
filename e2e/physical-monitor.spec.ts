@@ -253,7 +253,7 @@ test('approaches the physical Archive with E, reads records, downloads CV and ex
   await expect(close).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(
-    dialog.getByRole('button', { name: 'Overview', exact: true }),
+    dialog.getByRole('button', { name: 'Projects', exact: true }),
   ).toBeFocused()
   await page.keyboard.press('Shift+Tab')
   await expect(close).toBeFocused()
@@ -301,6 +301,10 @@ test('quick access focuses the same physical Archive from the airlock without co
   const progress = (await snapshot(page)).session.protocol
   await openPausePortfolio(page, 'Quick Portfolio Access')
   const dialog = await expectPhysicalScreen(page)
+  await expect(
+    dialog.getByRole('heading', { name: 'Projects', exact: true }),
+  ).toBeVisible()
+  await dialog.getByRole('button', { name: 'Overview', exact: true }).click()
   await expect(
     dialog.getByRole('heading', { name: 'Joaquín Pettinari', exact: true }),
   ).toBeVisible()
@@ -409,10 +413,7 @@ test('quick access focuses the same physical Archive from the airlock without co
   await expect
     .poll(async () => (await snapshot(page)).pointerLocked)
     .toBe(false)
-  await page.keyboard.press('t')
-  await page
-    .getByRole('button', { name: 'Read without 3D', exact: true })
-    .click()
+  await openPausePortfolio(page, 'Read without 3D')
   await expect(page.locator('.quick-portfolio')).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Joaquín Pettinari', exact: true }),

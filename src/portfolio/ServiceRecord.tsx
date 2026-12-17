@@ -1,9 +1,8 @@
-import { crewDossier } from '../data/documents'
 import { useState } from 'react'
-import { BriefcaseBusiness, MapPin, Download } from 'lucide-react'
+import { BriefcaseBusiness, MapPin } from 'lucide-react'
 import { experience } from '../data/portfolio'
 
-export function ServiceRecord({ onDownload }: { onDownload: () => void }) {
+export function ServiceRecord() {
   const [selected, setSelected] = useState(0)
   const job = experience[selected]
   return (
@@ -41,15 +40,6 @@ export function ServiceRecord({ onDownload }: { onDownload: () => void }) {
           <h5>Responsibilities & contributions</h5>
           <p className="archive-service-description">{job.description}</p>
         </article>
-        <a
-          className="archive-service-download"
-          href={crewDossier.href}
-          download
-          onClick={onDownload}
-        >
-          <Download size={16} aria-hidden="true" />
-          Download CV (PDF)
-        </a>
       </div>
     </div>
   )

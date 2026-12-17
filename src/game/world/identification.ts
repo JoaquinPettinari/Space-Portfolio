@@ -5,7 +5,7 @@ export type IdentityPhase = 'idle' | 'presenting' | 'scanning' | 'verified'
 export const IDENTIFICATION_CONTACT_TIME = gestureTiming.card.contact
 export const IDENTIFICATION_SCAN_TIME = gestureTiming.card.action
 
-// Extend the still pose without slowing the authored approach or withdrawal.
+// Extend only the settling phase, preserving approach, scan and withdrawal.
 const EXTRA_HOLD = 0.28
 export const WITHDRAWAL_START = gestureTiming.card.holdUntil + EXTRA_HOLD
 export const IDENTIFICATION_DURATION = gestureTiming.card.duration + EXTRA_HOLD
@@ -30,7 +30,14 @@ export function advanceIdentification(
 export function cardClipTime(elapsed: number, reducedMotion: boolean) {
   if (reducedMotion) return IDENTIFICATION_CONTACT_TIME
   if (elapsed >= WITHDRAWAL_START) return elapsed - EXTRA_HOLD
-  return Math.min(elapsed, IDENTIFICATION_CONTACT_TIME)
+  if (elapsed <= IDENTIFICATION_SCAN_TIME) return elapsed
+  const progress =
+    (elapsed - IDENTIFICATION_SCAN_TIME) /
+    (WITHDRAWAL_START - IDENTIFICATION_SCAN_TIME)
+  return (
+    IDENTIFICATION_SCAN_TIME +
+    progress * (gestureTiming.card.holdUntil - IDENTIFICATION_SCAN_TIME)
+  )
 }
 
 /** Blend the wrist arc out completely before touching the reader. */

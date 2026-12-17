@@ -169,6 +169,9 @@ atlas_dir = REPORT_DIR/'runtime-textures'
 atlas_dir.mkdir(exist_ok=True)
 cached = {}
 for rig in rigs:
+    # EVA gloves already share a tiled weave, vertex tints and fitted skin.
+    if rig.get('tailored_grip'):
+        continue
     side = 'L' if 'HAND_RIG.L' in rig.name else 'R'
     parts = [o for o in export_scene.objects if o.type=='MESH' and any(m.type=='ARMATURE' and m.object==rig for m in o.modifiers)]
     parts.sort(key=lambda obj: (not ('HAND_SURFACE' in obj.name),obj.name))
@@ -241,30 +244,32 @@ for rig in rigs:
 # Calibrate the skinned radio leading surface using glTF's linear skinning.
 export_scene.frame_set(59);bpy.context.view_layer.update()
 radio_mesh=next(o for o in export_scene.objects if o.type=='MESH' and any(m.type=='ARMATURE' and m.object==radio_rig for m in o.modifiers))
-# Radio-only continuity control: localize skin weights before adding a bone.
-# The authored rig and shared tablet/card data remain unchanged.
-radio_mesh.data=radio_mesh.data.copy()
-bpy.ops.object.select_all(action='DESELECT')
-radio_rig.select_set(True);bpy.context.view_layer.objects.active=radio_rig
-bpy.ops.object.mode_set(mode='EDIT')
-end=radio_rig.data.edit_bones.new('RADIO_SLEEVE_END')
-end.head=(0,0,-.225);end.tail=(0,0,-.255)
-end.parent=radio_rig.data.edit_bones['forearm'];end.use_connect=False
-bpy.ops.object.mode_set(mode='OBJECT')
-end_group=radio_mesh.vertex_groups.new(name='RADIO_SLEEVE_END')
-forearm_group=radio_mesh.vertex_groups['forearm']
-allowed_materials={i for i,m in enumerate(radio_mesh.data.materials) if any(label in m.name for label in ['Ivory pressure fabric','Seam thread','Safety orange'])}
-allowed_vertices={i for polygon in radio_mesh.data.polygons if polygon.material_index in allowed_materials for i in polygon.vertices}
-weighted=0
-for vertex in radio_mesh.data.vertices:
-    weight=next((g.weight for g in vertex.groups if g.group==forearm_group.index),0)
-    if vertex.index not in allowed_vertices or weight<.999 or vertex.co.z>=-.045:continue
-    t=max(0,min(1,(-vertex.co.z-.045)/.180))
-    amount=t*t*(3-2*t)
-    forearm_group.add([vertex.index],1-amount,'REPLACE')
-    end_group.add([vertex.index],amount,'REPLACE');weighted+=1
-assert weighted>0,'No radio sleeve vertices weighted'
-report['radioSleeve']={'bone':'RADIO_SLEEVE_END','parent':'forearm','restHeadBlender':[0,0,-.225],'restTailBlender':[0,0,-.255],'blendStartBlenderZ':-.045,'blendEndBlenderZ':-.225,'weightedVertices':weighted,'sourceRigUnchanged':True}
+if 'RADIO_SLEEVE_END' in radio_rig.data.bones:
+    report['radioSleeve']={'bone':'RADIO_SLEEVE_END','parent':'forearm','authored':True}
+else:
+    # Legacy pressure-suit sources need the continuity control added on export.
+    radio_mesh.data=radio_mesh.data.copy()
+    bpy.ops.object.select_all(action='DESELECT')
+    radio_rig.select_set(True);bpy.context.view_layer.objects.active=radio_rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    end=radio_rig.data.edit_bones.new('RADIO_SLEEVE_END')
+    end.head=(0,0,-.225);end.tail=(0,0,-.255)
+    end.parent=radio_rig.data.edit_bones['forearm'];end.use_connect=False
+    bpy.ops.object.mode_set(mode='OBJECT')
+    end_group=radio_mesh.vertex_groups.new(name='RADIO_SLEEVE_END')
+    forearm_group=radio_mesh.vertex_groups['forearm']
+    allowed_materials={i for i,m in enumerate(radio_mesh.data.materials) if any(label in m.name for label in ['Ivory pressure fabric','Seam thread','Safety orange'])}
+    allowed_vertices={i for polygon in radio_mesh.data.polygons if polygon.material_index in allowed_materials for i in polygon.vertices}
+    weighted=0
+    for vertex in radio_mesh.data.vertices:
+        weight=next((g.weight for g in vertex.groups if g.group==forearm_group.index),0)
+        if vertex.index not in allowed_vertices or weight<.999 or vertex.co.z>=-.045:continue
+        t=max(0,min(1,(-vertex.co.z-.045)/.180))
+        amount=t*t*(3-2*t)
+        forearm_group.add([vertex.index],1-amount,'REPLACE')
+        end_group.add([vertex.index],amount,'REPLACE');weighted+=1
+    assert weighted>0,'No radio sleeve vertices weighted'
+    report['radioSleeve']={'bone':'RADIO_SLEEVE_END','parent':'forearm','restHeadBlender':[0,0,-.225],'restTailBlender':[0,0,-.255],'blendStartBlenderZ':-.045,'blendEndBlenderZ':-.225,'weightedVertices':weighted,'sourceRigUnchanged':True}
 bpy.context.view_layer.update()
 evaluated=radio_mesh.evaluated_get(bpy.context.evaluated_depsgraph_get());evaluated_mesh=evaluated.to_mesh()
 leading=max((radio_mesh.matrix_world@v.co for v in evaluated_mesh.vertices),key=lambda p:p.y)

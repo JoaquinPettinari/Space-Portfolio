@@ -1,0 +1,707 @@
+/* The taskbar and application windows share the monitor's local coordinate system. */
+.pc-screen,
+.pc-screen > div {
+  height: 100%;
+}
+.personal-terminal .desktop:has(.recreation-desktop) {
+  position: relative;
+  background: #1762cc;
+}
+.pc-sr-title {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.personal-terminal .desktop-content:has(.recreation-desktop) {
+  padding: 0;
+  overflow: hidden;
+}
+.personal-terminal .desktop:has(.recreation-desktop) .desktop-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  z-index: 3;
+}
+.personal-terminal .desktop:has(.recreation-desktop) .desktop-footer button {
+  background: linear-gradient(#f87848, #cd3c15);
+  color: white;
+  border-radius: 4px;
+  border: 1px solid #fbba9f;
+  padding: 5px 10px;
+  font:
+    bold 13px Tahoma,
+    sans-serif;
+  cursor: pointer;
+}
+.recreation-desktop {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 42px;
+  background: #2980d6 url('./meadow.webp') center/cover;
+  font:
+    14px Tahoma,
+    'Segoe UI',
+    sans-serif;
+  color: white;
+}
+.pc-surface {
+  overflow: hidden;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+}
+.recreation-desktop button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.pc-shortcuts {
+  display: grid;
+  grid-template-rows: repeat(5, 97px);
+  grid-auto-flow: column;
+  grid-auto-columns: 102px;
+  gap: 4px 0;
+  width: fit-content;
+  padding: 7px 0 0 3px;
+}
+.pc-shortcut {
+  flex-direction: column;
+  line-height: 1.1;
+  text-shadow:
+    1px 1px 2px #091226,
+    0 0 4px #142746;
+}
+.pc-shortcut span:last-child {
+  padding: 2px 3px;
+}
+.pc-shortcut:hover {
+  background: #ffffff1a;
+}
+.pc-shortcut[aria-pressed='true'] span:last-child {
+  background: #1455a6;
+  outline: 1px dotted white;
+}
+.pc-shortcut[aria-pressed='true'] svg {
+  opacity: 0.75;
+}
+.pc-art {
+  flex: none;
+  display: block;
+  pointer-events: none;
+}
+.pc-icon {
+  position: relative;
+  filter: drop-shadow(1px 2px 1px #0b244994);
+}
+.pc-shortcut:not([data-program='computer']) .pc-icon:after {
+  position: absolute;
+  content: '↗';
+  background: white;
+  color: #24468d;
+  bottom: 0;
+  left: 1px;
+  width: 12px;
+  border: 1px solid #5687ac;
+  font: bold 12px/12px Arial;
+  text-shadow: none;
+}
+.pc-taskbar,
+.pc-start,
+.pc-window > header,
+.pc-menu header {
+  background: linear-gradient(
+    #56a0ff,
+    #1167e6 13%,
+    #1759ce 54%,
+    #227bff 93%,
+    #0e45b1
+  );
+  display: flex;
+  align-items: center;
+}
+.pc-taskbar {
+  min-width: 0;
+  gap: 7px;
+  position: relative;
+  padding-right: 84px;
+  box-shadow: 0 -1px 0 #165aca;
+}
+.pc-taskbar .pc-start {
+  height: 100%;
+  min-width: 112px;
+  border-radius: 0 19px 19px 0;
+  background: linear-gradient(#84d366, #44a939 22%, #358525 68%, #5ebb44);
+  font: italic bold 21px Arial;
+  text-shadow: 1px 2px 2px #145316;
+  box-shadow: inset -3px 0 5px #145712;
+}
+.pc-taskbar .pc-start:hover,
+.pc-taskbar .pc-start[aria-expanded='true'] {
+  background: #35842b;
+}
+.pc-taskbar time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  height: 100%;
+  background: linear-gradient(#37baff, #0c94dc, #0877c2);
+  border-left: 1px solid #0056af;
+}
+.pc-tasks {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+.pc-tasks button {
+  max-width: 150px;
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  height: 32px;
+  background: #347fed;
+  border: 1px solid #65a3fb;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+.pc-tasks svg {
+  flex: none;
+}
+.pc-tasks span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pc-tasks button[aria-pressed='true'],
+.pc-tasks button:hover {
+  background: #1146a3;
+  box-shadow: inset 0 1px 3px #063675;
+}
+
+.pc-tasks[data-compact='true'] button {
+  padding: 0 2px;
+  justify-content: center;
+}
+.pc-tasks[data-compact='true'] span {
+  display: none;
+}
+.pc-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 410px;
+  border: 2px solid #1769cc;
+  background: #fff;
+  color: #10264d;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 3px 3px 12px #00163580;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  font:
+    14px Tahoma,
+    sans-serif;
+}
+.pc-menu header {
+  grid-column: 1/-1;
+  border-radius: 6px 6px 0 0;
+  gap: 11px;
+  padding: 9px 10px;
+  color: white;
+  background: linear-gradient(#4493ee, #1361c5 10%, #4096ed 95%, #2a7bdb);
+  font:
+    bold 18px 'Trebuchet MS',
+    Tahoma,
+    sans-serif;
+  text-shadow: 1px 2px 3px #123971;
+  position: relative;
+}
+.pc-menu header::after {
+  content: '';
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffa130 25% 58%, transparent);
+  position: absolute;
+  inset: auto 0 -2px;
+}
+.pc-menu header img {
+  width: 48px;
+  height: 48px;
+  background: #d2e6ff;
+  border-radius: 6px;
+  border: 2px solid #ffffffd9;
+  box-shadow: 1px 1px 3px #0a4c9a;
+  object-fit: cover;
+}
+.pc-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 6px;
+  min-height: 41px;
+}
+.pc-menu button:hover,
+.pc-menu button:focus-visible,
+.pc-menu .pc-all[aria-expanded='true'] {
+  background: #316ac5;
+  color: white;
+}
+.pc-menu button:hover small,
+.pc-menu button:focus-visible small {
+  color: white;
+}
+.pc-menu small {
+  display: block;
+  color: #656565;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 1px;
+}
+.pc-favorites,
+.pc-places {
+  padding: 9px 5px 4px;
+}
+.pc-favorites {
+  color: #111;
+}
+.pc-favorites > button:nth-child(-n + 2),
+.pc-places > button:nth-child(-n + 5) {
+  font-weight: bold;
+}
+.pc-places {
+  background: linear-gradient(90deg, #d2e5fc, #d6eaff 80%, #c9e2ff);
+  border-left: 1px solid #9bbdea;
+  color: #12366d;
+}
+.pc-menu hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #879eb8, transparent);
+  margin: 5px 2px;
+}
+.pc-menu .pc-all {
+  font-weight: 700;
+  justify-content: center;
+  min-height: 34px;
+}
+.pc-all i {
+  border: 9px solid transparent;
+  border-left: 14px solid #51a42d;
+  border-right: 0;
+  filter: drop-shadow(1px 1px 1px #17361977);
+}
+.pc-all-list {
+  position: absolute;
+  left: 49%;
+  bottom: 49px;
+  background: white;
+  color: #111;
+  padding: 4px 4px 4px 7px;
+  border: 1px solid #3970af;
+  border-left: 5px solid #276ac4;
+  box-shadow: 3px 3px 6px #12254366;
+  width: 218px;
+  z-index: 1;
+}
+.pc-all-list button {
+  min-height: 32px;
+  padding: 3px;
+}
+.pc-menu-bottom {
+  display: flex;
+  grid-column: 1/-1;
+  justify-content: flex-end;
+  background: linear-gradient(#469cf0, #1372de);
+  border-top: 1px solid #2a76d8;
+  gap: 10px;
+  color: white;
+  padding: 4px 10px;
+}
+.pc-menu-bottom button {
+  width: auto;
+  min-height: 35px;
+  font-size: 13px;
+}
+.pc-power {
+  font: 700 18px/23px Arial;
+  border: 1px solid white;
+  text-align: center;
+  background: linear-gradient(135deg, #ffae74, #e7360e 62%, #a6230c);
+  border-radius: 4px;
+  width: 25px;
+  height: 25px;
+}
+.pc-window {
+  position: absolute;
+  display: grid;
+  grid-template-rows: 33px 1fr;
+
+  border-radius: 8px 8px 3px 3px;
+  overflow: hidden;
+  border: 3px solid #678ace;
+  background: #ece9d8;
+  color: #122550;
+  box-shadow: 3px 6px 16px #04144566;
+}
+.pc-window[hidden] {
+  display: none;
+}
+.pc-window[data-active='true'] {
+  border-color: #0755d6 #003dd1 #0037ba #0a60f3;
+  box-shadow:
+    2px 4px 12px #07154d70,
+    0 0 0 1px #053083;
+}
+.pc-window[data-max='true'] {
+  inset: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  border-radius: 0;
+}
+.pc-window > header {
+  background: linear-gradient(
+    #70acff 0%,
+    #1870fa 8%,
+    #0861e8 20%,
+    #0056e6 68%,
+    #0867f1 87%,
+    #003dd3
+  );
+  font:
+    bold 15px 'Trebuchet MS',
+    Tahoma,
+    sans-serif;
+  gap: 4px;
+  padding: 0 5px 2px 9px;
+  user-select: none;
+  touch-action: none;
+  cursor: move;
+  color: white;
+}
+.pc-window[data-active='false'] > header {
+  background: #678ace;
+}
+.pc-window > header strong {
+  flex: 1;
+  margin-left: 2px;
+  text-shadow: 1px 1px 2px #002976;
+}
+.pc-window > header button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid white;
+  box-shadow: inset 1px 1px 3px #bddaff;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #6b9bff, #104cd5);
+}
+.pc-window > header button.pc-close {
+  background: linear-gradient(135deg, #ff9563, #c92305);
+}
+.pc-window > header button:hover {
+  filter: brightness(1.2);
+}
+.pc-window > header button:active {
+  filter: brightness(0.8);
+}
+.pc-window > header button svg {
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+.pc-body {
+  min-height: 0;
+  overflow: auto;
+}
+.pc-body button {
+  background: linear-gradient(#fff, #e3e5e9);
+  border: 1px solid #45639c;
+  border-radius: 4px;
+  padding: 6px 11px;
+  color: #1e3450;
+  font-size: 14px;
+}
+.pc-body button:hover:enabled {
+  box-shadow: inset 0 0 0 2px #ffca69;
+}
+.pc-body button:focus-visible,
+.pc-menu button:focus-visible {
+  outline: 2px solid #1459ba;
+  outline-offset: -3px;
+}
+.pc-body .command-terminal {
+  background: #081020;
+  color: #eaf6ff;
+  height: 100%;
+  padding: 14px;
+}
+.pc-body .command-output:empty {
+  background: #030815;
+}
+.pc-body .command-output:empty:after {
+  content: 'CDS Station OS  [Version 1.0]';
+  background: none;
+  font-size: 14px;
+  color: #aad4ed;
+}
+.pc-body .command-output {
+  border: 1px solid #344766;
+  background: #030815;
+}
+.pc-body .command-terminal input {
+  background: #030815;
+  border-color: #6280ab;
+}
+.pc-body .command-terminal button {
+  color: #dcecff;
+  background: #152640;
+  border-color: #52759d;
+}
+.pc-notes {
+  width: 100%;
+  height: 100%;
+  display: block;
+  resize: none;
+  padding: 12px;
+  font:
+    16px/1.5 Consolas,
+    monospace;
+  color: #122250;
+  background: #fff;
+  border: 0;
+}
+.pc-body .signal-puzzle {
+  padding: 20px;
+  gap: 16px;
+}
+.pc-body .signal-puzzle p,
+.pc-body .signal-puzzle h2,
+.pc-game h2,
+.pc-game p {
+  color: #153064;
+  margin: 0;
+  font-family: inherit;
+}
+.pc-body .signal-puzzle button[aria-pressed] {
+  padding: 17px 3px;
+  display: grid;
+  color: #a54822;
+}
+.pc-body .signal-puzzle button[aria-pressed='true'] {
+  background: #065443;
+  color: #a2ffd1;
+}
+.pc-game {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  gap: 24px;
+}
+.pc-game > div:last-child {
+  max-width: 188px;
+  display: grid;
+  gap: 14px;
+}
+.pc-game p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pc-game p[role='status'] {
+  font-weight: bold;
+}
+.trail-board,
+.pair-grid {
+  width: 288px;
+  height: 288px;
+  flex-shrink: 0;
+}
+.trail-board {
+  background-color: #0c1933;
+  background-image:
+    linear-gradient(#163253 1px, transparent 1px),
+    linear-gradient(90deg, #163253 1px, transparent 1px);
+  background-size: 6.25% 6.25%;
+}
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+}
+.pair-grid button {
+  color: #b8dcff;
+  background: linear-gradient(150deg, #368ef4, #174188);
+  box-shadow: inset 0 0 0 3px #ffffff30;
+}
+.pair-grid button[aria-pressed='true'] {
+  background: #fff;
+  color: #1557af;
+}
+.pair-grid button:disabled {
+  background: #13714d;
+  color: #ddffdf;
+}
+.pc-explorer,
+.pc-guide,
+.pc-run {
+  color: #161616;
+  background: #ece9d8;
+  height: 100%;
+  font:
+    14px Tahoma,
+    sans-serif;
+}
+.pc-guide {
+  background: #fff;
+  padding: 16px 22px;
+  line-height: 1.4;
+}
+.pc-guide h2,
+.pc-explorer h2 {
+  color: #134c9c;
+  font:
+    bold 18px 'Trebuchet MS',
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.pc-guide p,
+.pc-explorer p,
+.pc-run p {
+  color: inherit;
+  font: inherit;
+  margin: 12px 0;
+}
+.pc-run {
+  padding: 8px 17px;
+  display: grid;
+  align-content: space-evenly;
+  gap: 6px;
+}
+.pc-run label,
+.pc-run p,
+.pc-run div,
+.pc-address,
+.pc-address span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.pc-run input,
+.pc-address span {
+  background: white;
+  border: 1px solid #7f9db9;
+  color: #171717;
+  flex: 1;
+  padding: 4px 7px;
+  font: inherit;
+}
+.pc-run div {
+  justify-content: flex-end;
+}
+.pc-run button {
+  min-width: 80px;
+}
+.pc-run [role='alert'] {
+  margin-right: auto;
+  color: #a0290b;
+}
+.pc-explorer {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  grid-template-rows: 38px 1fr;
+  background: white;
+}
+.pc-address {
+  grid-column: 1/-1;
+  padding: 5px 9px;
+  background: #ece9d8;
+  border-bottom: 1px solid #aca899;
+}
+.pc-explorer aside {
+  background: linear-gradient(#7ba2ed, #6177d6);
+  padding: 14px 10px;
+}
+.pc-explorer strong {
+  display: block;
+  color: #184da7;
+  background: linear-gradient(90deg, #fff, #c4d8fe);
+  padding: 7px;
+  border-radius: 4px 4px 0 0;
+}
+.pc-explorer strong:not(:first-child) {
+  margin-top: 15px;
+}
+.pc-explorer aside p {
+  background: #d8e6ff;
+  margin: 0;
+  padding: 10px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.pc-explorer button {
+  border: 0;
+  background: white;
+  font:
+    13px Tahoma,
+    sans-serif;
+  justify-content: flex-start;
+  padding: 5px;
+  border-radius: 0;
+}
+.pc-explorer aside button {
+  background: #d8e6ff;
+  color: #1448ac;
+  width: 100%;
+}
+.pc-explorer section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 10px 13px;
+}
+.pc-explorer h2 {
+  grid-column: 1/-1;
+  border-bottom: 1px solid #acbde5;
+  font-size: 15px;
+  padding: 4px 0;
+}
+.pc-explorer button:hover:enabled {
+  background: #316ac5;
+  color: white;
+  box-shadow: none;
+}
+.pc-disk-warning {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  background: #fff7ca;
+  border: 1px solid #9d792e;
+  color: #473612;
+  padding: 4px 7px;
+  font:
+    12px Tahoma,
+    sans-serif;
+}

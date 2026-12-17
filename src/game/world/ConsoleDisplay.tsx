@@ -37,7 +37,7 @@ export function ConsoleDisplay({
     >
       <meshBasicMaterial
         map={texture}
-        color={highlighted ? '#ffffff' : '#d5e4e8'}
+        color={highlighted ? '#ffffff' : '#effbff'}
         toneMapped={false}
       />
     </mesh>

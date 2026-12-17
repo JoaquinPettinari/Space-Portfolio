@@ -4,7 +4,7 @@ import { PortfolioContent } from '../../portfolio/PortfolioContent'
 import type { MissionId } from '../missions'
 import './Computer.css'
 import '../../portfolio/ArchiveOverview.css'
-import { Compass } from 'lucide-react'
+import { MonitorBar, ReturnKeys } from './MonitorBar'
 
 export function Computer({
   onClose,
@@ -33,23 +33,15 @@ export function Computer({
     >
       <div className="monitor-bezel">
         <div className="desktop">
-          <header className="desktop-bar">
-            <div className="archive-brand">
-              <Compass size={38} aria-hidden="true" />
-              <span>
-                <strong>CRUZ DEL SUR</strong>
-                <small>CDS-01</small>
-              </span>
-            </div>
-            <div className="archive-heading">
-              <h1 id="computer-title">Central Archive</h1>
-              <span>Professional records</span>
-            </div>
-          </header>
+          <MonitorBar
+            kind="computer"
+            id="computer-title"
+            title="Central Archive"
+          />
           <PortfolioContent physical onActivity={onMissionComplete} />
           {subtitle}
           <footer className="desktop-footer">
-            <span>E / ESC · Return to station</span>
+            <ReturnKeys kind="computer" />
             <button ref={close} data-capture-pointer onClick={onClose}>
               Exit computer
             </button>

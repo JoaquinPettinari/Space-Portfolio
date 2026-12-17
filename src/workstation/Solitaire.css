@@ -1,0 +1,218 @@
+.klondike {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 29px minmax(0, 1fr) 24px;
+  background: #ece9d8;
+  color: #101010;
+  font:
+    13px Tahoma,
+    sans-serif;
+  outline: 0;
+  user-select: none;
+}
+.klondike:focus-visible {
+  outline: 2px solid #284995;
+  outline-offset: -2px;
+}
+.kl-toolbar,
+.kl-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+}
+.kl-toolbar span,
+.kl-status span:last-child {
+  margin-left: auto;
+}
+.kl-toolbar span {
+  color: #49483d;
+  margin-right: 6px;
+}
+.klondike .kl-toolbar button {
+  background: none;
+  border: 1px solid transparent;
+  color: #111;
+  padding: 3px 8px;
+  font: inherit;
+  border-radius: 1px;
+}
+.klondike .kl-toolbar button:hover:enabled {
+  background: #316ac5;
+  color: #fff;
+  box-shadow: none;
+}
+.klondike .kl-toolbar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kl-status span {
+  padding: 1px 6px;
+  border: 1px inset #f9f7ec;
+}
+.kl-status span:first-child {
+  flex: 1;
+}
+.kl-table {
+  display: grid;
+  grid-template-rows: 92px 1fr;
+  gap: 12px;
+  padding: 12px 13px;
+  background: radial-gradient(ellipse at 50% 30%, #138245, #006233 90%);
+  border: 1px inset #ccc;
+}
+.kl-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+}
+.kl-columns {
+  container-type: size;
+}
+.kl-pile {
+  width: 69px;
+  position: relative;
+  height: 100%;
+}
+.klondike .kl-pile .kl-card {
+  position: absolute;
+  left: 0;
+}
+.klondike .kl-card {
+  width: 69px;
+  height: 92px;
+  display: block;
+  position: relative;
+  padding: 0;
+  border-radius: 5px;
+  background: #fffef6;
+  border: 1px solid #2d3032;
+  box-shadow:
+    1px 2px 1px #002b1db5,
+    inset 0 0 0 1px white;
+  cursor: grab;
+}
+.klondike .kl-card.kl-slot {
+  display: grid;
+  place-items: center;
+  background: #002a2419;
+  box-shadow:
+    inset 1px 1px 2px #00311980,
+    0 1px #53a76d;
+  border-color: #024724;
+  color: #ffffff56;
+  font:
+    37px Georgia,
+    serif;
+  cursor: pointer;
+}
+.klondike .kl-card.kl-back {
+  background:
+    radial-gradient(circle, #ffe8a9 0 1.2px, transparent 1.5px) center/10px 10px,
+    repeating-linear-gradient(45deg, #7ca3ce 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, #7ca3ce 0 1px, transparent 1px 7px),
+    #163d91;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 5px #163478,
+    inset 0 0 0 6px #ececf9,
+    1px 2px 1px #002b1db5;
+  cursor: pointer;
+}
+.kl-back:before {
+  content: '✦';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid #fff;
+  line-height: 28px;
+  width: 28px;
+  background: #204897;
+  color: white;
+  font-size: 22px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #173579;
+}
+.kl-count {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  background: #0d2a68;
+  color: white;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+.kl-face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  color: #11141c;
+  pointer-events: none;
+}
+.kl-face.kl-red {
+  color: #c40023;
+}
+.kl-face b {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font:
+    bold 16px/16px Arial,
+    sans-serif;
+  letter-spacing: -0.5px;
+}
+.kl-face b:last-child {
+  inset: auto 3px 1px auto;
+  transform: rotate(180deg);
+}
+.kl-ace,
+.kl-court,
+.kl-pips {
+  display: grid;
+  position: absolute;
+  inset: 18px 5px;
+  place-items: center;
+  font:
+    44px/1 Georgia,
+    serif;
+}
+.kl-pips {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  font:
+    16px/1 Georgia,
+    serif;
+}
+.kl-pips i {
+  font-style: normal;
+}
+.kl-court {
+  background: linear-gradient(135deg, #f1b734, #fffbcc 40%, #e3b246);
+  border: 3px double currentColor;
+  inset: 19px 9px;
+  font-size: 37px;
+  text-shadow: 0 1px 0 white;
+}
+.klondike .kl-card[aria-pressed='true'],
+.klondike .kl-card:focus-visible {
+  outline: 3px solid gold;
+  outline-offset: -2px;
+  z-index: 1;
+}
+.klondike .kl-card[aria-pressed='true'] {
+  background: #c1e1ff;
+}
+.klondike .kl-card[aria-pressed='true'] ~ .kl-card {
+  background: #c1e1ff;
+  z-index: 1;
+}
+.klondike .kl-card:focus-visible ~ .kl-card {
+  z-index: 1;
+}
+.klondike .kl-card:hover:enabled {
+  box-shadow: 0 0 0 2px #ffde48;
+}
+.klondike .kl-card.kl-back:hover:enabled {
+  outline: 2px solid #ffde48;
+}

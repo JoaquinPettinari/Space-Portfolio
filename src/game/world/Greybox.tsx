@@ -84,6 +84,7 @@ function CentralTable() {
 }
 
 export function Greybox({
+  bridgeVisible,
   relayConnected,
   relayActive,
   relayAvailable,
@@ -94,6 +95,7 @@ export function Greybox({
   bulkheadPhase,
   onBulkheadPhaseChange,
 }: {
+  bridgeVisible: boolean
   relayConnected: readonly RelayChannel[]
   relayActive: boolean
   relayAvailable: boolean
@@ -109,17 +111,21 @@ export function Greybox({
       <group>
         <SpaceExterior paused={exteriorPaused} />
         <PlayerShipHull />
-        <RefinedInteriorDetails />
         <Galley />
         <PortDisplay />
-        <RelayMount>
-          <RelayStation
-            connected={relayConnected}
-            active={relayActive}
-            available={relayAvailable}
-            onConnect={onRelayConnect}
-          />
-        </RelayMount>
+        <group visible={bridgeVisible}>
+          <RefinedInteriorDetails />
+          <CentralTable />
+          <PanoramicPassage />
+          <RelayMount>
+            <RelayStation
+              connected={relayConnected}
+              active={relayActive}
+              available={relayAvailable}
+              onConnect={onRelayConnect}
+            />
+          </RelayMount>
+        </group>
         <group position={[0, 0, BRIDGE_OFFSET_Z]}>
           <CabinLighting emergency={emergency} />
         </group>
@@ -130,7 +136,10 @@ export function Greybox({
           friction={0}
           position={[0, 0, BRIDGE_OFFSET_Z]}
         >
-          <BridgeFloor />
+          <group visible={bridgeVisible}>
+            <BridgeFloor />
+            <ShipHull />
+          </group>
           {[-3.07, 3.07].map((x) => (
             <CuboidCollider
               key={x}
@@ -139,11 +148,9 @@ export function Greybox({
             />
           ))}
           <CuboidCollider args={[1.34, 0.39, 0.15]} position={[0, 2.91, 5.1]} />
-          <ShipHull />
         </RigidBody>
         <EntryAirlock emergency={emergency} phase={bulkheadPhase} />
-        <PanoramicPassage />
-        <TransitionShelves />
+        <TransitionShelves visible={bridgeVisible} />
         <RigidBody type="fixed" colliders={false}>
           <CuboidCollider
             position={[0, -0.1, TRANSITION_CENTER - 0.075]}
@@ -155,7 +162,6 @@ export function Greybox({
           powered={!emergency}
           onPhaseChange={onBulkheadPhaseChange}
         />
-        <CentralTable />
       </group>
     </ArrivalSurfaceEnvironment>
   )

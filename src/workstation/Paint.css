@@ -1,0 +1,269 @@
+.xp-paint {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: 32px minmax(0, 1fr) 58px 24px;
+  background: #ece9d8;
+  color: #111;
+  font:
+    13px Tahoma,
+    Arial,
+    sans-serif;
+  user-select: none;
+  --raised:
+    inset 1px 1px #fff, inset -1px -1px #837e6d, inset -2px -2px #c8c3ac;
+  --sunken: inset 1px 1px #807d70, inset 2px 2px #afa996, inset -1px -1px white;
+}
+.xp-paint button[type='button'] {
+  font: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+}
+.xp-paint button[type='button']:hover:enabled {
+  box-shadow: inset 0 0 0 1px #28599d;
+  background-color: #d7eaff;
+}
+.xp-paint button[type='button']:focus-visible {
+  outline: 2px dotted #183c83;
+  outline-offset: -4px;
+}
+.xp-paint button[type='button']:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+.xp-paint-actions,
+.xp-paint-colors,
+.xp-paint-status {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+}
+.xp-paint-actions {
+  border-block: 1px solid;
+  border-color: #fff transparent #aca899;
+  padding: 0 5px;
+  gap: 2px;
+}
+.xp-paint-actions button[type='button'] {
+  flex: none;
+  padding: 3px 6px;
+  gap: 5px;
+}
+.xp-paint-actions span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: auto;
+  padding-right: 8px;
+  color: #615e52;
+}
+.xp-paint-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+}
+.xp-paint-tools [aria-label='Drawing tools'] {
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  grid-auto-rows: 34px;
+}
+.xp-paint-tools button[type='button'] {
+  box-shadow: var(--raised);
+  border: 0;
+}
+.xp-paint-tools button[aria-pressed='true'] {
+  box-shadow: var(--sunken);
+  background: repeating-conic-gradient(#efeee2 0 25%, white 0 50%) 0/3px 3px;
+}
+.xp-paint-tools label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.xp-paint-width {
+  width: 62px;
+  padding: 4px;
+  background: white;
+  box-shadow: var(--sunken);
+}
+.xp-paint-width button[type='button'] {
+  height: 23px;
+  width: 100%;
+  color: black;
+  box-shadow: none;
+}
+.xp-paint-width button[aria-pressed='true'] {
+  background: #2156bc;
+  color: white;
+}
+.xp-paint-width button span {
+  width: 36px;
+  background: currentColor;
+}
+.xp-paint-stage {
+  background: #83868a;
+  box-shadow: var(--sunken);
+  display: grid;
+  place-items: center;
+  container-type: size;
+  padding: 7px;
+  overflow: hidden;
+}
+.xp-paint-stage canvas {
+  width: min(100cqw, calc(100cqh * 576 / 312));
+  height: auto;
+  aspect-ratio: 576/312;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  background: white;
+  box-shadow: 1px 1px #333;
+}
+.xp-paint-stage canvas:focus-visible {
+  outline: 1px dotted #0044cc;
+}
+.xp-paint-colors {
+  border-top: 1px solid white;
+  gap: 8px;
+  padding: 3px 9px;
+}
+.xp-paint-colors > span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #565348;
+}
+.xp-paint-colors button.xp-paint-swap {
+  width: 58px;
+  height: 46px;
+  position: relative;
+  box-shadow: var(--sunken);
+}
+.xp-paint-swap span {
+  position: absolute;
+  width: 26px;
+  height: 23px;
+  box-shadow: var(--raised);
+  top: 17px;
+  left: 23px;
+}
+.xp-paint-swap span + span {
+  top: 5px;
+  left: 6px;
+}
+.xp-paint-swap svg {
+  position: absolute;
+  right: 7px;
+  top: 3px;
+}
+.xp-paint-swatches {
+  display: grid;
+  grid-template-columns: repeat(14, 22px);
+  grid-template-rows: repeat(2, 22px);
+  gap: 2px;
+}
+.xp-paint-swatches button[type='button'] {
+  box-shadow: var(--sunken);
+  border: 0;
+}
+.xp-paint-swatches button[aria-pressed='true'] {
+  outline: 1px solid black;
+  outline-offset: 0;
+}
+.xp-paint-swatches button[type='button']:hover:enabled {
+  outline: 2px solid #2360c7;
+  box-shadow: var(--sunken);
+}
+.xp-paint-status {
+  border-top: 1px solid #aca899;
+  gap: 2px;
+  padding: 1px 3px;
+  font-size: 12px;
+}
+.xp-paint-status span {
+  min-width: 115px;
+  padding: 2px 8px;
+  line-height: 15px;
+  box-shadow:
+    inset 1px 1px #aaa794,
+    inset -1px -1px #fff;
+}
+.xp-paint-status span:first-child {
+  flex: 1;
+}
+.xp-save-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #061f3e30;
+  z-index: 2;
+}
+.xp-save {
+  width: 360px;
+  color: #101010;
+  border: 3px solid #0755da;
+  border-radius: 8px 8px 4px 4px;
+  background: #ece9d8;
+  box-shadow: 2px 5px 16px #142e6277;
+  overflow: hidden;
+  text-align: left;
+}
+.xp-save > strong {
+  display: block;
+  color: white;
+  font:
+    700 15px 'Trebuchet MS',
+    Tahoma,
+    sans-serif;
+  padding: 5px 8px 7px;
+  background: linear-gradient(#589fff, #1469f2 17%, #0551d4 86%, #1671fa);
+}
+.xp-save > div,
+.xp-save label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px;
+}
+.xp-save > div:first-of-type {
+  font-weight: bold;
+  background: white;
+  border: 1px solid #7f9db9;
+  padding: 5px 10px;
+}
+.xp-save input {
+  flex: 1;
+  color: #131313;
+  border: 1px solid #7f9db9;
+  background: white;
+  font: inherit;
+  padding: 6px;
+}
+.xp-save > div:last-child {
+  justify-content: flex-end;
+}
+.xp-save span[role='alert'] {
+  display: block;
+  margin: 8px 16px;
+  overflow-wrap: anywhere;
+  color: #a52509;
+}
+.xp-paint .xp-save button {
+  width: 80px;
+  padding: 5px 7px;
+  border: 1px solid #48607d;
+  border-radius: 4px;
+  background: linear-gradient(white, #efeeee 70%, #d6d3ce);
+  color: #222;
+  font: inherit;
+}
+.xp-paint .xp-save button[type='submit'] {
+  box-shadow: inset 0 0 0 2px #74b2ee;
+}

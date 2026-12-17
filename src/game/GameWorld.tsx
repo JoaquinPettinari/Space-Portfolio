@@ -7,6 +7,7 @@ import { Greybox } from './world/Greybox'
 import { DockingHatch } from './world/DockingHatch'
 import { Player } from './player/Player'
 import { MouseLook } from './player/MouseLook'
+import { TouchLook } from './player/TouchLook'
 import { Workstation } from './world/Workstation'
 import { StationHighlights } from './world/StationHighlights'
 import { Interaction } from './interaction/Interaction'
@@ -15,15 +16,16 @@ import { ArchiveScreen } from './world/ArchiveScreen'
 import { TacticalStation } from './world/TacticalStation'
 import { PhysicalTerminal } from './world/PhysicalTerminal'
 import { RelayPanel } from './ui/RelayPanel'
+import { RelayStatus } from './ui/RelayStatus'
 import { relayAvailable, relayOnline } from './relay'
 import { HandheldTablet } from './world/HandheldTablet'
 import type { useProtocol } from './useProtocol'
-import { CrewAccess } from './world/CrewAccess'
+import { readerApproach } from './world/cardReach'
+import { CrewAccess, PrepareCredential } from './world/CrewAccess'
 import { CrewIdentity } from './ui/CrewIdentity'
 import { RearWorkstation } from './world/RearWorkstation'
 import { ContactForm } from '../contact/ContactForm'
 import { PersonalDesktop } from '../workstation/PersonalDesktop'
-import { RecreationDesktop } from '../workstation/RecreationDesktop'
 import type { useCoffee } from './useCoffee'
 import { CoffeeMachine } from './world/CoffeeMachine'
 import { ShipRadio, type ShipRadioHandle } from './world/ShipRadio'
@@ -35,6 +37,7 @@ import type { BulkheadPhase } from './world/bulkhead'
 import type { IdentityPhase } from './world/identification'
 
 type Props = {
+  onRecreationScreen: (element: HTMLDivElement | null) => void
   onPreparation?: (stage: Preparation) => void
   prepareInterior: boolean
   subtitle: ReactNode
@@ -55,6 +58,7 @@ type Props = {
   onTransmission: (outcome: 'accepted' | 'skipped') => void
 }
 export function GameWorld({
+  onRecreationScreen,
   onPreparation,
   prepareInterior,
   subtitle,
@@ -75,6 +79,7 @@ export function GameWorld({
   onTransmission,
 }: Props) {
   const radio = useRef<ShipRadioHandle>(null)
+  const crewApproach = useRef(0)
   const { state: protocol, currentObjective } = protocolModel
   const { completed } = protocol
   const communicationsReady = relayOnline(protocol.relay)
@@ -92,6 +97,14 @@ export function GameWorld({
     changeMode,
     resumeWalking,
   } = controls
+  // Keep the whole scene for shader warm-up and remote terminal camera moves.
+  // A closed bulkhead occludes the bridge from every arrival-deck position.
+  const bridgeVisible =
+    !controls.touch ||
+    !controls.ready ||
+    bulkheadPhase !== 'closed' ||
+    transitioning ||
+    (mode !== 'walking' && mode !== 'crew')
   return (
     <Suspense fallback={null}>
       {playing &&
@@ -119,6 +132,7 @@ export function GameWorld({
         updatePriority={-1}
       >
         <Greybox
+          bridgeVisible={bridgeVisible}
           relayConnected={protocol.relay}
           relayActive={mode === 'relay'}
           relayAvailable={
@@ -134,9 +148,14 @@ export function GameWorld({
           onBulkheadPhaseChange={onBulkheadPhaseChange}
         />
         <DockingHatch />
-        <Workstation target={target} />
-        <CoffeeMachine state={coffee.state} target={target} />
+        <group visible={bridgeVisible}>
+          <Workstation target={target} />
+          <CoffeeMachine state={coffee.state} target={target} />
+          <RearWorkstation target={target} />
+        </group>
         <CrewAccess
+          touch={controls.touch}
+          approach={crewApproach}
           presenting={mode === 'crew' && identity === 'presenting'}
           scanning={mode === 'crew' && identity === 'scanning'}
           paused={suspended || transitioning}
@@ -144,18 +163,24 @@ export function GameWorld({
           onComplete={onIdentityVerified}
           onContact={onIdentityContact}
         />
-        <RearWorkstation target={target} />
         <Player
+          touchInput={controls.touch ? controls.touchInput : undefined}
           active={playing}
           mode={mode}
           transitioning={transitioning}
-          onRest={onCameraRest}
+          onRest={(from) => {
+            // The terminal camera is already centred when the scan begins.
+            if (mode === 'crew') crewApproach.current = readerApproach(from)
+            onCameraRest()
+          }}
         />
         <InteriorReady
           active={prepareInterior}
           onReady={setReady}
           onPreparation={onPreparation}
-        />
+        >
+          {!controls.ready && <PrepareCredential />}
+        </InteriorReady>
       </Physics>
       {mode === 'crew' && !transitioning && (
         <PhysicalTerminal
@@ -169,49 +194,46 @@ export function GameWorld({
           />
         </PhysicalTerminal>
       )}
-      <TacticalStation
-        onDiagnostics={() => finishMission('tactical')}
-        active={mode === 'tactical' && !transitioning}
-        paused={suspended || (mode !== 'walking' && mode !== 'tactical')}
-        protocol={protocol}
-        onClose={resumeWalking}
-      />
-      <ShipRadio
-        ref={radio}
-        target={target}
-        paused={suspended || controls.showMouseHint}
-      />
+      <group visible={bridgeVisible}>
+        <TacticalStation
+          onDiagnostics={() => finishMission('tactical')}
+          active={mode === 'tactical' && !transitioning}
+          paused={
+            !bridgeVisible ||
+            suspended ||
+            (mode !== 'walking' && mode !== 'tactical')
+          }
+          protocol={protocol}
+          onClose={resumeWalking}
+        />
+        <ShipRadio
+          ref={radio}
+          target={target}
+          paused={suspended || controls.showMouseHint}
+        />
+      </group>
       {mode === 'navigation' && !transitioning && (
         <NavigationConsole onClose={resumeWalking} />
       )}
       <HandheldTablet
-        mode={mode === 'walking' ? tabletMode : 'lowered'}
+        mode={mode === 'walking' && !controls.touch ? tabletMode : 'lowered'}
         state={protocol}
         currentObjective={currentObjective}
       />
       {mode === 'communications' && !transitioning && (
         <PhysicalTerminal
           kind="communications"
+          relayOnline={communicationsReady}
           onClose={resumeWalking}
           subtitle={subtitle}
         >
           {communicationsReady ? (
             <ContactForm onComplete={onTransmission} />
           ) : (
-            <div className="relay-locked" role="status">
-              <h2>Long-range link offline</h2>
-              <p>
-                {relayAvailable(completed)
-                  ? 'Reconnect POWER, SIGNAL and SYNC at the Relay Patch Panel.'
-                  : 'Review the expedition archives first to identify the damaged circuits.'}
-              </p>
-              <p>
-                Bridge entrance · Left of the passage, beside the photograph
-                display.
-              </p>
-              <strong>{protocol.relay.length} / 3 circuits connected</strong>
-              <p>Return to the bridge entrance and inspect the relay panel.</p>
-            </div>
+            <RelayStatus
+              available={relayAvailable(completed)}
+              connected={protocol.relay}
+            />
           )}
         </PhysicalTerminal>
       )}
@@ -242,6 +264,7 @@ export function GameWorld({
           subtitle={subtitle}
         >
           <PersonalDesktop
+            touch={controls.touch}
             onDossier={() => finishMission('dossier')}
             onBrewCoffee={() => coffee.dispatch('brew')}
           />
@@ -253,7 +276,7 @@ export function GameWorld({
           onClose={resumeWalking}
           subtitle={subtitle}
         >
-          <RecreationDesktop onBrewCoffee={() => coffee.dispatch('brew')} />
+          <div ref={onRecreationScreen} className="pc-screen" />
         </PhysicalTerminal>
       )}
       {mode === 'computer' && !transitioning && (
@@ -264,6 +287,7 @@ export function GameWorld({
         />
       )}
       <Interaction
+        touchInput={controls.touch ? controls.touchInput : undefined}
         relayEnabled={relayAvailable(completed)}
         onRadio={(action) => radio.current?.press(action)}
         onBulkhead={onBulkhead}
@@ -274,15 +298,22 @@ export function GameWorld({
         onMode={changeMode}
         onDossier={onDossier}
       />
-      <MouseLook
-        captureRef={captureRef}
-        canCapture={
-          !suspended && mode === 'walking' && !tabletOpen && !transitioning
-        }
-        enabled={playing && mode === 'walking' && !transitioning}
-        onLock={controls.onLock}
-        onUnlock={controls.onUnlock}
-      />
+      {controls.touch ? (
+        <TouchLook
+          input={controls.touchInput}
+          enabled={playing && !transitioning && mode === 'walking'}
+        />
+      ) : (
+        <MouseLook
+          captureRef={captureRef}
+          canCapture={
+            !suspended && mode === 'walking' && !tabletOpen && !transitioning
+          }
+          enabled={playing && mode === 'walking' && !transitioning}
+          onLock={controls.onLock}
+          onUnlock={controls.onUnlock}
+        />
+      )}
       <ZeroContributionLights />
     </Suspense>
   )

@@ -483,31 +483,6 @@
   }
 }
 
-/* Touch equivalents preserve access to the held reader and pause menu. */
-.touch-pause-button {
-  display: none;
-}
-.touch-tablet-button {
-  display: none;
-}
-@media (pointer: coarse) {
-  .touch-pause-button {
-    display: block;
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    min-height: 44px;
-    z-index: 6;
-  }
-  .touch-tablet-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    margin-top: 12px;
-  }
-}
-
 .hud-brand__icon svg {
   width: 85%;
   height: 85%;

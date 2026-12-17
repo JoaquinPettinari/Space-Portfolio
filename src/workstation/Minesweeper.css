@@ -1,0 +1,115 @@
+.mine-game {
+  --mine-raised:
+    inset 3px 3px #fff, inset -3px -3px #797b83, inset 4px 4px #dedfe0,
+    inset -4px -4px #a3a5ac;
+  --mine-recessed: inset 3px 3px #82858d, inset -3px -3px #fff;
+  height: 100%;
+  background: #c5c6ca;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-rows: 52px 312px 22px;
+  row-gap: 6px;
+  color: #18233d;
+  box-shadow:
+    inset 2px 2px #fafbff,
+    inset -2px -2px #9497a0;
+  user-select: none;
+}
+.mine-console {
+  width: 312px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-shadow: var(--mine-recessed);
+}
+.mine-counter {
+  width: 70px;
+  height: 37px;
+  background: #170407;
+  border: 2px inset #efeff2;
+}
+.mine-board {
+  width: 312px;
+  display: grid;
+  grid-template-columns: repeat(9, 34px);
+  grid-template-rows: repeat(9, 34px);
+  box-shadow: var(--mine-recessed);
+  padding: 3px;
+}
+.mine-game .mine-board button,
+.mine-game .mine-console button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #c8c9cd;
+  box-shadow: var(--mine-raised);
+  font:
+    900 23px/1 Arial,
+    sans-serif;
+}
+.mine-game .mine-console button {
+  width: 40px;
+  height: 40px;
+}
+.mine-game .mine-board button:hover:enabled,
+.mine-game .mine-console button:hover:enabled {
+  background: #d5dae3;
+  box-shadow: var(--mine-raised);
+}
+.mine-game .mine-board button:active:hover:enabled,
+.mine-game .mine-console button:active:hover:enabled {
+  box-shadow: var(--mine-recessed);
+}
+.mine-game .mine-board button[data-open='true'],
+.mine-game .mine-board button[data-open='true']:hover:enabled {
+  box-shadow: inset 1px 1px #989ba3;
+  background: #c7c8cc;
+}
+.mine-game .mine-board button[data-hit='true'],
+.mine-game .mine-board button[data-hit='true']:hover:enabled {
+  background: #ff5d4b;
+}
+.mine-game .mine-board button[data-wrong='true']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  background: #a70000;
+  transform: rotate(48deg);
+  height: 3px;
+}
+.mine-game .mine-board button[data-clue='1'] {
+  color: #0928ce;
+}
+.mine-game .mine-board button[data-clue='2'] {
+  color: #006817;
+}
+.mine-game .mine-board button[data-clue='3'] {
+  color: #cd130a;
+}
+.mine-game .mine-board button[data-clue='4'] {
+  color: #120965;
+}
+.mine-game .mine-board button[data-clue='5'] {
+  color: #821500;
+}
+.mine-game .mine-board button[data-clue='6'] {
+  color: #006668;
+}
+.mine-game .mine-board button[data-clue='7'] {
+  color: #000;
+}
+.mine-game .mine-board button[data-clue='8'] {
+  color: #53545c;
+}
+.mine-message {
+  font:
+    13px/18px Tahoma,
+    sans-serif;
+  text-shadow: 0 1px white;
+}

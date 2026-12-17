@@ -35,6 +35,15 @@ export function createHandInteraction(
   scene.add(clone(original))
   scene.traverse((object) => {
     if (object instanceof Mesh) {
+      // The tablet's printed rails replace the tiny individual markings and
+      // vent slots on this clone only. Leave the shared GLB intact.
+      if (
+        kind === 'tablet' &&
+        /^TABLET__(Asset_ID|Brand_engraving|Brand_slash|Recessed_side_vent)/.test(
+          object.name,
+        )
+      )
+        object.visible = false
       object.raycast = ignoreRaycast
       // These small, near-camera meshes deform outside their rest-pose bounds.
       object.frustumCulled = false

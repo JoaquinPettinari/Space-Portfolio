@@ -2,7 +2,8 @@ export const CONTACT_LIMITS = { name: 100, email: 254, message: 5000 } as const
 
 export type ContactMessage = { name: string; email: string; message: string }
 export type ContactValidation =
-  { data: ContactMessage; error?: never } | { error: string; data?: never }
+  | { data: ContactMessage; error?: never }
+  | { error: string; field?: keyof ContactMessage; data?: never }
 
 function hasControlCharacters(value: string, multiline = false): boolean {
   return [...value].some((character) => {
@@ -42,13 +43,17 @@ export function validateContact(value: unknown): ContactValidation {
   const email = fields.email.trim()
   const message = fields.message.trim()
   if (!name || name.length > CONTACT_LIMITS.name || hasControlCharacters(name))
-    return { error: 'Enter a name of 1–100 characters on one line.' }
-  if (!isEmail(email)) return { error: 'Enter a valid email address.' }
+    return {
+      field: 'name',
+      error: 'Enter a name of 1–100 characters on one line.',
+    }
+  if (!isEmail(email))
+    return { field: 'email', error: 'Enter a valid email address.' }
   if (
     !message ||
     message.length > CONTACT_LIMITS.message ||
     hasControlCharacters(message, true)
   )
-    return { error: 'Enter a message of 1–5000 characters.' }
+    return { field: 'message', error: 'Enter a message of 1–5000 characters.' }
   return { data: { name, email, message } }
 }

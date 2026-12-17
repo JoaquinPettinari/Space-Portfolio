@@ -24,7 +24,7 @@ export function highlightOpacity(
   reduced: boolean,
   seconds: number,
 ) {
-  return hovered || reduced
-    ? 1
-    : 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(seconds * Math.PI))
+  // One smooth pulse every 1.6 s. Keep a faint locator at the trough.
+  if (hovered || reduced) return 1
+  return 0.57 + 0.43 * Math.cos((seconds * 2 * Math.PI) / 1.6)
 }

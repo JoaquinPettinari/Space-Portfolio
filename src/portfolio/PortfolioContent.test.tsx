@@ -152,3 +152,24 @@ it('shows verified education and languages without reporting a mission activity'
   ).toBeVisible()
   expect(activity).not.toHaveBeenCalled()
 })
+
+it('keeps one CV download in the physical navigation while browsing project details and education', () => {
+  const activity = vi.fn()
+  render(<PortfolioContent physical onActivity={activity} />)
+  const nav = within(screen.getByRole('navigation'))
+  const cv = nav.getByRole('link', { name: 'Download CV (PDF)' })
+  expect(cv).toHaveAttribute('download')
+  fireEvent.click(screen.getByRole('button', { name: /RouteWise/ }))
+  expect(
+    nav.getByRole('button', { name: 'Projects', pressed: true }),
+  ).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Download CV (PDF)' })).toBe(cv)
+  select('Education')
+  expect(
+    nav.getByRole('button', { name: 'Education', pressed: true }),
+  ).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Download CV (PDF)' })).toBe(cv)
+  cv.addEventListener('click', (event) => event.preventDefault())
+  fireEvent.click(cv)
+  expect(activity.mock.calls).toEqual([['archives'], ['dossier']])
+})

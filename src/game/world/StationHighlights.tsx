@@ -16,9 +16,9 @@ import { TACTICAL_TABLE_SURFACE } from './tacticalDisplayLayout'
 
 const ignoreRaycast = () => {}
 const terminals = Object.keys(TERMINAL_SCREENS) as TerminalKind[]
-const EDGE_THICKNESS = 0.055
-const HALO_THICKNESS = 0.12
-const HALO_OPACITY = 0.36
+const EDGE_THICKNESS = 0.023
+const HALO_THICKNESS = 0.095
+const HALO_OPACITY = 0.48
 
 function contour(width: number, height: number, thickness: number) {
   function trace(path: Path, w: number, h: number) {
@@ -72,7 +72,7 @@ function Highlight({
     if (!document.hidden) elapsed.current += delta
     const opacity = highlightOpacity(hovered, reduced.current, elapsed.current)
     if (edge.current) edge.current.opacity = opacity
-    if (halo.current) halo.current.opacity = opacity * HALO_OPACITY
+    if (halo.current) halo.current.opacity = opacity * opacity * HALO_OPACITY
   })
   return (
     <group
@@ -89,7 +89,7 @@ function Highlight({
         >
           <meshBasicMaterial
             ref={i === 0 ? edge : halo}
-            color="#63e5ff"
+            color={hovered ? '#43fff3' : i === 0 ? '#fff2ad' : '#ffac29'}
             transparent
             opacity={i === 0 ? 1 : HALO_OPACITY}
             depthWrite={false}

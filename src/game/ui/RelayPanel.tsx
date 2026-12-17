@@ -40,7 +40,7 @@ export function RelayPanel({
       </div>
       {available && !online && (
         <details className="relay-keyboard">
-          <summary>Keyboard controls</summary>
+          <summary>Connect circuits</summary>
           {RELAY_CHANNELS.map((channel) => (
             <button
               key={channel}
@@ -58,7 +58,7 @@ export function RelayPanel({
         onClick={onClose}
         aria-label="Leave terminal"
       >
-        Esc · Back
+        Back
       </button>
     </section>
   )

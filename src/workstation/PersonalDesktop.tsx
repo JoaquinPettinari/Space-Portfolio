@@ -9,7 +9,18 @@ import {
   Images,
   SlidersHorizontal,
   SquareTerminal,
-  ChevronRight,
+  X,
+  Maximize2,
+  Minimize2,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
+  FileDown,
+  ExternalLink,
+  MapPin,
 } from 'lucide-react'
 
 const applications = [
@@ -40,15 +51,19 @@ const gallery = projects.flatMap((project) =>
 export function PersonalDesktop({
   onDossier,
   onBrewCoffee,
+  touch = false,
 }: {
   onDossier: () => void
   onBrewCoffee?: () => void
+  touch?: boolean
 }) {
   const titleId = useId()
   const [application, setApplication] = useState<Application | null>(null)
   const [selected, setSelected] = useState(0)
   const [imageIndex, setImageIndex] = useState(0)
   const [zoom, setZoom] = useState(1)
+  const [expanded, setExpanded] = useState(false)
+  const [wallpaper, setWallpaper] = useState('Earth')
   const [skipped, setSkipped] = useState(false)
   const icons = useRef<(HTMLButtonElement | null)[]>([])
   const close = useRef<HTMLButtonElement>(null)
@@ -58,6 +73,7 @@ export function PersonalDesktop({
     if (application) close.current?.focus()
   }, [application])
   const closeApplication = () => {
+    setExpanded(false)
     setApplication(null)
     icons.current[selected]?.focus()
   }
@@ -77,6 +93,8 @@ export function PersonalDesktop({
 
   return (
     <div
+      data-expanded={expanded}
+      data-wallpaper={wallpaper}
       className={`personal-desktop${active ? ' personal-desktop--active' : ''}`}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && application) {
@@ -87,14 +105,24 @@ export function PersonalDesktop({
       }}
     >
       <div className="personal-home-profile" hidden={!!active}>
-        <p className="eyebrow">CREW DESKTOP · CDS-01</p>
-        <img src="/images/crew-portrait.webp" alt={profile.name} />
-        <h2>{profile.name}</h2>
-        <p>{profile.role}</p>
-        <small>{profile.location}</small>
+        <div className="personal-photo">
+          <img src="/images/crew-portrait.webp" alt={profile.name} />
+        </div>
+        <div>
+          <p className="eyebrow">
+            <BadgeCheck size={16} aria-hidden="true" /> Crew profile
+          </p>
+          <h2>{profile.name}</h2>
+          <p>{profile.role}</p>
+          <small>
+            <MapPin size={15} aria-hidden="true" />
+            {profile.location}
+          </small>
+        </div>
       </div>
       <div
         className="personal-desktop-icons"
+        hidden={expanded}
         role="toolbar"
         aria-label="Desktop applications"
         onKeyDown={navigate}
@@ -102,6 +130,7 @@ export function PersonalDesktop({
         {applications.map((item, index) => (
           <button
             key={item.id}
+            data-app={item.id}
             ref={(element) => {
               icons.current[index] = element
             }}
@@ -117,43 +146,50 @@ export function PersonalDesktop({
           >
             <item.icon
               className="personal-app-icon"
-              size={52}
+              size={40}
               strokeWidth={1.25}
               aria-hidden="true"
             />
             <strong>{item.label}</strong>
-            <ChevronRight
-              className="personal-app-chevron"
-              size={22}
-              aria-hidden="true"
-            />
+            {!active && <small>{item.title}</small>}
           </button>
         ))}
       </div>
       <p className="personal-desktop-help">
-        Click / Enter · Open app. Arrows · Select. Esc · Close app / return to
-        station.
+        <kbd>←</kbd>
+        <kbd>→</kbd> Select <kbd>Enter</kbd> Open app
       </p>
       {active && (
         <section className="personal-desktop-window" aria-labelledby={titleId}>
           <header>
-            <h2 id={titleId}>{active.title}</h2>
+            <h2 id={titleId}>
+              <active.icon size={23} aria-hidden="true" />
+              {active.title}
+            </h2>
+            <button
+              type="button"
+              aria-label={expanded ? 'Restore window' : 'Expand window'}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            </button>
             <button
               ref={close}
               type="button"
               onClick={closeApplication}
               aria-label={`Close ${active.title}`}
             >
-              Close window
+              <X size={18} aria-hidden="true" />
             </button>
           </header>
           {application === 'dossier' && (
-            <div className="personal-desktop-document">
+            <div className="personal-desktop-document dossier-document">
+              <img src="/images/crew-dossier.webp" alt="" />
               <p>
-                The original professional CV supplied by {profile.name}. No
-                mission is required to access it.
+                <strong>{profile.name}</strong> {profile.role}
               </p>
               <a href={crewDossier.href} download onClick={onDossier}>
+                <FileDown size={19} aria-hidden="true" />
                 Download CV (PDF)
               </a>
               <a
@@ -162,6 +198,7 @@ export function PersonalDesktop({
                 rel="noreferrer"
                 onClick={onDossier}
               >
+                <ExternalLink size={18} aria-hidden="true" />
                 Open CV in a new tab
               </a>
               <button
@@ -184,10 +221,7 @@ export function PersonalDesktop({
           )}
           {application === 'gallery' && image && (
             <div className="personal-desktop-gallery">
-              <p>
-                Project screenshots extracted from the supplied academic
-                documents.
-              </p>
+              <p>{image.project} · Project gallery</p>
               <figure>
                 <div
                   className="personal-image-inspection"
@@ -200,7 +234,10 @@ export function PersonalDesktop({
                     width={image.width}
                     height={image.height}
                     alt={image.alt}
-                    style={{ width: `${zoom * 100}%` }}
+                    style={{
+                      width: `${zoom * 100}%`,
+                      height: `${zoom * 100}%`,
+                    }}
                   />
                 </div>
                 <figcaption>
@@ -216,6 +253,7 @@ export function PersonalDesktop({
                   aria-disabled={zoom === 1}
                   onClick={() => setZoom((value) => Math.max(1, value - 0.5))}
                 >
+                  <ZoomOut size={16} aria-hidden="true" />
                   Zoom out
                 </button>
                 <span aria-live="polite">{zoom * 100}%</span>
@@ -224,9 +262,11 @@ export function PersonalDesktop({
                   aria-disabled={zoom === 3}
                   onClick={() => setZoom((value) => Math.min(3, value + 0.5))}
                 >
+                  <ZoomIn size={16} aria-hidden="true" />
                   Zoom in
                 </button>
                 <button type="button" onClick={() => setZoom(1)}>
+                  <RotateCcw size={15} aria-hidden="true" />
                   Reset zoom
                 </button>
               </div>
@@ -239,6 +279,7 @@ export function PersonalDesktop({
                     setZoom(1)
                   }}
                 >
+                  <ArrowLeft size={16} aria-hidden="true" />
                   Previous image
                 </button>
                 <span role="status">
@@ -253,6 +294,7 @@ export function PersonalDesktop({
                   }}
                 >
                   Next image
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -261,12 +303,50 @@ export function PersonalDesktop({
             <CommandTerminal onBrewCoffee={onBrewCoffee} />
           )}
           {application === 'settings' && (
-            <div>
+            <div className="station-settings">
+              <div
+                className="wallpaper-options"
+                role="group"
+                aria-label="Desktop wallpaper"
+              >
+                <h3>Wallpaper</h3>
+                {['Earth', 'Deep space'].map((option) => (
+                  <button
+                    key={option}
+                    aria-pressed={wallpaper === option}
+                    onClick={() => setWallpaper(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
               <h3>Controls</h3>
-              <p>
-                WASD: move · Mouse: look · Space: jump · E: interact · T:
-                mission tablet.
-              </p>
+              <dl className="station-keymap">
+                {Object.entries(
+                  touch
+                    ? {
+                        'Left stick': 'Move',
+                        Swipe: 'Look',
+                        'Up arrow': 'Jump',
+                        'Tap station name': 'Interact',
+                        'Tablet icon': 'Missions',
+                      }
+                    : {
+                        WASD: 'Move',
+                        Mouse: 'Look',
+                        Space: 'Jump',
+                        E: 'Interact',
+                        T: 'Tablet',
+                      },
+                ).map(([key, action]) => (
+                  <div key={key}>
+                    <dt>
+                      <kbd>{key}</kbd>
+                    </dt>
+                    <dd>{action}</dd>
+                  </div>
+                ))}
+              </dl>
               <h3>Comfort and accessibility</h3>
               <p>
                 Reduced motion follows your device's accessibility preference.
@@ -274,15 +354,16 @@ export function PersonalDesktop({
                 transitions and stop ambient movement.
               </p>
               <p>
-                Return to exploration, then press Escape to open the pause menu.
+                {touch
+                  ? 'Tap Exit, then tap the pause button at the top right.'
+                  : 'Return to exploration, then press Escape to open the pause menu.'}{' '}
                 Choose Read without 3D for all professional information without
                 gameplay. Quick Portfolio Access opens the Central Archive
                 inside the station.
               </p>
               <p>
-                Sound is optional. Use the station sound control while the
-                cursor is free. Mission subtitles remain available without
-                sound.
+                Sound is optional. You can turn it on in the pause menu. Mission
+                subtitles remain available without sound.
               </p>
             </div>
           )}

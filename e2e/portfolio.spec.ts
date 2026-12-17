@@ -291,14 +291,29 @@ test.describe('mobile touch pause route', () => {
   test('opens the secondary portfolio by touch without a keyboard or mouse capture', async ({
     page,
   }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(240_000)
     await page.goto('/')
-    await expect(page.locator('canvas')).toBeVisible()
+    const button = (name: string) =>
+      page.getByRole('button', { name, exact: true })
+    await button('Skip introduction').tap()
+    await button('Read without 3D').tap()
+    await expect(
+      page.getByRole('heading', { name: 'Joaquín Pettinari', exact: true }),
+    ).toBeVisible()
+    await button('Back to station').tap()
     const menuButton = page.getByRole('button', {
       name: 'Pause menu',
       exact: true,
     })
-    await expect(menuButton).toBeVisible({ timeout: 45_000 })
+    await expect(menuButton).toBeVisible({ timeout: 150_000 })
+    await expect(page.locator('canvas')).toBeVisible()
+    const drawsHologram = () =>
+      page.evaluate(() =>
+        window
+          .__GAME_DEBUG__!.renderInventory()
+          .some((entry) => entry.name.includes('tactical-ship-visual')),
+      )
+    expect(await drawsHologram()).toBe(false)
     const quick = page.getByRole('button', {
       name: 'Quick Portfolio Access',
       exact: true,
@@ -338,5 +353,103 @@ test.describe('mobile touch pause route', () => {
       .tap()
     await expect(page.locator('canvas')).toBeVisible()
     expect(await page.evaluate(() => !!document.pointerLockElement)).toBe(false)
+    await button('Resume mission').tap()
+    await button('Mission tablet').tap()
+    const tablet = page.getByRole('dialog', { name: 'Mission tablet' })
+    await expect(tablet).toBeVisible()
+    await page.setViewportSize({ width: 320, height: 568 })
+    expect(
+      await tablet.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true)
+    const header = tablet.locator('header')
+    const initialTop = await header.evaluate(
+      (el) => el.getBoundingClientRect().top,
+    )
+    await tablet.evaluate((el) => el.scrollTo(0, el.scrollHeight))
+    expect(await tablet.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+    expect(await header.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+      initialTop,
+    )
+    await expect(page.getByLabel('Move', { exact: true })).not.toBeVisible()
+    await page.setViewportSize({ width: 844, height: 390 })
+    await button('Lower tablet').tap()
+    await menuButton.tap()
+    await quick.tap()
+    await expect(button('Exit computer')).toBeVisible()
+    const sections = page.getByRole('navigation', {
+      name: 'Portfolio sections',
+    })
+    for (const [width, height] of [
+      [568, 320],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await expect(
+        sections.getByRole('link', { name: 'Download CV (PDF)' }),
+      ).toBeInViewport({ ratio: 1 })
+      expect(
+        await sections.evaluate((nav) => nav.scrollWidth <= nav.clientWidth),
+      ).toBe(true)
+    }
+    await page.setViewportSize({ width: 390, height: 844 })
+    await button('Exit computer').tap()
+    await expect(menuButton).toBeVisible()
+    // Send two real touch contacts through Chromium, without synthetic key events.
+    const client = await page.context().newCDPSession(page)
+    const stick = await page
+      .getByRole('group', { name: 'Move', exact: true })
+      .boundingBox()
+    if (!stick) throw Error('Missing joystick')
+    const before = await snapshot(page)
+    const move = {
+      x: stick.x + stick.width / 2,
+      y: stick.y + stick.height / 2,
+      id: 1,
+    }
+    const look = { x: 156, y: 402, id: 2 }
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [move, look],
+    })
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [
+        { ...move, y: move.y - 35 },
+        { ...look, x: look.x + 67, y: look.y + 2 },
+      ],
+    })
+    try {
+      await expect
+        .poll(async () => (await snapshot(page)).cameraPosition.z, {
+          intervals: [40, 60],
+        })
+        .toBeLessThan(before.cameraPosition.z - 2.35)
+    } finally {
+      await client.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: [],
+      })
+      await client.detach()
+    }
+    const after = await snapshot(page)
+    expect(after.cameraRotation.y).toBeLessThan(-0.15)
+    expect(after.cameraPosition.x).toBeGreaterThan(
+      before.cameraPosition.x + 0.45,
+    )
+    await page.setViewportSize({ width: 568, height: 320 })
+    await expect(page.locator('.crosshair')).toHaveAttribute(
+      'data-action',
+      'true',
+    )
+    await button('Crew Access').tap({ timeout: 12000 })
+    await expect(page.locator('.crew-identity')).toContainText(
+      'ACCESS GRANTED',
+      { timeout: 30000 },
+    )
+    await button('Return to station').tap()
+    await expect(menuButton).toBeVisible()
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect.poll(drawsHologram).toBe(true)
+    expect((await snapshot(page)).pointerLocked).toBe(false)
   })
 })

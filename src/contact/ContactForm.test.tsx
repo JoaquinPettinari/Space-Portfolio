@@ -115,7 +115,14 @@ it('rejects invalid fields before contacting the API', () => {
     target: { value: 'invalid-email' },
   })
   submit()
+  const email = screen.getByRole('textbox', { name: 'Email' })
+  expect(email).toHaveFocus()
+  expect(email).toHaveAttribute('aria-invalid', 'true')
+  expect(email).toHaveAccessibleDescription('Enter a valid email address.')
   expect(screen.getByRole('alert')).toBeVisible()
+  fireEvent.change(email, { target: { value: 'ada@example.com' } })
+  expect(email).not.toHaveAttribute('aria-invalid')
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(fetch).not.toHaveBeenCalled()
 })
 
@@ -179,4 +186,16 @@ it('bounds waiting time and retains a safe retry path after a network timeout', 
   expect(screen.getByRole('alert')).toHaveTextContent('not confirmed')
   expect(screen.getByRole('button', { name: 'Skip' })).toBeEnabled()
   expect(complete).not.toHaveBeenCalled()
+})
+
+it('counts characters against the message field limit without submitting', () => {
+  const fetch = vi.fn()
+  vi.stubGlobal('fetch', fetch)
+  render(<ContactForm />)
+  const message = screen.getByRole('textbox', { name: 'Message' })
+  const limit = message.getAttribute('maxlength')
+  expect(screen.getByText('0 / ' + limit)).toBeInTheDocument()
+  fireEvent.change(message, { target: { value: 'Hola' } })
+  expect(screen.getByText('4 / ' + limit)).toBeInTheDocument()
+  expect(fetch).not.toHaveBeenCalled()
 })
